@@ -1,91 +1,57 @@
 # Testing
 
-Standar workspace ada di `TESTING.md`. Dokumen ini mencatat penerapannya di design system.
+Workspace rules are in `TESTING.md`; this document describes their application to this repository.
 
-## Lane dan perintah
+## Lanes and commands
 
-Lane: browser, docker (`TESTING.md` §2a; lane docker = Dockerfile showcase, job image-nya di tiket CI/image terpisah). Kode komponen berjalan di browser,
-jadi Vitest berjalan di Node 24 (`.node-version`), bukan di Bun. Pin Node ini
-hanya untuk tooling repo; aplikasi konsumen paket atau registry tidak terikat
-padanya. Test masih memakai jsdom + Testing Library; migrasi ke Vitest Browser
-Mode belum termasuk kontrak ini.
+The repository uses browser and Docker lanes. The Docker lane builds the showcase image; its image job is tracked separately. Component tests use Vitest on Node 24 (`.node-version`), jsdom and Testing Library. The Node pin applies to repository tooling, not package or registry consumers. Vitest Browser Mode is not part of the current test contract.
 
-| Script | Isi |
+| Script | Purpose |
 |---|---|
-| `bun run check` | lint + typecheck + test; lane ini tidak punya project `unit` terpisah, jadi `test` dipakai sebagai tier cepat |
-| `bun run lint` | ESLint atas `src`, termasuk aturan test; CI menambah `--max-warnings 0` |
+| `bun run check` | Lint, typecheck and tests; there is no separate unit project, so `test` is the fast tier |
+| `bun run lint` | ESLint for `src`, including test rules; CI adds `--max-warnings 0` |
 | `bun run typecheck` | `tsc --noEmit` |
-| `bun run test` | seluruh Vitest (jsdom) |
-| `bun run test:coverage` | `test` dengan threshold coverage; inilah yang dijalankan CI |
+| `bun run test` | Complete Vitest/jsdom suite |
+| `bun run test:coverage` | Tests with coverage thresholds, as run in CI |
 
-## Tangga verifikasi
+## Verification ladder
 
-| Lingkup | Perintah |
+| Scope | Checks |
 |---|---|
-| quick | `bun run check`, atau `bunx vitest run <file>` untuk satu file |
-| standard | `bun run test` (seluruh Vitest/Testing Library/jsdom) |
-| complex | + `bun run build:lib` bila CSS, API publik, atau build berubah; `bun run build` bila showcase/route berubah |
-| high-risk | + `bun run test:coverage` dan uji paket hasil `build:lib` di aplikasi konsumen (Tailwind, non-Tailwind, RSC) sebelum rilis |
+| Quick | `bun run check`, or `bunx vitest run <file>` for one file |
+| Standard | `bun run test` |
+| Complex | Add `bun run build:lib` for CSS, public API or build changes; add `bun run build` for showcase or route changes |
+| High risk | Add `bun run test:coverage` and test the built package in Tailwind, non-Tailwind and RSC consumers before release |
 
-`build:lib` dan `build` menulis ulang `dist/` yang di-commit. Kembalikan
-`dist/` bila perubahan tidak dimaksudkan untuk rilis.
+`build:lib` and `build` rewrite tracked `dist/`; avoid including unrelated generated changes.
 
 ## CI
 
-- Job `quality`: typecheck, lint, cek directive `"use client"`,
-  `test:coverage`, `build:lib`, build showcase.
-- Job `security`: `bun audit --audit-level=high`, gitleaks CLI (rentang
-  PR, atau `HEAD` saat push), dan zizmor atas workflow.
-- Perbaikan [#35](https://github.com/bpsprovkaltara/design-system/issues/35)
-  menaikkan minimum peer opsional `zod` ke 4.6.6 dan memperbarui lockfile.
-  Audit dengan ambang `high` lulus untuk cakupan penuh dan produksi.
-- `release.yml` (publish GitHub Packages) hanya mendapat hygiene: pin SHA,
-  `permissions`, timeout, tanpa cache. Pensiunnya mengikuti ADR 0003.
+The `quality` job runs typecheck, lint, the `"use client"` directive check, `test:coverage`, library build and showcase build. The `security` job runs `bun audit --audit-level=critical`, gitleaks on the PR range or push HEAD, and zizmor on workflows. A historical audit snapshot from 2026-11-03 is tracked in [#35](https://github.com/bpsprovkaltara/design-system/issues/35); verify the current dependency state before relying on it. `release.yml` publishes to GitHub Packages; its retirement is described in ADR 0003.
 
 ## Coverage
 
-Provider V8 (lane browser di Node). `include` mencakup semua akar sumber yang
-dikirim ke konsumen: `src/components/ui`, `src/components/patterns`,
-`src/hooks`, `src/lib`, `src/index.ts`, `src/utils.ts`, `src/tailwind-preset.ts`.
-Showcase (`src/pages`, `src/layouts`, `src/components/{layout,showcase}`,
-`src/App.tsx`, `src/main.tsx`) tidak dikirim, jadi tidak dihitung; ia
-dibuktikan lewat `bun run build`. Akar ini diturunkan dari barrel
-`src/index.ts` dan `package.json#exports`, karena registry ADR 0003 belum
-ada di `main`; cek ulang daftarnya saat registry dibangun. Exclude ada di `vitest.config.ts` dengan
-alasan per baris.
+The V8 provider measures shipped source roots listed in `vitest.config.ts`: UI and pattern components, hooks, lib, `src/index.ts`, `src/utils.ts`, and `src/tailwind-preset.ts`. Showcase files are excluded and checked through `bun run build`. The config documents exclusions; review the list when package exports or the registry change.
 
-| Metrik | Baseline | Threshold | Diukur | Tindak lanjut |
-|---|---|---|---|---|
-| lines | 68,48% | 68 | 2026-11-03 | menuju 80%, [#34](https://github.com/bpsprovkaltara/design-system/issues/34) |
-| functions | 62,47% | 62 | 2026-11-03 | menuju 80%, [#34](https://github.com/bpsprovkaltara/design-system/issues/34) |
-| branches | 74,56% | 74 | 2026-11-03 | menuju 80%, [#34](https://github.com/bpsprovkaltara/design-system/issues/34) |
-| statements | 67,89% | 67 | 2026-11-03 | menuju 80%, [#34](https://github.com/bpsprovkaltara/design-system/issues/34) |
+| Metric | Baseline on 2026-11-03 | Threshold | Follow-up |
+|---|---:|---:|---|
+| Lines | 68.48% | 68% | [#34](https://github.com/bpsprovkaltara/design-system/issues/34) |
+| Functions | 62.47% | 62% | [#34](https://github.com/bpsprovkaltara/design-system/issues/34) |
+| Branches | 74.56% | 74% | [#34](https://github.com/bpsprovkaltara/design-system/issues/34) |
+| Statements | 67.89% | 67% | [#34](https://github.com/bpsprovkaltara/design-system/issues/34) |
 
-- Diukur tiga kali di Node 22 dan tiga kali di Node 24 (pin `.node-version`)
-  dengan `test:coverage` (232 test hijau); keenam run identik. Threshold = floor baseline dan hanya boleh naik.
-- Threshold sebelumnya (34/42/26/34) hanya menghitung `src/components/**`
-  termasuk showcase, dan CI tidak menjalankannya.
+The historical baseline was identical across three Node 22 and three Node 24 runs, each with 232 passing tests. Thresholds are floored baseline values and should only increase. Older thresholds counted only `src/components/**`, including showcase, and were not run in CI.
 
-## Aturan lint test
+## Test lint rules
 
-`eslint.config.js` (blok `src/**/*.{test,spec}.{ts,tsx}`) menegakkan
-`TESTING.md` §5b sebagai error: `vitest/expect-expect`,
-`vitest/no-focused-tests`, `vitest/no-disabled-tests`,
-`vitest/no-conditional-expect`, `vitest/valid-expect` (`maxArgs: 2`),
-`vitest/no-identical-title`, dan
-`@eslint-community/eslint-comments/require-description`. Skip sementara butuh
-`eslint-disable` dengan alasan yang menautkan issue. Aturan
-`eslint-plugin-playwright` belum diterapkan pada helper verifikasi.
+The test block in `eslint.config.js` enforces `vitest/expect-expect`, `vitest/no-focused-tests`, `vitest/no-disabled-tests`, `vitest/no-conditional-expect`, `vitest/valid-expect` (`maxArgs: 2`), `vitest/no-identical-title`, and `@eslint-community/eslint-comments/require-description`. A temporary skip needs an `eslint-disable` reason linked to an issue. `eslint-plugin-playwright` rules are not yet applied to verification helpers.
 
-## Tanpa DB dan tanpa login
+## Data and accounts
 
-Paket ini pustaka komponen: tidak punya database, akun, atau login. Tidak ada DB uji per worktree, akun uji, maupun smoke matriks peran. Komponen auth (form login, chrome) diuji sebagai komponen di Vitest; alur login sungguhan diuji di repo aplikasi konsumen.
+The library has no database or login accounts, so it has no per-worktree test database or role matrix. Login and chrome components are tested with Vitest; real login flows are tested in consumer applications.
 
-Belum ada suite E2E browser menyeluruh. Helper verifikasi menjalankan Playwright Chromium headless melalui browser slot untuk alur yang tercantum di bawah.
+There is no comprehensive browser E2E suite. The verification helper uses headless Playwright Chromium through a browser slot.
 
-## Skill verifikasi
+## Verification skill
 
-Gunakan [verify-design-system](../.claude/skills/verify-design-system/SKILL.md)
-dan [peta fitur](../.claude/skills/verify-design-system/features/README.md).
-Helper membuktikan navigasi ke Buttons, mode gelap, respons registry, dan
-instalasi satu komponen ke aplikasi konsumen Vite sementara.
+[verify-design-system](../.claude/skills/verify-design-system/SKILL.md) and its [feature map](../.claude/skills/verify-design-system/features/README.md) cover Buttons navigation, dark mode, registry responses, and installation of a component into a temporary Vite consumer.

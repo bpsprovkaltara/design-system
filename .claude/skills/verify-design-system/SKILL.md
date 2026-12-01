@@ -1,26 +1,26 @@
 ---
 name: verify-design-system
-description: Verifikasi showcase Vite dan registry design-system dengan Chromium headless; gunakan saat perubahan membutuhkan bukti perilaku yang dilihat pengguna atau konsumen.
+description: Verify the Vite showcase and design-system registry with headless Chromium when a change needs evidence of user- or consumer-visible behavior.
 ---
 
-# Verifikasi design-system
+# Verify design-system
 
-Baca `docs/testing.md` untuk prasyarat dan perintah repo, lalu pilih fitur di `features/README.md`. Jalankan hanya di worktree milik sesi ini. Node 24, Bun sesuai `packageManager`, dependensi repo, dan Chromium Playwright (`bunx playwright install chromium --only-shell`) diperlukan. Tidak ada DB atau akun.
+Read `docs/testing.md` for prerequisites and repository commands, then select features in `features/README.md`. Run only in this session's worktree. Node 24, Bun matching `packageManager`, repository dependencies, and Playwright Chromium (`bunx playwright install chromium --only-shell`) are required. There is no database or account.
 
-## Launch dan doctor
+## Launch and doctor
 
-Dari root repo jalankan `scripts/verify-design-system.sh`. Helper memeriksa bahwa `registry.json` dan `public/r/` belum ada agar tidak menimpa output sesi lain; bila ada, gunakan worktree bersih. Helper membangun registry dan showcase ke direktori sementara, lalu meluncurkan Vite preview miliknya di port loopback bebas. Ia memeriksa respons registry serta isi button terhadap source sebelum mengemudikan browser. Kegagalan mana pun menghasilkan exit bukan nol.
+From the repository root, run `scripts/verify-design-system.sh`. The helper checks that `registry.json` and `public/r/` are absent to avoid overwriting another session's output; if either exists, use a clean worktree. It builds the registry and showcase in temporary directories, then starts its own Vite preview on a free loopback port. It checks the registry response and button content against source before driving the browser. Any failure exits nonzero.
 
 ## Drive
 
-Helper menggunakan `scripts/browser-slot.sh` dan Playwright Chromium headless. Bukti otomatis saat ini mencakup navigasi ke `/components/buttons`, contoh tombol, perubahan ke tema gelap, dan respons `/r/button.json`. Untuk pemasangan konsumen jalankan `scripts/verify-registry-consumer.sh`: helper membuat aplikasi Vite sementara, memasang `@bps/button` dari registry lokal, membangun lalu mengklik tombolnya. Instalasi memerlukan akses registry paket npm. Rute lain di peta memerlukan drive tambahan; jangan klaim sudah diverifikasi hanya karena helper lulus. Jangan pakai Chrome milik pengguna atau server dari sesi lain.
+The helper uses `scripts/browser-slot.sh` and headless Playwright Chromium. Automated evidence currently covers navigation to `/components/buttons`, the button example, switching to the dark theme, and the `/r/button.json` response. For consumer installation, run `scripts/verify-registry-consumer.sh`: it creates a temporary Vite app, installs `@bps/button` from the local registry, builds it, and clicks the button. Installation requires access to the npm package registry. Other routes in the feature map need additional driving; do not claim them verified merely because the helper passed. Do not use the user's Chrome or another session's server.
 
 ## Evidence
 
-`test-results/verify/buttons/screenshot.png`, `aria.yml`, dan `registry.json` menyimpan hasil. Bukti konsumen ada di `test-results/verify/konsumen/`: screenshot, snapshot ARIA, serta log instalasi, shadcn, dan build. Periksa bukti setelah helper selesai. Artefak ini tidak di-commit. Untuk fitur lain, simpan bukti tindakan dan hasil dalam `test-results/verify/<fitur>/`.
+`test-results/verify/buttons/screenshot.png`, `aria.yml`, and `registry.json` hold the results. Consumer evidence is in `test-results/verify/konsumen/`: screenshot, ARIA snapshot, and installation, shadcn and build logs. Inspect evidence after the helper completes. Do not commit these artifacts. For other features, save action and outcome evidence in `test-results/verify/<feature>/`.
 
-## Cleanup dan helpers
+## Cleanup and helpers
 
-Kedua helper menjalankan launch, doctor, drive, dan cleanup. Mereka menutup browser dan server yang dibuatnya serta menghapus build sementara dan registry yang dibuat pada run itu; bukti dipertahankan. Jika proses dihentikan secara paksa, periksa proses dan path yang tercatat sebelum membersihkan, jangan membunuh berdasarkan nama. `scripts/browser-slot.sh` adalah pembungkus slot mesin; jangan jalankan browser di luar slot.
+Both helpers perform launch, doctor, drive and cleanup. They close the browsers and servers they created and remove temporary builds and registry files created during the run; evidence is retained. If forcibly stopped, inspect the recorded processes and paths before cleanup; do not kill processes by name. `scripts/browser-slot.sh` is the machine slot wrapper; do not run the browser outside a slot.
 
-Gunakan `/maintain-verification-skill` untuk memeriksa peta ini ketika fitur berubah.
+Use `/maintain-verification-skill` to review the feature map when features change.
