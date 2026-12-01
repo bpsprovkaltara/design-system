@@ -1,89 +1,94 @@
-# Arsitektur BPS Kaltara Design System
+# BPS Kaltara Design System architecture
 
-## Prinsip
+## Principles
 
-Satu source tree untuk library privat dan showcase SPA. Primitive dimiliki repo melalui shadcn/ui dan dibangun di atas Radix; komposit/patterns merangkai primitive, pages merangkai demo. Konsumen mengambil kontrak dari public exports, bukan folder internal sembarang.
+A single source tree contains the private library and showcase SPA. Repository-owned shadcn/ui primitives build on Radix; composites and patterns compose primitives, and showcase pages compose examples. Consumers use the public exports rather than arbitrary internal paths.
 
 ## Tech stack
 
-Resolved lockfile (dokumen runtime kedua): React 19.2.6, TypeScript 6.0.3, Vite 8.1.6, Vitest 4.1.12. Bun 1.3.14 dari manifest; Node 24 (`.node-version`) untuk vitest dan tsc. Tailwind 4 CSS-first, React Router 7, shadcn/ui new-york, Radix UI, Testing Library/jsdom.
+| Area | Technology and version source |
+|---|---|
+| Library and showcase | React 19.2.6, TypeScript 6.0.3 and Vite 8.0.11, resolved in `bun.lock` |
+| Testing | Vitest 4.1.5, Testing Library and jsdom; versions resolve in `bun.lock` |
+| Tooling | Bun 1.3.14 in `package.json`; Node 24 in `.node-version` for Vitest and TypeScript |
+| UI | Tailwind 4 CSS-first, React Router 7, shadcn/ui new-york and Radix UI |
 
 ## System context
 
 ```mermaid
 C4Context
-  Person(dev, "Developer BPS", "Membangun aplikasi internal")
-  Person(designer, "Designer", "Meninjau komponen dan token")
-  System(showcase, "Showcase Vite", "Referensi interaktif")
-  System(ds, "Library desain", "React, CSS dan tipe")
-  System_Ext(app, "Aplikasi konsumen", "Memiliki data, auth dan routing")
-  Rel(dev, showcase, "Mempelajari contoh")
-  Rel(designer, showcase, "Meninjau")
-  Rel(app, ds, "Mengimpor")
-  Rel(showcase, ds, "Merender source bersama")
+  Person(dev, "BPS developer", "Builds internal applications")
+  Person(designer, "Designer", "Reviews components and tokens")
+  System(showcase, "Vite showcase", "Interactive reference")
+  System(ds, "Design library", "React, CSS and types")
+  System_Ext(app, "Consumer application", "Owns data, auth and routing")
+  Rel(dev, showcase, "Learns from examples")
+  Rel(designer, showcase, "Reviews")
+  Rel(app, ds, "Imports")
+  Rel(showcase, ds, "Renders shared source")
 ```
 
-## Struktur dan lapisan
+## Structure and layers
 
-| Area | Isi |
+| Area | Responsibility |
 |---|---|
-| `src/components/ui/` | Primitive dan komposit BPS |
-| `src/components/patterns/` | Pola tingkat tinggi |
-| `src/hooks/` | Hooks publik |
-| `src/pages/` | Halaman showcase/prototype |
-| `src/components/layout/`, `showcase/` | Navigasi/helper showcase |
-| `src/index.ts`, `src/utils.ts` | Barrel dan utilitas entry |
-| `tokens.css` | Otoritas token dan @theme/utilitas |
-| `colors_and_type.css` | Entry all-in-one dengan preflight, mengimpor tokens |
-| `fonts.css` | CDN opsional |
-| `ui_kits/dashboard/` | Prototype terpisah |
+| `src/components/ui/` | BPS primitives and composites |
+| `src/components/patterns/` | Higher-level patterns |
+| `src/hooks/` | Public hooks |
+| `src/pages/` | Showcase and prototype pages |
+| `src/components/layout/`, `src/components/showcase/` | Showcase navigation and helpers |
+| `src/index.ts`, `src/utils.ts` | Public barrel and utility entry |
+| `tokens.css` | Token, `@theme` and utility source |
+| `colors_and_type.css` | All-in-one entry with preflight; imports tokens |
+| `fonts.css` | Optional CDN font entry |
+| `ui_kits/dashboard/` | Separate prototype |
 
 ```mermaid
 flowchart LR
-  A[Primitive skala] --> B[Token semantik]
-  B --> C[Alias shadcn dan Tailwind]
-  C --> UI[Primitive dan komposit]
+  A[Primitive scales] --> B[Semantic tokens]
+  B --> C[shadcn and Tailwind aliases]
+  C --> UI[Primitives and composites]
   UI --> P[Patterns]
   UI --> S[Showcase]
   P --> S
-  UI --> App[Konsumen]
+  UI --> App[Consumer]
   P --> App
 ```
 
-Tiga lapis konseptual A primitive → B semantic → C compatibility/@theme. Alias shadcn secara fisik berada dalam blok semantic. Jangan menghidupkan token per-komponen lama. Bare HSL memakai hsl(var(--token)); warm-50/100/200 sudah terbungkus hsl sehingga var langsung, atau versi -hsl mentah. Rincian normatif: [DESIGN](../DESIGN.md).
+The conceptual layers are primitive scales, semantic roles and compatibility/`@theme`. The shadcn aliases physically reside in the semantic block. Do not reintroduce old component-specific tokens. Bare HSL values use `hsl(var(--token))`; warm-50/100/200 already include `hsl()`, so use the variable directly or its raw `-hsl` counterpart. [DESIGN](../DESIGN.md) is normative.
 
-## Aliran request
+## Request flow
 
 ```mermaid
 sequenceDiagram
   participant Developer
   participant Showcase
   participant Library
-  participant Konsumen
-  Developer->>Showcase: Buka route contoh
-  Showcase->>Library: Render komponen source
-  Konsumen->>Library: Import ESM/CJS, tipe dan CSS
-  Konsumen->>Konsumen: Kelola fetch, auth dan routing sendiri
+  participant Consumer
+  Developer->>Showcase: Open an example route
+  Showcase->>Library: Render source components
+  Consumer->>Library: Import ESM/CJS, types and CSS
+  Consumer->>Consumer: Manage fetching, auth and routing
 ```
 
-Library build memakai preserveModules dan preserveEntrySignatures strict, dua output ESM/CJS serta declarations. Semua runtime/peer dependency dieksternalkan agar tidak membundel React atau shim require bermasalah. CSS source tambahan disalin oleh scripts/copy-css-assets.mjs. Build showcase dan library sama-sama memakai dist; jangan menganggap output keduanya tersedia bersamaan setelah build terakhir.
+The library build preserves modules and strict entry signatures, emitting ESM, CJS and declarations. Runtime and peer dependencies are externalized to avoid bundling React and problematic `require` shims. `scripts/copy-css-assets.mjs` copies additional source CSS. The showcase and library both build into `dist/`; their outputs should not be assumed to coexist after the last build.
 
-## Model keamanan
+## Security model
 
-Data/URL/file/form eksternal tidak tepercaya. Sanitasi bila HTML mentah memang dibutuhkan, jangan mencatat PII atau credential. Font produksi di bawah kendali konsumen; CDN opt-in. Boundary RSC: modul dengan hooks/interaksi tetap client, utils terpisah murni; jangan menambahkan Next.js dependency ke showcase/library untuk menyelesaikan routing konsumen.
+Treat external data, URLs, files and forms as untrusted. Sanitize raw HTML when it is necessary, and do not log personal data or credentials. Consumers control production fonts; the CDN is opt-in. Modules using hooks and interactions retain a client boundary for React Server Components, while utilities have a separate entry. Do not add a Next.js dependency to solve consumer routing.
 
-## Integrasi eksternal
+## External integrations
 
-GitHub Packages restricted menyediakan paket. Showcase memuat font melalui link pada index.html; fallback tetap dapat dibaca bila CDN terhalang. Docker/Traefik dan release CI dijelaskan di [operasi](operations.md).
+The package is published to GitHub Packages. The showcase loads fonts via links in `index.html`; readable fallbacks remain when the CDN is unavailable. See [operations](operations.md) for Docker, Traefik and release CI.
 
-## Kontrak lint
+## Lint contract
 
-ESLint di eslint.config.js untuk source; CI memeriksa directive use client pada komponen UI yang memakai hooks. Alias internal @/ ke src, named export dan props types publik; test berdampingan. Skema tokens dan API tetap perlu review karena lint bukan bukti integrasi konsumen.
+`eslint.config.js` checks source and CI checks client directives on UI components using hooks. Internal `@/` imports point to `src`; public components use named exports and prop types, with tests beside source. Lint alone does not prove token or consumer integration contracts.
 
 ## Design decisions
 
-Owned shadcn source memudahkan perubahan lokal tetapi pembaruan upstream perlu manual. Tiga lapis token memisahkan skala dari peran dan kompatibilitas. Vite menghasilkan ESM/CJS/types/subpath; Tailwind 4 CSS-first mengganti preset lama. Motion memakai CSS dan React yang sudah ada, sesuai [ADR 0002](adr/0002-no-motion-js-dependency.md); format ADR dijelaskan [ADR 0001](adr/0001-record-architecture-decisions.md).
+Owned shadcn source supports local changes but requires manual upstream updates. Three token layers separate scales, roles and compatibility. Vite emits ESM, CJS, declarations and subpaths; Tailwind 4 CSS-first replaces the old preset. Motion uses existing CSS and React facilities, as recorded in [ADR 0002](adr/0002-no-motion-js-dependency.md); [ADR 0001](adr/0001-record-architecture-decisions.md) records the ADR format.
 
-## Pengecualian
+## Exceptions
 
-Directive use client hanya untuk kompatibilitas konsumen RSC; repo bukan Next.js. Contoh Next.js/Laravel/HTML di [guide](guide.md) adalah integrasi konsumen. Shim tailwind-preset deprecated untuk kompatibilitas, bukan pola baru.
+`use client` supports consuming RSC applications; this repository is not a Next.js application. Next.js, Laravel and HTML examples in the [guide](guide.md) show consumer integrations. The deprecated `tailwind-preset` shim is retained for compatibility, not new usage.

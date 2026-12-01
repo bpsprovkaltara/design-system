@@ -1,51 +1,51 @@
-# Chrome aplikasi konsumen — apa yang DS sediakan vs apa yang lokal
+# Consumer application chrome — what the DS provides vs what stays local
 
-Kontrak library untuk aplikasi konsumen; riwayat pengenalannya tercatat di
-CHANGELOG dan tag rilis. Tujuan: memakai design system secara maksimal tanpa
-memaksa domain aplikasi masuk ke paket.
+Library contract for consumer apps; introduction history is recorded in
+CHANGELOG and release tags. Goal: use the design system maximally without
+forcing app domain into the package.
 
-## Sudah disediakan design system
+## Already provided by the design system
 
-| Kebutuhan | Komponen / pola | Sejak |
+| Need | Component / pattern | Since |
 |---|---|---|
-| Layout app + **toggle collapse sidebar** + menu mobile | `AppShell` (+ `AppSidebar`, `AppTopbar`) | 4.5 / toggle di `AppShell` sejak **4.6.0** |
-| Kartu ber-header (ikon, aksi, ringkasan) | `SectionCard` | 4.7.0 |
-| Kartu daftar tabel + footer pagination | `DataTableCard` | 4.7.0 |
-| Chip filter berbasis tautan | `FilterChips` (+ `LinkButton` variant `nav`) | 4.7.0 |
-| Skeleton halaman `table` / `cards` / `detail` | `PageSkeleton` | 4.7.0 |
-| KPI dengan aksen | `KpiCard` + `accent` | 4.7.0 |
-| Tooltip pada badge | `BadgeTooltip` | 4.7.0 |
-| Aksi "lihat detail" di baris tabel | `RowDetailLink` | 4.7.0 |
-| Skin kartu lembut | `Card variant="surface"` | 4.7.0 |
-| Overlay konfirmasi | `ConfirmDialog` | 4.5+ |
-| Overlay formulir (dialog / sheet) | `FormDialog`, `FormSheet` | 4.8.0 |
-| Tab sibling route (bukan Radix Tabs) | `SectionTabs`, `resolveActiveTab` | 4.8.0 |
-| Lonceng notifikasi (UI only) | `NotificationPopover` | 4.8.0 |
-| Pencarian topbar (panel + ⌘K) | `CommandSearch` (+ `CommandGroup`/`CommandItem`) | 4.8.0 |
-| Footer akun sidebar | `SidebarAccount` | 4.8.0 |
-| Persist collapse sidebar | `usePersistedCollapsed` | 4.8.0 |
-| Palette perintah / search building blocks | `Command` (`inline` \| `dialog`), `CommandDialog`, `Kbd` | 4.7.0 |
+| App layout + **sidebar collapse toggle** + mobile menu | `AppShell` (+ `AppSidebar`, `AppTopbar`) | 4.5 / toggle on `AppShell` since **4.6.0** |
+| Card with header (icon, actions, summary) | `SectionCard` | 4.7.0 |
+| Table list card + pagination footer | `DataTableCard` | 4.7.0 |
+| Link-based filter chips | `FilterChips` (+ `LinkButton` variant `nav`) | 4.7.0 |
+| Page skeleton `table` / `cards` / `detail` | `PageSkeleton` | 4.7.0 |
+| KPI with accent | `KpiCard` + `accent` | 4.7.0 |
+| Tooltip on badge | `BadgeTooltip` | 4.7.0 |
+| Row “view detail” action | `RowDetailLink` | 4.7.0 |
+| Soft card skin | `Card variant="surface"` | 4.7.0 |
+| Confirmation overlay | `ConfirmDialog` | 4.5+ |
+| Form overlay (dialog / sheet) | `FormDialog`, `FormSheet` | 4.8.0 |
+| Sibling-route tabs (not Radix Tabs) | `SectionTabs`, `resolveActiveTab` | 4.8.0 |
+| Notification bell (UI only) | `NotificationPopover` | 4.8.0 |
+| Topbar search (panel + ⌘K) | `CommandSearch` (+ `CommandGroup`/`CommandItem`) | 4.8.0 |
+| Sidebar account footer | `SidebarAccount` | 4.8.0 |
+| Persist sidebar collapse | `usePersistedCollapsed` | 4.8.0 |
+| Command palette / search building blocks | `Command` (`inline` \| `dialog`), `CommandDialog`, `Kbd` | 4.7.0 |
 
-**Penting:** tombol collapse sidebar **tidak** ada di `AppSidebar` lagi (breaking
-4.6.0). Pakai `AppShell`; jangan mengimplementasikan ulang toggle di aplikasi
-kecuali Anda merakit rail sendiri tanpa `AppShell`.
+**Important:** the sidebar collapse button is **no longer** on `AppSidebar` (breaking
+4.6.0). Use `AppShell`; do not reimplement the toggle in the app
+unless you assemble your own rail without `AppShell`.
 
-## Tetap di aplikasi (kustomisasi wajar)
+## Stays in the app (reasonable customization)
 
-- Logo, `nav` groups, RBAC, `renderLink` ke router kerangka (Next.js `Link`).
-- Persistensi `collapsed` di `localStorage` (pola sederhana; boleh disalin).
-- Footer akun / ganti peran / keluar — data auth dan aksi milik app.
-- Lonceng notifikasi & pencarian global — **fetch, DTO, otorisasi** milik app;
-  DS menyediakan kulit (`NotificationPopover`, `CommandSearch`) + primitif
+- Logo, `nav` groups, RBAC, `renderLink` to framework router (Next.js `Link`).
+- `collapsed` persistence in `localStorage` (simple pattern; may be copied).
+- Account footer / role switch / sign-out — auth data and actions belong to the app.
+- Notification bell & global search — **fetch, DTO, authorization** belong to the app;
+  the DS provides the shell (`NotificationPopover`, `CommandSearch`) + primitives
   (`CommandGroup`, `Badge`, …).
-- Hero domain (`DetailHero` bertema jabatan), insight modul dengan count-up,
-  chart ECharts, animasi `motion` — sengaja tidak diangkat (lihat ADR 0002).
+- Domain hero (`DetailHero` with role theming), module insights with count-up,
+  ECharts charts, `motion` animations — intentionally not lifted (see ADR 0002).
 
-## Migrasi cepat dari fork lokal Menara (4.7+)
+## Quick migration from local Menara fork (4.7+)
 
-Jika app masih mengimpor salinan lokal yang namanya sama dengan pola DS:
+If the app still imports local copies with the same names as DS patterns:
 
-| Lokal (contoh Menara) | Ganti dengan |
+| Local (Menara example) | Replace with |
 |---|---|
 | `presentation/components/ui/section-card` | `SectionCard` |
 | `…/data-table-card` | `DataTableCard` |
@@ -57,28 +57,28 @@ Jika app masih mengimpor salinan lokal yang namanya sama dengan pola DS:
 | `…/form-dialog` / `form-drawer` | `FormDialog` / `FormSheet` |
 | `…/section-tabs` | `SectionTabs` (+ `pathname` + `renderLink`) |
 
-Upgrade dependensi ke `^4.8.1` (atau versi yang memuat `FilterChips.renderLink`)
-dulu; baru ganti impor. Wrapper app di atas `AppShell` (logo + footer + search)
-tetap sah — itu komposisi, bukan duplikasi chrome.
+Upgrade the dependency to `^4.8.1` (or a version that includes `FilterChips.renderLink`)
+first; then swap imports. App wrapper on top of `AppShell` (logo + footer + search)
+remains valid — that is composition, not chrome duplication.
 
-## Kontrak tautan kerangka (Next.js / TanStack Router)
+## Framework link contract (Next.js / TanStack Router)
 
-DS **tidak** bergantung pada Next.js. Default tautan adalah `<a href>`. Konsumen
-router wajib mengisi lubang berikut supaya navigasi in-app tidak reload penuh:
+The DS **does not** depend on Next.js. Default links are `<a href>`. Consumer
+routers must fill the following slots so in-app navigation does not full-reload:
 
-| Komponen | Lubang |
+| Component | Slot |
 |---|---|
 | `AppShell` / `AppSidebar` | `renderLink` |
 | `SectionTabs` | `pathname` + `renderLink` |
 | `FilterChips` | `renderLink` |
-| `RowDetailLink` | `asChild` + elemen `Link` kerangka |
-| `LinkButton` | `asChild` + elemen `Link` kerangka |
-| `TablePagination` | `hrefForPage` **dan** `renderLink` |
+| `RowDetailLink` | `asChild` + framework `Link` element |
+| `LinkButton` | `asChild` + framework `Link` element |
+| `TablePagination` | `hrefForPage` **and** `renderLink` |
 
-Satu modul adapter per app (jangan mengulang di tiap halaman):
+One adapter module per app (do not repeat on every page):
 
 ```tsx
-// presentation/lib/ds-link.tsx — milik aplikasi
+// presentation/lib/ds-link.tsx — owned by the app
 import Link from 'next/link'
 import type { PaginationLinkRenderProps } from '@bpsprovkaltara/design-system'
 
@@ -94,19 +94,19 @@ export function renderPaginationLink(props: PaginationLinkRenderProps) {
 }
 ```
 
-Lebar `FormSheet` diatur lewat `className` (`sm:max-w-[480px]`), bukan `style`
-pada `html` atau prop `width`.
+`FormSheet` width is set via `className` (`sm:max-w-[480px]`), not `style`
+on `html` or a `width` prop.
 
-## Checklist aplikasi baru
+## New application checklist
 
-- [ ] Tailwind4: `tokens.css` + `@source` ke `dist`; non-Tailwind: `styles.css` sekali
-- [ ] Font produksi self-hosted; `fonts.css` CDN hanya opt-in
-- [ ] `AppShell` + `usePersistedCollapsed`; jangan merakit toggle sidebar sendiri
-- [ ] File adapter tautan (`presentation/lib/ds-link.tsx` atau setara) ada sebelum halaman daftar pertama
-- [ ] Tidak fork `SectionCard` / overlay / pagination / chip filter
-- [ ] Tidak menimpa `--navy-*` / `--amber-*` tanpa keputusan tertulis
-- [ ] Tidak menambah CSS overlay paralel (`t-modal`, `t-drawer`, `t-notif`, `t-tabs`)
-- [ ] Konfirmasi destruktif memakai `ConfirmDialog`, bukan dialog + warna inline
-- [ ] Pencarian topbar memakai `CommandSearch` (fetch tetap di app)
-- [ ] Tab **dalam** halaman memakai `Tabs`; tab **sibling route** memakai `SectionTabs`
-- [ ] Pagar lint lokal: larang `RowDetailLink`/`LinkButton`/`TablePagination` mentah (lihat Menara) dan class chrome overlay legacy (lihat Suaraku)
+- [ ] Tailwind4: `tokens.css` + `@source` to `dist`; non-Tailwind: `styles.css` once
+- [ ] Production fonts self-hosted; `fonts.css` CDN opt-in only
+- [ ] `AppShell` + `usePersistedCollapsed`; do not assemble your own sidebar toggle
+- [ ] Link adapter file (`presentation/lib/ds-link.tsx` or equivalent) exists before the first list page
+- [ ] Do not fork `SectionCard` / overlays / pagination / filter chips
+- [ ] Do not override `--navy-*` / `--amber-*` without a written decision
+- [ ] Do not add parallel overlay CSS (`t-modal`, `t-drawer`, `t-notif`, `t-tabs`)
+- [ ] Destructive confirmation uses `ConfirmDialog`, not dialog + inline colors
+- [ ] Topbar search uses `CommandSearch` (fetch stays in the app)
+- [ ] **In-page** tabs use `Tabs`; **sibling route** tabs use `SectionTabs`
+- [ ] Local lint fence: forbid raw `RowDetailLink`/`LinkButton`/`TablePagination` (see Menara) and legacy overlay chrome classes (see Suaraku)

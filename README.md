@@ -1,86 +1,86 @@
-![versi](https://img.shields.io/badge/versi-4.8.1-blue) ![lisensi](https://img.shields.io/badge/lisensi-UNLICENSED-lightgrey) ![node](https://img.shields.io/badge/node-%3E%3D20-green)
+![version](https://img.shields.io/badge/versi-4.8.1-blue) ![license](https://img.shields.io/badge/lisensi-UNLICENSED-lightgrey) ![node](https://img.shields.io/badge/node-%3E%3D20-green)
 
 # BPS Kaltara Design System
 
-Sistem desain internal BPS Provinsi Kalimantan Utara. Dibangun di atas React 19,
-TypeScript, Tailwind CSS 4, dan shadcn/ui (gaya `new-york`). Satu source tree
-melayani dua mode:
+The internal design system of BPS Provinsi Kalimantan Utara. It is built on React 19,
+TypeScript, Tailwind CSS 4, and shadcn/ui (`new-york` style). A single source tree
+serves two modes:
 
-- **Library** — paket privat `@bpsprovkaltara/design-system` untuk aplikasi
-  internal BPS.
-- **Showcase** — SPA React berbasis Vite sebagai dokumentasi interaktif, tayang
-  di [design.kaltarastats.id](https://design.kaltarastats.id).
+- **Library** — the private package `@bpsprovkaltara/design-system` for BPS
+  internal applications.
+- **Showcase** — a Vite-based React SPA that serves as interactive documentation,
+  published at [design.kaltarastats.id](https://design.kaltarastats.id).
 
-Tema visualnya **"Civic Editorial × Data-First Swiss"** — navy sebagai warna
-primer (`#1e3a5f`), amber sebagai aksen (`#f59e0b`), Fraunces untuk display,
-serta IBM Plex Sans dan Mono untuk teks dan kode.
+Its visual theme is **"Civic Editorial × Data-First Swiss"** — navy as the
+primary color (`#1e3a5f`), amber as the accent (`#f59e0b`), Fraunces for display,
+and IBM Plex Sans and Mono for text and code.
 
-Repo ini **bukan aplikasi Next.js**. Directive `'use client'` pada modul tertentu
-hanya menjaga kompatibilitas konsumen React Server Components; `vite.lib.config.ts`
-memakai `preserveModules` agar directive itu tetap ada pada output subpath.
+This repo is **not a Next.js app**. The `'use client'` directive in certain modules
+only keeps the package compatible with React Server Components consumers; `vite.lib.config.ts`
+uses `preserveModules` so that the directive is retained in the subpath output.
 
-Migrasi dari v3: lihat [docs/upgrading.md](./docs/upgrading.md).
+Migrating from v3: see [docs/upgrading.md](./docs/upgrading.md).
 
 ---
 
-## Fitur
+## Features
 
-- Katalog komponen UI berbasis shadcn/ui dan Radix, plus komposit khas BPS
-  (`KpiCard`, `StatusBadge`, dan lainnya).
-- Sistem token tiga lapis: primitive → semantic → alias kompatibilitas shadcn.
-- Dukungan mode terang dan gelap di seluruh komponen.
-- Ekspor subpath per komponen, pattern, dan hook, sehingga konsumen dapat
-  mengambil seperlunya.
-- Dua kontrak CSS terpisah: `styles.css` all-in-one untuk konsumen non-Tailwind,
-  `tokens.css` tanpa preflight untuk konsumen Tailwind 4.
-- Showcase interaktif dengan contoh langsung dan blok kode siap salin.
+- A catalog of UI components based on shadcn/ui and Radix, plus BPS-specific
+  composites (`KpiCard`, `StatusBadge`, and others).
+- A three-layer token system: primitive → semantic → shadcn compatibility aliases.
+- Light and dark mode support across all components.
+- Per-component, pattern, and hook subpath exports, so consumers can
+  take only what they need.
+- Two separate CSS contracts: an all-in-one `styles.css` for non-Tailwind consumers,
+  and `tokens.css` without preflight for Tailwind 4 consumers.
+- An interactive showcase with live examples and copy-ready code blocks.
 
-## Teknologi
+## Technology
 
-Versi resolved dari dokumen runtime kedua `bun.lock`; manifest menentukan API, scripts, dan package manager.
+Resolved versions come from the runtime document of `bun.lock`; the manifest defines the API, scripts, and package manager.
 
-| Area | Pilihan |
+| Area | Choice |
 |---|---|
-| Runtime UI | React 19.2.6 |
-| Bahasa | TypeScript 6.0.3 |
-| Build | Vite 8.1.6 |
+| UI runtime | React 19.2.6 |
+| Language | TypeScript 6.0.3 |
+| Build | Vite 8.0.11 |
 | Styling | Tailwind CSS 4, CSS-first |
-| Komponen dasar | shadcn/ui gaya `new-york` + Radix UI |
-| Routing showcase | React Router 7 |
-| Form | react-hook-form + zod (peer opsional) |
+| Base components | shadcn/ui `new-york` style + Radix UI |
+| Showcase routing | React Router 7 |
+| Forms | react-hook-form + zod (optional peer) |
 | Command palette | cmdk |
-| Tanggal | react-day-picker + date-fns |
-| Ikon | lucide-react |
-| Uji | Vitest 4.1.12 + Testing Library + jsdom |
-| Paket | Bun 1.3.14 |
-| Node.js | 24 untuk tooling repo (`.node-version`); konsumen paket/registry ≥20 |
+| Dates | react-day-picker + date-fns |
+| Icons | lucide-react |
+| Testing | Vitest 4.1.5 + Testing Library + jsdom |
+| Package manager | Bun 1.3.14 |
+| Node.js | 24 for repo tooling (`.node-version`); package/registry consumers ≥20 |
 
-## Mulai cepat
+## Quick start
 
-Prasyarat pengembangan showcase: Node 24 (`.node-version`), Bun 1.3.14, akses dependency registry bila diperlukan.
+Prerequisites for developing the showcase: Node 24 (`.node-version`), Bun 1.3.14, and access to the dependency registry if needed.
 
 ```bash
 bun install
 bun run dev
 ```
 
-Showcase Vite tersedia di http://localhost:5173. Setup lengkap dan semua scripts: [pengembangan](docs/development.md).
+The Vite showcase is available at http://localhost:5173. Full setup and all scripts: [development](docs/development.md).
 
-### Untuk konsumen
+### For consumers
 
-#### Pilih versi
+#### Choose a version
 
-Dua jalur rilis dipelihara paralel (detail di [DESIGN.md](./DESIGN.md)):
+Two release tracks are maintained in parallel (details in [DESIGN.md](./DESIGN.md)):
 
-| Versi | dist-tag | Untuk aplikasi | Branch |
+| Version | dist-tag | For applications | Branch |
 |---|---|---|---|
-| v4 (terbaru) | `latest` / `@^4` | Tailwind 4 + React 19 | `main` |
+| v4 (latest) | `latest` / `@^4` | Tailwind 4 + React 19 | `main` |
 | v3 (LTS) | `legacy` / `@^3` | Tailwind 3 + React 18 | `v3` |
 
-#### Pasang
+#### Install
 
-Paket dipublikasikan ke **GitHub Packages** (registry privat), bukan npm publik.
-Tambahkan `.npmrc` di aplikasi konsumen:
+The package is published to **GitHub Packages** (a private registry), not the public npm registry.
+Add an `.npmrc` to the consumer application:
 
 ```
 @bpsprovkaltara:registry=https://npm.pkg.github.com
@@ -92,11 +92,11 @@ pnpm add @bpsprovkaltara/design-system@latest   # v4
 # atau: pnpm add @bpsprovkaltara/design-system@legacy   # v3
 ```
 
-Konsumen Next.js **wajib** mengisi `asChild` / `renderLink` pada komponen
-navigasi (`RowDetailLink`, `LinkButton`, `FilterChips`, `SectionTabs`,
-`TablePagination`, `AppShell`) — lihat [docs/consumer-chrome.md](./docs/consumer-chrome.md).
+Next.js consumers **must** provide `asChild` / `renderLink` on the navigation
+components (`RowDetailLink`, `LinkButton`, `FilterChips`, `SectionTabs`,
+`TablePagination`, `AppShell`) — see [docs/consumer-chrome.md](./docs/consumer-chrome.md).
 
-Peer dependency — pasang di aplikasi konsumen bila belum ada:
+Peer dependencies — install them in the consumer application if they are not already present:
 
 ```bash
 pnpm add react@^19 react-dom@^19 tailwindcss@^4
@@ -105,36 +105,36 @@ pnpm add react@^19 react-dom@^19 tailwindcss@^4
 pnpm add react-hook-form zod @hookform/resolvers
 ```
 
-`react-hook-form`, `zod`, dan `@hookform/resolvers` bersifat **peer opsional**.
-Konsumen yang tidak memakai `Form` tidak perlu memasangnya.
+`react-hook-form`, `zod`, and `@hookform/resolvers` are **optional peers**.
+Consumers that do not use `Form` do not need to install them.
 
-#### Matriks impor
+#### Import matrix
 
-| Impor | Kegunaan |
+| Import | Purpose |
 |---|---|
-| `@bpsprovkaltara/design-system` | Barrel API publik + side effect CSS all-in-one |
-| `@bpsprovkaltara/design-system/components/ui/*` | Modul UI terarah. CSS **tidak** dijamin ikut lewat subpath |
-| `@bpsprovkaltara/design-system/patterns/*` | Pattern terarah |
-| `@bpsprovkaltara/design-system/hooks/*` | Hook terarah |
-| `@bpsprovkaltara/design-system/utils` | `cn`, aman untuk RSC (tanpa `'use client'`) |
-| `@bpsprovkaltara/design-system/styles.css` | CSS all-in-one terkompilasi, **termasuk** preflight |
-| `@bpsprovkaltara/design-system/tokens.css` | Token + `@theme` + utilitas DS, **tanpa** preflight |
+| `@bpsprovkaltara/design-system` | Public API barrel + all-in-one CSS side effect |
+| `@bpsprovkaltara/design-system/components/ui/*` | Targeted UI modules. CSS is **not** guaranteed to come along via subpaths |
+| `@bpsprovkaltara/design-system/patterns/*` | Targeted patterns |
+| `@bpsprovkaltara/design-system/hooks/*` | Targeted hooks |
+| `@bpsprovkaltara/design-system/utils` | `cn`, safe for RSC (no `'use client'`) |
+| `@bpsprovkaltara/design-system/styles.css` | Compiled all-in-one CSS, **including** preflight |
+| `@bpsprovkaltara/design-system/tokens.css` | Tokens + `@theme` + DS utilities, **without** preflight |
 | `@bpsprovkaltara/design-system/fonts.css` | Google Fonts CDN, opt-in |
-| `@bpsprovkaltara/design-system/tailwind-preset` | Shim kosong, **deprecated** — jangan dipakai untuk integrasi baru |
+| `@bpsprovkaltara/design-system/tailwind-preset` | Empty shim, **deprecated** — do not use for new integrations |
 
-#### Impor CSS
+#### Import CSS
 
-Impor CSS **tepat sekali** di root aplikasi. Jangan mengimpor `styles.css` dan
-`tokens.css` sekaligus.
+Import the CSS **exactly once** at the application root. Do not import `styles.css` and
+`tokens.css` together.
 
-**Konsumen non-Tailwind** — pakai yang all-in-one:
+**Non-Tailwind consumers** — use the all-in-one file:
 
 ```ts
 import '@bpsprovkaltara/design-system/styles.css'
 ```
 
-**Konsumen Tailwind 4** — aplikasi Anda sudah punya preflight sendiri, jadi
-`styles.css` akan menggandakan base/reset. Pakai `tokens.css`:
+**Tailwind 4 consumers** — your application already has its own preflight, so
+`styles.css` would duplicate the base/reset. Use `tokens.css`:
 
 ```css
 @import "tailwindcss";                                  /* preflight aplikasi, sekali saja */
@@ -142,18 +142,18 @@ import '@bpsprovkaltara/design-system/styles.css'
 @source "../node_modules/@bpsprovkaltara/design-system/dist";  /* generate kelas komponen DS */
 ```
 
-Konsumen Tailwind 4 yang memakai subpath komponen juga harus mengimpor
-`tokens.css`, dan sebaiknya menghindari barrel root agar tidak terkena side
-effect `styles.css`.
+Tailwind 4 consumers that use component subpaths must also import
+`tokens.css`, and should avoid the root barrel so they are not affected by the
+side effects of `styles.css`.
 
-Ikuti [dokumentasi Tailwind v4](https://tailwindcss.com/docs/installation) untuk
-stack Anda — misalnya menambahkan plugin `@tailwindcss/vite` pada
-`vite.config.ts`. Paket ini sudah CSS-first.
+Follow the [Tailwind v4 documentation](https://tailwindcss.com/docs/installation) for
+your stack — for example, adding the `@tailwindcss/vite` plugin to
+`vite.config.ts`. This package is already CSS-first.
 
-#### Font
+#### Fonts
 
-Sejak v4.0.1, `styles.css` **tidak lagi** memuat Google Fonts, demi menghindari
-render-blocking dan masalah privasi. Konsumen menyediakan font sendiri.
+Since v4.0.1, `styles.css` **no longer** loads Google Fonts, to avoid
+render-blocking and privacy issues. Consumers provide their own fonts.
 
 | Token | Family | Weight |
 |---|---|---|
@@ -171,10 +171,10 @@ import { IBM_Plex_Sans, IBM_Plex_Mono, Fraunces } from 'next/font/google'
 @import "@bpsprovkaltara/design-system/fonts.css";
 ```
 
-Token sudah punya fallback sistem (`system-ui`, `serif`, `monospace`), jadi teks
-tetap tampil sebelum font kustom termuat.
+The tokens already have system fallbacks (`system-ui`, `serif`, `monospace`), so text
+is still displayed before the custom fonts load.
 
-#### Contoh pemakaian
+#### Usage example
 
 ```tsx
 import { Button, KpiCard, StatusBadge } from '@bpsprovkaltara/design-system'
@@ -192,27 +192,27 @@ export function Example() {
 
 ---
 
-### Sistem token
+### Token system
 
-Token tersusun tiga lapis:
+Tokens are organized in three layers:
 
 1. **Primitive** — `--navy-*`, `--amber-*`, `--emerald-*`, `--crimson-*`,
    `--slate-*`, `--warm-*`.
 2. **Semantic** — `--surface-*`, `--content-*`, `--border-*`, `--brand-*`,
    `--feedback-*`, `--data-*`, `--chart-*`, `--map-tier-*`.
-3. **Kompatibilitas** — alias shadcn (`--background`, `--primary`, `--card`,
-   `--input`) dan pemetaan `@theme` ke utility Tailwind.
+3. **Compatibility** — shadcn aliases (`--background`, `--primary`, `--card`,
+   `--input`) and the `@theme` mapping to Tailwind utilities.
 
-Nilai warna umumnya berupa bare HSL dan dipakai sebagai `hsl(var(--token))`.
-Pengecualian: `--warm-50`, `--warm-100`, dan `--warm-200` sudah dibungkus
-`hsl()` — gunakan `var(--warm-*)` langsung, atau varian `--warm-*-hsl` bila
-butuh komponen HSL mentah.
+Color values are generally bare HSL and are used as `hsl(var(--token))`.
+Exceptions: `--warm-50`, `--warm-100`, and `--warm-200` are already wrapped in
+`hsl()` — use `var(--warm-*)` directly, or the `--warm-*-hsl` variants if you
+need the raw HSL components.
 
-Token khusus komponen lama (`--button-*`, `--input-*`) **sudah dihapus**. Jangan
-menghidupkannya kembali tanpa kebutuhan nyata dan wiring lengkap; komponen
-memakai token semantik atau alias kompatibilitas.
+The legacy component-specific tokens (`--button-*`, `--input-*`) have been **removed**. Do not
+bring them back without a real need and complete wiring; components
+use semantic tokens or compatibility aliases.
 
-### Struktur direktori
+### Directory structure
 
 ```text
 src/
@@ -245,135 +245,134 @@ design/
 bun run build:lib
 ```
 
-Keluaran di `dist/`:
+Output in `dist/`:
 
-| Berkas | Isi |
+| File | Contents |
 |---|---|
-| `index.js` | ESM, per-modul (`preserveModules`) |
+| `index.js` | ESM, per-module (`preserveModules`) |
 | `index.cjs` | CommonJS |
-| `index.d.ts` | Deklarasi tipe |
-| `styles.css` | All-in-one: preflight + utilitas + token, untuk non-Tailwind |
-| `tokens.css` | Token + `@theme` + utilitas DS, **tanpa** preflight |
-| `fonts.css` | `@import` Google Fonts CDN, opt-in |
-| `tailwind-preset.js` / `.cjs` / `.d.ts` | Shim deprecated |
+| `index.d.ts` | Type declarations |
+| `styles.css` | All-in-one: preflight + utilities + tokens, for non-Tailwind |
+| `tokens.css` | Tokens + `@theme` + DS utilities, **without** preflight |
+| `fonts.css` | `@import` of the Google Fonts CDN, opt-in |
+| `tailwind-preset.js` / `.cjs` / `.d.ts` | Deprecated shim |
 
-Rilis berjalan otomatis lewat `.github/workflows/release.yml` saat push tag `v*`:
+Releases run automatically through `.github/workflows/release.yml` when a `v*` tag is pushed:
 
-- Tag `v4.*` dari branch `main` → dist-tag `latest`.
-- Tag `v3.*` dari branch `v3` → dist-tag `legacy`.
+- A `v4.*` tag from the `main` branch → dist-tag `latest`.
+- A `v3.*` tag from the `v3` branch → dist-tag `legacy`.
 
-Workflow memverifikasi `version` di `package.json` cocok dengan tag sebelum
-publish. Bump versi dilakukan manual sebelum membuat tag.
+The workflow verifies that `version` in `package.json` matches the tag before
+publishing. The version bump is done manually before creating the tag.
 
-## Kontribusi
+## Contributing
 
-Ringkasnya (rincian: [docs/development.md](./docs/development.md), bagian
-Kontribusi):
+In short (details: [docs/development.md](./docs/development.md), the
+Contributing section):
 
-- Simbol React memakai PascalCase; nama berkas komponen memakai kebab-case.
-- Gunakan named export dan ekspor tipe props yang menjadi bagian API publik.
-- Alias `@/` menunjuk `src/`. Gabungkan class kondisional dengan `cn()`.
-- Pakai token semantik atau utility Tailwind — jangan hardcode warna di komponen.
-  Pertahankan dukungan terang dan `.dark`.
-- Copy UI memakai Bahasa Indonesia formal tanpa emoji; format angka dengan
+- React symbols use PascalCase; component file names use kebab-case.
+- Use named exports and export the props types that are part of the public API.
+- The `@/` alias points to `src/`. Combine conditional classes with `cn()`.
+- Use semantic tokens or Tailwind utilities — do not hardcode colors in components.
+  Keep light and `.dark` support.
+- UI copy uses formal Indonesian without emoji; format numbers with
   `Intl.NumberFormat('id-ID')`.
-- Jaga navigasi keyboard, focus state, label, semantic HTML, dan atribut ARIA.
-- Tambahkan `'use client'` hanya pada modul yang memang butuh boundary client
-  atau harus kompatibel dengan konsumen client component.
-- Jangan mengedit `dist/` — itu output build, bukan source.
-- Perbarui dokumen konsumen dan `CHANGELOG.md` bila perilaku konsumen berubah.
+- Preserve keyboard navigation, focus states, labels, semantic HTML, and ARIA attributes.
+- Add `'use client'` only to modules that genuinely need a client boundary
+  or must be compatible with client-component consumers.
+- Do not edit `dist/` — it is build output, not source.
+- Update consumer documentation and `CHANGELOG.md` when consumer-facing behavior changes.
 
-### Checklist komponen
+### Component checklist
 
-Sebuah komponen belum selesai sampai enam bagian ini terpenuhi:
+A component is not finished until these six items are met:
 
-1. **Implementasi** — source di `src/components/ui/` atau `src/components/patterns/`.
-2. **Ekspor** — perbarui `src/index.ts` dan pastikan subpath cocok dengan
+1. **Implementation** — source in `src/components/ui/` or `src/components/patterns/`.
+2. **Export** — update `src/index.ts` and make sure the subpath matches
    `package.json#exports`.
-3. **Uji** — `.test.tsx` berdampingan dengan source.
-4. **Showcase** — halaman di `src/pages/components/`.
-5. **Route** — sinkronkan di `src/App.tsx`.
-6. **Navigasi** — sinkronkan di `src/components/layout/Sidebar.tsx`.
+3. **Tests** — a `.test.tsx` next to the source.
+4. **Showcase** — a page in `src/pages/components/`.
+5. **Route** — keep in sync in `src/App.tsx`.
+6. **Navigation** — keep in sync in `src/components/layout/Sidebar.tsx`.
 
-Untuk perubahan kecil pada komponen yang sudah ada di halaman gabungan, cukup
-perbarui demo, route, dan navigasi yang relevan — jangan membuat route duplikat
-demi memenuhi checklist secara mekanis.
+For small changes to a component that already lives on a combined page, it is enough to
+update the relevant demo, route, and navigation — do not create duplicate routes
+just to satisfy the checklist mechanically.
 
-### Pengujian
+### Testing
 
 ```bash
 bun run test
 bun run test:coverage
 ```
 
-Berkas uji berdampingan dengan komponen, berakhiran `.test.tsx`. Coverage
-menyasar `src/components/**`.
+Test files sit next to the component and end in `.test.tsx`. Coverage
+targets `src/components/**`.
 
-| Jenis perubahan | Pemeriksaan minimum |
+| Type of change | Minimum checks |
 |---|---|
-| Dokumentasi saja | Cek path dan identifier, tinjau diff, `git diff --check` |
-| Tipe atau utilitas murni | `bun run typecheck`, `bun run lint`, uji terkait |
-| Komponen atau hook | `bun run typecheck`, `bun run lint`, `bun run test`, cek interaksi dan aksesibilitas |
-| Token atau CSS | `bun run build:lib`, cek terang/gelap dan konsumen Tailwind/non-Tailwind |
-| Ekspor publik atau konfigurasi build | `bun run build:lib`, cek ESM/CJS/tipe/subpath dan output CSS |
-| Route atau showcase | `bun run build`, cek route langsung, navigasi, tampilan responsif |
-| Dependency atau rilis | Pemeriksaan relevan di atas + `bun audit` |
+| Documentation only | Check paths and identifiers, review the diff, `git diff --check` |
+| Types or pure utilities | `bun run typecheck`, `bun run lint`, related tests |
+| Component or hook | `bun run typecheck`, `bun run lint`, `bun run test`, check interaction and accessibility |
+| Tokens or CSS | `bun run build:lib`, check light/dark and Tailwind/non-Tailwind consumers |
+| Public exports or build configuration | `bun run build:lib`, check ESM/CJS/types/subpaths and CSS output |
+| Route or showcase | `bun run build`, check direct routes, navigation, responsive layout |
+| Dependency or release | The relevant checks above + `bun audit` |
 
-`vitest.config.ts` saat ini menetapkan threshold 67% statements, 74% branches,
-62% functions, dan 68% lines (ratchet; baseline di [testing](docs/testing.md)). Itu **bukan** gate 80% repo-wide. Target ≥80%
-berlaku untuk kode baru atau berubah, termasuk jalur error dan interaksi penting.
+`vitest.config.ts` currently sets thresholds of 67% statements, 74% branches,
+62% functions, and 68% lines (a ratchet; baseline in [testing](docs/testing.md)). That is **not** a repo-wide 80% gate. The ≥80% target
+applies to new or changed code, including error paths and important interactions.
 
-## Keamanan
+## Security
 
-- Validasi data eksternal di boundary komponen — terutama URL, berkas, nilai
-  form, dan data tabel.
-- Jangan merender HTML mentah. Bila `dangerouslySetInnerHTML` benar-benar
-  diperlukan, sanitasi lebih dulu.
-- Jangan hardcode token, kredensial, URL privat, atau data pribadi, dan jangan
-  mencatat payload yang mungkin memuat data pribadi BPS.
-- Pertahankan dependency runtime sebagai dependency atau peer eksplisit — jangan
-  membundel salinan React.
-- Font CDN tidak boleh dijadikan default karena implikasi privasi dan
-  ketersediaan.
-- Jangan menurunkan aksesibilitas saat mengganti primitive Radix dengan markup
-  kustom.
+- Validate external data at component boundaries — especially URLs, files, form
+  values, and table data.
+- Do not render raw HTML. If `dangerouslySetInnerHTML` is truly
+  required, sanitize first.
+- Do not hardcode tokens, credentials, private URLs, or personal data, and do not
+  log payloads that may contain BPS personal data.
+- Keep runtime dependencies as explicit dependencies or peers — do not
+  bundle a copy of React.
+- CDN fonts must not be made the default because of privacy and
+  availability implications.
+- Do not degrade accessibility when replacing Radix primitives with custom
+  markup.
 
-Pelaporan kerentanan: laporan ke maintainer langsung (kontak internal diisi
-operator) — jangan dibuka sebagai GitHub issue publik.
+Report vulnerabilities privately to the maintainers; do not open a public GitHub issue.
 
-Kontak pelaporan: diisi operator — belum ditetapkan.
+Reporting contact: filled in by the operator — not yet determined.
 
-## Dokumentasi
+## Documentation
 
-| Berkas | Isi |
+| File | Contents |
 |---|---|
-| [DESIGN.md](./DESIGN.md) | Token desain normatif + panduan konsumsi paket (AI agent) |
-| [docs/guide.md](./docs/guide.md) | Panduan penggunaan |
-| [CLAUDE.md](./CLAUDE.md) / [AGENTS.md](./AGENTS.md) | Invariant, matriks pengujian, Definition of Done |
-| [docs/upgrading.md](./docs/upgrading.md) | Migrasi v3 → v4 |
-| [CHANGELOG.md](./CHANGELOG.md) | Riwayat perubahan |
-| [docs/architecture.md](./docs/architecture.md) | Arsitektur |
-| [docs/development.md](./docs/development.md) | Panduan pengembangan, scripts, dan quality gate |
-| [docs/testing.md](./docs/testing.md) | Tangga verifikasi; tanpa DB dan login |
-| [docs/api.md](./docs/api.md) | Kontrak API |
-| [docs/operations.md](./docs/operations.md) | Deployment dan operasional |
-| [docs/consumer-chrome.md](docs/consumer-chrome.md) | Batas shell, link router, dan fitur milik konsumen |
-| [ADR 0001](docs/adr/0001-record-architecture-decisions.md) | Mencatat keputusan arsitektur |
-| [ADR 0002](docs/adr/0002-no-motion-js-dependency.md) | Motion tanpa dependency JavaScript tambahan |
-| [ADR 0003](docs/adr/0003-distribute-via-shadcn-registry.md) | Distribusi lewat shadcn registry, bukan paket npm |
-| [PRODUCT.md](PRODUCT.md) | Fakta produk, pengguna, batas library/showcase |
-| [ui_kits/dashboard/README.md](ui_kits/dashboard/README.md) | Prototype dashboard dan batas data/visual |
-| [SKILL.md](SKILL.md) | Panduan skill paket untuk konsumen |
-| [.claude/skills/release-tag/SKILL.md](.claude/skills/release-tag/SKILL.md) | Prosedur tag rilis library |
+| [DESIGN.md](./DESIGN.md) | Normative design tokens + package consumption guide (AI agents) |
+| [docs/guide.md](./docs/guide.md) | Usage guide |
+| [CLAUDE.md](./CLAUDE.md) / [AGENTS.md](./AGENTS.md) | Invariants, test matrix, Definition of Done |
+| [docs/upgrading.md](./docs/upgrading.md) | v3 → v4 migration |
+| [CHANGELOG.md](./CHANGELOG.md) | Change history |
+| [docs/architecture.md](./docs/architecture.md) | Architecture |
+| [docs/development.md](./docs/development.md) | Development guide, scripts, and quality gates |
+| [docs/testing.md](./docs/testing.md) | Verification ladder; no DB and no login |
+| [docs/api.md](./docs/api.md) | API contract |
+| [docs/operations.md](./docs/operations.md) | Deployment and operations |
+| [docs/consumer-chrome.md](docs/consumer-chrome.md) | Shell boundaries, router links, and consumer-owned features |
+| [ADR 0001](docs/adr/0001-record-architecture-decisions.md) | Recording architecture decisions |
+| [ADR 0002](docs/adr/0002-no-motion-js-dependency.md) | Motion without an additional JavaScript dependency |
+| [ADR 0003](docs/adr/0003-distribute-via-shadcn-registry.md) | Distribution through the shadcn registry, not an npm package |
+| [PRODUCT.md](PRODUCT.md) | Product facts, users, library/showcase boundaries |
+| [ui_kits/dashboard/README.md](ui_kits/dashboard/README.md) | Dashboard prototype and data/visual boundaries |
+| [SKILL.md](SKILL.md) | Package skill guide for consumers |
+| [.claude/skills/release-tag/SKILL.md](.claude/skills/release-tag/SKILL.md) | Library release tag procedure |
 
 
-### Tautan
+### Links
 
 - Showcase: <https://design.kaltarastats.id>
 - Repository: <https://github.com/bpsprovkaltara/design-system>
 - Issues: <https://github.com/bpsprovkaltara/design-system/issues>
 
-### Lisensi
+### License
 
-`UNLICENSED` — penggunaan internal BPS Provinsi Kalimantan Utara. Paket
-dipublikasikan ke GitHub Packages privat, bukan registry npm publik.
+`UNLICENSED` — for internal use by BPS Provinsi Kalimantan Utara. The package
+is published to private GitHub Packages, not the public npm registry.

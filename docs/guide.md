@@ -1,28 +1,28 @@
-# Panduan konsumsi BPS Kaltara Design System
+# BPS Kaltara Design System consumption guide
 
-Panduan integrasi v4, berdasarkan exports dan CSS source saat ini. [DESIGN](../DESIGN.md) memegang token normatif; [API](api.md) memegang kontrak library. Integrasi chrome dan link framework: [consumer-chrome](consumer-chrome.md); perubahan versi: [upgrading](upgrading.md) dan [CHANGELOG](../CHANGELOG.md).
+v4 integration guide, based on current exports and CSS source. [DESIGN](../DESIGN.md) holds normative tokens; [API](api.md) holds the library contract. Chrome and framework link integration: [consumer-chrome](consumer-chrome.md); version changes: [upgrading](upgrading.md) and [CHANGELOG](../CHANGELOG.md).
 
-## Prasyarat dan pemasangan
+## Prerequisites and installation
 
-Pilih jalur yang sesuai aplikasi: v4 React >=19/Tailwind >=4, Node >=20; v3 legacy React18/Tailwind3.4. Registry scope @bpsprovkaltara memakai GitHub Packages, credential read:packages dari environment/home npmrc, tanpa token committed. Setup npmrc di [README](../README.md#mulai-cepat).
+Choose the path that fits your app: v4 React >=19/Tailwind >=4, Node >=20; v3 legacy React18/Tailwind3.4. Registry scope @bpsprovkaltara uses GitHub Packages; read:packages credentials from environment/home npmrc, without committed tokens. npmrc setup in [README](../README.md#quick-start).
 
 ```bash
 pnpm add @bpsprovkaltara/design-system@latest
-# Peer opsional bila memakai Form:
+# Optional peers when using Form:
 pnpm add react-hook-form zod @hookform/resolvers
 ```
 
-Gunakan paket yang sudah diekspor alih-alih menyalin primitive lokal tanpa alasan. Tidak perlu menjalankan CLI shadcn untuk memakai komponen paket; components.json hanya konfigurasi generator bila aplikasi memang merawat source sendiri.
+Use exported package components instead of copying local primitives without reason. You do not need to run the shadcn CLI to use package components; components.json is generator config only when the app maintains its own source.
 
-## Memilih stylesheet
+## Choosing a stylesheet
 
-| Konsumen | Entry |
+| Consumer | Entry |
 |---|---|
-| Tanpa pipeline Tailwind | styles.css compiled, dengan preflight |
-| Tailwind4 yang sudah memiliki preflight | tokens.css source, tanpa preflight |
-| Font CDN opt-in | fonts.css; bukan default |
+| No Tailwind pipeline | styles.css compiled, with preflight |
+| Tailwind4 that already has preflight | tokens.css source, without preflight |
+| Font CDN opt-in | fonts.css; not the default |
 
-Konsumen Tailwind memerlukan source dist untuk menghasilkan kelas komponen. Path @source relatif terhadap file CSS aplikasi; sesuaikan kedalaman yang nyata.
+Tailwind consumers need source dist to generate component classes. @source paths are relative to the app CSS file; match your actual depth.
 
 ```css
 @import "tailwindcss";
@@ -31,11 +31,11 @@ Konsumen Tailwind memerlukan source dist untuk menghasilkan kelas komponen. Path
 @source "../src";
 ```
 
-Jangan import styles.css dan tokens.css sekaligus. Subpath komponen tidak menjamin CSS ikut. Barrel memuat CSS all-in-one; gunakan import modul terarah dan pilihan CSS yang sesuai bila aplikasi sudah mengelola preflight. tailwind-preset v4 adalah shim deprecated, bukan setup baru.
+Do not import styles.css and tokens.css together. Component subpaths do not bundle CSS. The barrel includes all-in-one CSS; use targeted module imports and the matching CSS choice when the app already manages preflight. tailwind-preset v4 is a deprecated shim, not a new setup.
 
-## Next.js dan React
+## Next.js and React
 
-Repo library/showcase bukan Next.js. Aplikasi konsumen tetap mengelola layout, global CSS, auth dan router. Gunakan versi framework yang kompatibel peer React19/Tailwind4; scaffolding framework tidak menjadi script repository ini.
+The library/showcase repo is not Next.js. Consumer apps still own layout, global CSS, auth, and router. Use framework versions compatible with peer React19/Tailwind4; framework scaffolding is not a script in this repository.
 
 ```tsx
 import { Button } from '@bpsprovkaltara/design-system/components/ui/button'
@@ -46,22 +46,22 @@ import { FormSheet } from '@bpsprovkaltara/design-system/components/ui/form-shee
 </FormSheet>
 ```
 
-Boundary client diperlukan untuk hooks/interaksi; preserveModules menjaga directive use client. Utilitas murni dapat diambil dari subpath utils. Komponen navigasi memakai asChild/renderLink dengan link router; jangan menambah Next dependency ke library. Tabel adapter lengkap ada di consumer-chrome.
+Client boundaries are required for hooks/interactivity; preserveModules keeps the use client directive. Pure utilities can be taken from the utils subpath. Navigation components use asChild/renderLink with router links; do not add Next dependencies to the library. The full adapter table is in consumer-chrome.
 
-## HTML/CSS statis
+## Static HTML/CSS
 
-Browser tidak memproses directive @theme/@utility pada raw tokens.css. Gunakan styles.css compiled dari paket atau pipeline Tailwind bila mengolah tokens.css. CSS saja tidak membuat komponen React hidup pada halaman HTML.
+Browsers do not process @theme/@utility directives on raw tokens.css. Use compiled styles.css from the package or a Tailwind pipeline when processing tokens.css. CSS alone does not make React components live on HTML pages.
 
 ```html
 <link rel="stylesheet" href="./assets/css/bps-styles.css">
 <section class="bg-background text-foreground">Ringkasan</section>
 ```
 
-bps-styles.css adalah salinan compiled styles.css dari versi library yang dipilih. Font dimuat terpisah; tidak otomatis di-import dari token.
+bps-styles.css is a copy of compiled styles.css from the chosen library version. Fonts are loaded separately; they are not auto-imported from tokens.
 
-## Laravel Blade dan Vite
+## Laravel Blade and Vite
 
-Blade dapat memakai token/utilitas CSS tanpa primitive React. Bila memakai Tailwind4, import tailwindcss dan paket tokens.css, lalu @source views/js serta dist paket dengan path relatif sesuai resources/css. Integrasi React tambahan dikelola aplikasi sendiri.
+Blade can use CSS tokens/utilities without React primitives. With Tailwind4, import tailwindcss and package tokens.css, then @source views/js and package dist with paths relative to resources/css. Additional React integration is owned by the app.
 
 ```css
 @import "tailwindcss";
@@ -71,11 +71,11 @@ Blade dapat memakai token/utilitas CSS tanpa primitive React. Bila memakai Tailw
 @source "../../node_modules/@bpsprovkaltara/design-system/dist";
 ```
 
-Layout Blade memuat CSS lewat mekanisme Vite aplikasi; font self-host atau link/CDN opt-in dikelola aplikasi, tidak otomatis dalam token.
+Blade layout loads CSS through the app Vite mechanism; self-hosted fonts or opt-in link/CDN are managed by the app, not automatically in tokens.
 
-## Warna dan token semantik
+## Colors and semantic tokens
 
-Tiga lapis: primitive skala → semantic role → alias shadcn/@theme. Komponen memakai surface/content/border/brand/feedback/data/chart/map-tier, bukan skala navy/amber langsung.
+Three layers: primitive scale → semantic role → shadcn/@theme alias. Components use surface/content/border/brand/feedback/data/chart/map-tier, not navy/amber scale directly.
 
 ```css
 .panel {
@@ -88,47 +88,47 @@ Tiga lapis: primitive skala → semantic role → alias shadcn/@theme. Komponen 
 .paper { background: var(--warm-50); }
 ```
 
-Umumnya nilai bare HSL, dibungkus hsl saat memakai var. Pengecualian warm-50/100/200 telah terbungkus: var langsung, atau hsl(var(--warm-50-hsl)) untuk kanal. Jangan double-wrap. Semantik primary memakai navy incumbent, card warm-100; jangan menganggap keduanya identitas biru/putih lama. Chart mempunyai sepuluh token seri; map-tier 0–5 dan active. Nilai aktual light/.dark ada di tokens.css dan DESIGN; jangan memelihara salinan tabel nilai yang menyimpang.
+Values are generally bare HSL, wrapped in hsl() when using var. warm-50/100/200 exceptions are pre-wrapped: var directly, or hsl(var(--warm-50-hsl)) for channels. Do not double-wrap. Semantic primary uses incumbent navy, card warm-100; do not assume both are the old blue/white identity. Chart has ten series tokens; map-tier 0–5 and active. Actual light/.dark values are in tokens.css and DESIGN; do not maintain divergent value table copies.
 
-## Font dan tipografi
+## Fonts and typography
 
-Fraunces untuk display editorial; IBM Plex Sans untuk heading UI, body, kontrol; IBM Plex Mono untuk angka/kode. Font stack CSS tidak mengunduh font. Showcase memakai link index.html, font produksi disediakan konsumen (self-host atau mekanisme font framework); fonts.css hanya jalur CDN opt-in.
+Fraunces for editorial display; IBM Plex Sans for UI headings, body, controls; IBM Plex Mono for numbers/code. The CSS font stack does not download fonts. Showcase uses link in index.html; production fonts are supplied by consumers (self-host or framework font mechanism); fonts.css is CDN opt-in only.
 
-Utilitas tipografi/numeric mengikuti tokens.css. PageHeader merender h1 dengan kelas h2. Format angka gunakan Intl.NumberFormat('id-ID'); gunakan tabular numeric untuk data. Fallback tetap terbaca bila CDN diblokir. Jangan memberi Fraunces pada input atau tombol.
+Typography/numeric utilities follow tokens.css. PageHeader renders h1 with h2 classes. Format numbers with Intl.NumberFormat('id-ID'); use tabular numeric for data. Fallbacks remain readable if CDN is blocked. Do not apply Fraunces to inputs or buttons.
 
-## Layout, bentuk dan motion
+## Layout, shape, and motion
 
-Skala dasar empat poin, spacing dan radius normatif di DESIGN/tokens.css. Default radius md tombol/input, xl kartu; jangan menganggap radius-xl sama dengan default Tailwind. Shell sidebar expanded 280px, collapsed64px, topbar64px. Background dan border semantik memisahkan permukaan sebelum menambah bayangan.
+Four-point base scale; normative spacing and radius in DESIGN/tokens.css. Default radius md for button/input, xl for card; do not assume radius-xl matches Tailwind default. Shell sidebar expanded 280px, collapsed 64px, topbar 64px. Semantic background and border separate surfaces before adding shadow.
 
-Token transisi source memakai fast/base/slow dan motion-duration; reduced-motion menurunkan animation/transition. Jangan menambah library motion JS, sesuai ADR 0002.
+Source transition tokens use fast/base/slow and motion-duration; reduced-motion lowers animation/transition. Do not add JS motion libraries, per ADR 0002.
 
-## Light dan dark
+## Light and dark
 
-Class .dark mengganti token semantic dan compatibility. Konsumen mengelola preferensi/persistence; ThemeToggle/useTheme tersedia untuk pola yang sesuai aplikasi. Periksa warna, label/focus dan kontras di kedua mode. Framework hydration adalah tanggung jawab aplikasi; jangan memakai suppressHydrationWarning sebagai solusi untuk mismatch lain.
+The .dark class switches semantic and compatibility tokens. Consumers manage preference/persistence; ThemeToggle/useTheme are available for app-appropriate patterns. Check color, label/focus, and contrast in both modes. Framework hydration is the app’s responsibility; do not use suppressHydrationWarning as a fix for other mismatches.
 
-## Pola aplikasi
+## Application patterns
 
-- PageHeader untuk judul/aksi; KpiCard/PerformanceCard untuk metrik.
-- AppShell sudah menyediakan toggle desktop dan menu mobile; slots logo/footer/topbar milik konsumen.
-- DataTable mendukung loading/error/empty, sorting client-side, pageSize client dan pagination server terkontrol; data fetch tetap di app.
-- FilterBar composable memakai FilterField search/select/custom atau children; preset DocumentFilterBar menjaga API domain lama.
-- FormDialog/FormSheet menyediakan overlay; validasi form memakai optional peers bila dibutuhkan.
-- CommandSearch menyediakan panel dan shortcut; app memasok hasil/fetch. CommandDialog commandProps dapat menonaktifkan filter cmdk untuk hasil server.
-- Tabs untuk panel satu halaman, SectionTabs untuk sibling route dengan pathname/renderLink.
-- StatusBadge memakai children sebagai teks; status tidak disampaikan oleh warna saja.
-- EmptyState/DataStatePanel/PageSkeleton merender state dengan aksi yang dapat ditindaklanjuti.
+- PageHeader for title/actions; KpiCard/PerformanceCard for metrics.
+- AppShell provides desktop toggle and mobile menu; logo/footer/topbar slots belong to consumers.
+- DataTable supports loading/error/empty, client-side sorting, client pageSize and controlled server pagination; data fetch stays in the app.
+- FilterBar composable uses FilterField search/select/custom or children; DocumentFilterBar preset keeps the legacy domain API.
+- FormDialog/FormSheet provide overlay; form validation uses optional peers when needed.
+- CommandSearch provides panel and shortcut; the app supplies results/fetch. CommandDialog commandProps can disable cmdk filter for server results.
+- Tabs for single-page panels, SectionTabs for sibling routes with pathname/renderLink.
+- StatusBadge uses children as text; status is not conveyed by color alone.
+- EmptyState/DataStatePanel/PageSkeleton render states with actionable next steps.
 
-Kontrak props dan daftar ekspor lengkap: API, source declarations dan index.
+Full props contract and export list: API, source declarations, and index.
 
-## Checklist integrasi
+## Integration checklist
 
-- Versi paket/peer cocok; registry credential tidak masuk Git.
-- CSS entry dipilih satu, source dist benar dan tidak double-preflight.
-- Font Fraunces/IBM Plex termuat atau fallback dapat dibaca.
-- Komponen link memakai adapter router; server/client boundary benar.
-- Keyboard/focus-visible, icon aria-label, form label dan skip link diuji.
-- Kontras teks target WCAG AA dan state light/.dark diuji; angka id-ID dan null dash yang jelas.
-- Loading/error/empty/ready dan reduced motion diuji.
-- Data auth/notifikasi/pencarian tetap berasal aplikasi, tanpa PII/credential log.
+- Package/peer versions match; registry credentials not in Git.
+- One CSS entry chosen, dist source correct, no double-preflight.
+- Fraunces/IBM Plex fonts loaded or fallback readable.
+- Link components use router adapter; server/client boundary correct.
+- Keyboard/focus-visible, icon aria-label, form labels, and skip link tested.
+- Text contrast targets WCAG AA and light/.dark states tested; id-ID numbers and clear null dash.
+- Loading/error/empty/ready and reduced motion tested.
+- Auth/notification/search data still from the app, no PII/credential logs.
 
-Contoh dashboard: [prototype](../ui_kits/dashboard/README.md); prototype bukan data resmi produksi.
+Dashboard example: [prototype](../ui_kits/dashboard/README.md); prototype is not official production data.

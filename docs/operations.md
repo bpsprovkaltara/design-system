@@ -1,50 +1,42 @@
-# Operasi BPS Kaltara Design System
+# Design system operations
 
 ## Environment
 
-| Lingkungan | Konfigurasi |
+| Environment | Configuration |
 |---|---|
-| Development | Vite http://localhost:5173 |
-| Showcase produksi | Host design.kaltarastats.id dalam docker-compose.yml; internal 8081 |
-| Library v4 | main, dist-tag latest |
-| Library v3 legacy | v3, dist-tag legacy |
+| Development | Vite at http://localhost:5173 |
+| Production showcase | `design.kaltarastats.id` in `docker-compose.yml`, internal port 8081 |
+| Library v4 | `main`, `latest` dist-tag |
+| Legacy library v3 | `v3`, `legacy` dist-tag |
 
-URL HTTPS dipakai dokumentasi produk, tetapi Compose mengatur entrypoint web tanpa label TLS. Terminasi TLS aktual, staging, SSH host/user/path dan kontak: diisi operator — belum ditetapkan; jangan mengklaim websecure terkonfigurasi.
+Product documentation uses HTTPS, but Compose configures the `web` entrypoint without TLS labels. Actual TLS termination, staging, SSH host/user/path and contacts are operator-maintained and not established here.
 
 ## Environment variables
 
-Showcase tidak mendeklarasikan credential runtime; Docker memakai NODE_ENV=production. Publikasi memakai NODE_AUTH_TOKEN dari GITHUB_TOKEN workflow; konsumen registry privat memakai token read:packages di environment/home npmrc. Jangan commit token. Registry scope @bpsprovkaltara menunjuk https://npm.pkg.github.com.
+The showcase declares no runtime credentials; Docker sets `NODE_ENV=production`. Publishing uses `NODE_AUTH_TOKEN` supplied from workflow `GITHUB_TOKEN`; private registry consumers use a `read:packages` token in their environment or user npmrc. Do not commit tokens. The `@bpsprovkaltara` scope points to `https://npm.pkg.github.com`.
 
-## Build dan image
+## Build and image
 
-Dockerfile dua stage oven/bun:1.3.14-slim, install `bun install --frozen-lockfile --ignore-scripts` sebelum source lengkap, lalu `bun run registry:build && bun run build` showcase. Runtime memasang serve@14.2.4, menyalin dist, user non-root bun, port 8081 dan `bun run --bun serve dist -l 8081 -s -n` (SPA fallback tanpa clipboard).
+The two-stage Dockerfile uses `oven/bun:1.3.14-slim`, installs with `bun install --frozen-lockfile --ignore-scripts`, then runs `bun run registry:build && bun run build`. The runtime installs `serve@14.2.4`, copies `dist`, runs as non-root `bun`, and serves port 8081 with `bun run --bun serve dist -l 8081 -s -n` (SPA fallback, no clipboard).
 
-Library build menghasilkan ESM/CJS/types, compiled styles.css, raw tokens.css dan fonts.css. Output dist dipakai bersama build showcase; artefak library dan Docker showcase harus dibangun sesuai target, bukan mengasumsikan satu dist memenuhi keduanya.
-
-## Registry
-
-- `bun run registry:build` membangkitkan `registry.json` dari source (`scripts/build-registry.mjs`, termasuk self-check), lalu `shadcn build` menulis `public/r/*.json`. Keduanya tidak di-commit.
-- Vite menyalin `public/r/` ke `dist/r/`, sehingga Docker build (dan CI) menjalankan `registry:build` sebelum build showcase.
-- URL publik: `https://design.kaltarastats.id/r/<item>.json`. Aplikasi mendaftarkan namespace `@bps` di `components.json` lalu `shadcn add @bps/<item>`.
-- `registryDependencies` memakai URL absolut. Untuk uji lokal: `REGISTRY_BASE_URL=http://localhost:4010 bun run registry:build`, lalu sajikan `public/` di port itu.
-- Keputusan dan aturannya: `docs/adr/0003-distribute-via-shadcn-registry.md`.
+The library build emits ESM, CJS, types, compiled `styles.css`, and raw `tokens.css` and `fonts.css`. Library and showcase builds share `dist`; build the appropriate target rather than assuming one output serves both.
 
 ## Deploy procedure
 
 ```mermaid
 flowchart LR
-  Source[Source dan lockfile] --> Image[Docker build showcase]
-  Image --> Compose[Compose service web]
-  Compose --> Traefik[proxy_network dan entrypoint web]
-  Tag[Annotated tag v sesuai manifest] --> Verify[Release CI checks]
-  Verify --> Package[GitHub Packages latest atau legacy]
+  Source[Source and lockfile] --> Image[Showcase Docker build]
+  Image --> Compose[Compose web service]
+  Compose --> Traefik[proxy_network and web entrypoint]
+  Tag[Annotated version tag] --> Verify[Release CI checks]
+  Verify --> Package[GitHub Packages latest or legacy]
 ```
 
-Traefik harus sudah berjalan dengan entrypoint yang sesuai; external network proxy_network harus tersedia.
+Traefik and its configured entrypoint must already be available, as must the external `proxy_network`.
 
 ```bash
 docker network inspect proxy_network
-# Hanya bila jaringan belum tersedia dan operator mengelolanya:
+# Only if the network is absent and the operator manages it:
 docker network create proxy_network
 docker build -t design-system:latest .
 docker run --rm -p 8081:8081 design-system:latest
@@ -53,31 +45,33 @@ docker compose ps
 docker compose logs --tail=100
 ```
 
-Compose service web, container design-system, restart unless-stopped; router host design.kaltarastats.id, entrypoint web, backend port 8081. Komentar Nginx dalam Compose historis; runtime sebenarnya serve.
+Compose defines service `web`, container `design-system`, restart `unless-stopped`, and a Traefik router for `design.kaltarastats.id` on the `web` entrypoint and port 8081. Its Nginx comment is historical; the runtime uses `serve`.
 
-CI ci.yml pada push/PR main dan v3: frozen install → typecheck → lint → pemeriksaan client directive → test → build:lib → build. Bukan pipeline deploy Docker. release.yml pada tag v*: install/typecheck/lint/test, cocokkan tag dengan package version, dist-tag legacy untuk major 3 dan latest untuk major lain, publish GitHub Packages (prepublishOnly build:lib). Tag resmi dan CHANGELOG dipelihara; prosedur annotated tag di [release-tag skill](../.claude/skills/release-tag/SKILL.md). Jangan publish/tag/push tanpa permintaan eksplisit.
+CI checks on `main` and `v3` include frozen install, typecheck, lint, client directive checks, tests, library build and showcase build; CI does not deploy Docker. `release.yml` runs checks for `v*` tags, checks the manifest version, selects the `legacy` tag for major 3 or `latest` otherwise, and publishes to GitHub Packages. See the [release-tag skill](../.claude/skills/release-tag/SKILL.md). Do not publish, tag or push without a task-specific request.
 
-## Health check dan monitoring
+The registry build (`bun run registry:build`) generates `registry.json` from source and writes `public/r/*.json`; neither is committed. Vite copies the registry to `dist/r/`. Items are available at `https://design.kaltarastats.id/r/<item>.json`; consumers configure namespace `@bps` and use `shadcn add @bps/<item>`. For local checks, set `REGISTRY_BASE_URL=http://localhost:4010` when building and serve `public/` on that port. See `docs/adr/0003-distribute-via-shadcn-registry.md`.
 
-Showcase memakai SPA fallback, bukan endpoint health HTTP library. Cek status/log container dan HTTP root/deep route serta aset CSS/font. Dockerfile tidak menetapkan HEALTHCHECK. Monitoring eksternal, interval dan kontak eskalasi: diisi operator — belum ditetapkan. Kegagalan CDN font memakai fallback, bukan alasan aplikasi berhenti.
+## Health check and monitoring
 
-## Backup dan restore
+The showcase uses SPA fallback rather than a library health endpoint; inspect container status, logs, HTTP root and deep routes, CSS and fonts. The Dockerfile has no HEALTHCHECK. Monitoring, intervals and escalation contacts are operator-maintained. A CDN font failure should fall back rather than stop the application.
 
-Tidak ada database library/showcase. Simpan source/tag/lockfile, konfigurasi deploy dan image yang diterima agar bisa membangun ulang. Retensi image, konfigurasi Traefik dan backup host: diisi operator — belum ditetapkan. Jangan memasukkan credential registry ke backup publik.
+## Backup and restore
+
+There is no library or showcase database. Retain source, tags, lockfile, deployment configuration and accepted images for rebuilding. Image retention, Traefik configuration and host backup arrangements are operator-maintained. Never place registry credentials in public backups.
 
 ## Rollback
 
-Compose saat ini build dari source, tanpa image registry tag; jangan memakai docker compose pull sebagai rollback pasti. Pulihkan revision source/config yang diketahui, lalu docker compose up -d --build setelah operator menyetujui. Retensi/tagging image rollback: diisi operator — belum ditetapkan. Konsumen library mem-pin versi paket sebelumnya dan meninjau breaking changes [upgrading](upgrading.md); jangan memindah tag rilis yang sudah dipublikasikan.
+Compose builds from source without a registry image tag, so `docker compose pull` is not a guaranteed rollback. Restore a known source revision and configuration, then run `docker compose up -d --build` under the operator's procedure. Image retention and rollback tagging are operator-maintained. Library consumers can pin an earlier package version and review [upgrade notes](upgrading.md); do not move published release tags.
 
-## Playbook insiden
+## Incident playbook
 
-| Gejala | Pemeriksaan/tindakan |
+| Symptom | Investigation |
 |---|---|
-| 502/503/timeout | compose ps/logs, restart service web, jaringan proxy_network dan label host/port/entrypoint; cek Traefik |
-| Build gagal | Bun/Node, `bun.lock`, typecheck, config dan peer dependencies; jangan meregenerasi lock tanpa alasan |
-| Styling lama/hilang | Versi paket dan exports; non-Tailwind styles.css, Tailwind4 tokens.css + @source dist; import tepat sekali |
-| Font fallback | index.html, network/CSP Google Fonts; konsumen menyediakan font/self-host; fonts.css hanya opt-in |
-| Publish gagal | Kecocokan tag/manifest, permissions packages:write dan registry; jangan cetak token |
-| Komponen RSC error | Client boundary dan import subpath/utility; jangan menambahkan API Next ke showcase |
+| 502, 503 or timeout | Check Compose status and logs, web service, `proxy_network`, host/port/entrypoint labels and Traefik |
+| Build fails | Check Bun/Node, `bun.lock`, typecheck, configuration and peers; do not regenerate the lockfile without reason |
+| Old or missing styles | Check package version and exports; import `styles.css` for non-Tailwind or `tokens.css` and `@source dist` for Tailwind 4 exactly once |
+| Font fallback | Inspect `index.html`, network and Google Fonts CSP; consumers supply or self-host fonts; `fonts.css` is opt-in |
+| Publish fails | Check tag against manifest, `packages:write` permissions and registry without printing tokens |
+| RSC error | Check client boundaries and subpath/utility imports; do not add Next APIs to the showcase |
 
-Self-host WOFF2 showcase belum diimplementasikan. Prioritas/jalur eskalasi produksi dan akses internet host: diisi operator — belum ditetapkan.
+Self-hosted showcase WOFF2 files have not been implemented. Production escalation and host internet access are operator-maintained.

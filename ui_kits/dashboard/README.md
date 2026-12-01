@@ -1,33 +1,33 @@
-# BPS Kaltara Dashboard UI Kit
+# BPS Kaltara dashboard UI kit
 
-Prototype interaktif dashboard statistik, terpisah dari library React19. index.html memuat React/ReactDOM18.3.1 dan Babel CDN serta component JSX lokal; data, logo dan peta bersifat contoh.
+Interactive statistics dashboard prototype, separate from the React 19 library. `index.html` loads React/ReactDOM 18.3.1 and Babel from a CDN plus local JSX components; data, logo and map are examples.
 
-## Fitur
+## Features
 
-Beranda memuat empat KPI, bar chart PDRB bulanan, SVG peta contoh dan tabel. Kependudukan memuat KPI/bar chart/tabel kabupaten; Publikasi memuat daftar dengan aksi unduh. Halaman lain menampilkan state pengembangan.
+The home page has four KPIs, a monthly GRDP bar chart, an example SVG map and a table. Population has KPIs, bar charts and a district table; Publications has a list with download actions. Other pages show development states.
 
-## Mulai cepat
+## Quick start
 
-Sajikan folder ini melalui server HTTP statis pilihan pengembang lalu buka index.html. JSX Babel eksternal membutuhkan HTTP dan akses CDN; membuka file langsung dapat memicu batas akses browser. Tidak ada script/package manifest tersendiri atau dependency install di folder ini.
+Serve this directory with a static HTTP server and open `index.html`. External Babel JSX requires HTTP and CDN access; opening the file directly can trigger browser access restrictions. There is no separate script, package manifest or dependency installation in this directory.
 
-## Perintah
+## Commands
 
-Server prototype: diisi operator — belum ditetapkan. Build/typecheck/test library dijalankan dari root mengikuti [pengembangan](../../docs/development.md); hasilnya bukan test otomatis prototype ini.
+Prototype server: operator fills this in — not set yet. Library build, typecheck and tests run from the root as described in [development](../../docs/development.md); they are not automated tests of this prototype.
 
-## Komponen
+## Components
 
-| File | Isi |
+| File | Contents |
 |---|---|
-| [components/Sidebar.jsx](components/Sidebar.jsx) | Sidebar collapse, kelompok nav dan persistence |
-| [components/Topbar.jsx](components/Topbar.jsx) | Breadcrumb, pencarian, notifikasi dan avatar |
-| [components/StatCard.jsx](components/StatCard.jsx) | Metrik, tren, provisional dan periode |
-| [components/DataTable.jsx](components/DataTable.jsx) | Sort dan pagination, angka id-ID |
-| [index.html](index.html) | App interaktif dan data contoh |
+| [components/Sidebar.jsx](components/Sidebar.jsx) | Sidebar collapse, navigation groups and persistence |
+| [components/Topbar.jsx](components/Topbar.jsx) | Breadcrumb, search, notifications and avatar |
+| [components/StatCard.jsx](components/StatCard.jsx) | Metric, trend, provisional state and period |
+| [components/DataTable.jsx](components/DataTable.jsx) | Sorting, pagination and id-ID numbers |
+| [index.html](index.html) | Interactive app and example data |
 
-State lokal memakai bps-sidebar-collapsed dan bps-active-page di localStorage. Toast pada aksi navigasi; chart sederhana CSS tanpa library chart eksternal.
+Local state uses `bps-sidebar-collapsed` and `bps-active-page` in localStorage. Navigation actions display toasts; the simple CSS chart has no external chart library.
 
-## Batas dan rujukan
+## Limits and references
 
-SVG choropleth disederhanakan; logo teks BPS dan chart merupakan contoh yang perlu data/asset resmi untuk produksi. Integrasi peta/chart produksi belum ditetapkan; jangan menyatakan prototype ini implementasi resmi.
+The SVG choropleth is simplified. The BPS text logo and chart are examples that require official assets and data in production. Production map and chart integration is not established; do not describe this prototype as the official implementation.
 
-[README root](../../README.md) memetakan [produk](../../PRODUCT.md), [desain](../../DESIGN.md), [API](../../docs/api.md) dan [guide](../../docs/guide.md).
+The [root README](../../README.md) maps [product](../../PRODUCT.md), [design](../../DESIGN.md), [API](../../docs/api.md) and [guide](../../docs/guide.md).
