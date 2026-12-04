@@ -1,5 +1,5 @@
-# Showcase app — Bun 1.3.14 (selaras packageManager di package.json)
-FROM oven/bun:1.3.14-slim AS builder
+# Showcase app — Bun 1.4.5 (selaras packageManager di package.json)
+FROM oven/bun:1.4.5-slim AS builder
 
 WORKDIR /app
 
@@ -10,7 +10,7 @@ COPY . .
 
 RUN bun run registry:build && bun run build
 
-FROM oven/bun:1.3.14-slim
+FROM oven/bun:1.4.5-slim
 
 WORKDIR /app
 

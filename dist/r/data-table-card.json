@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "data-table-card",
+  "registryDependencies": [
+    "https://design.kaltarastats.id/r/section-card.json",
+    "https://design.kaltarastats.id/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/patterns/data-table-card.tsx",
+      "content": "import type { ReactNode } from 'react'\n\nimport { cn } from '@/lib/utils'\nimport { SectionCard } from '@/components/patterns/section-card'\n\nexport interface DataTableCardSummaryItem {\n  label: string\n  value: ReactNode\n}\n\nexport interface DataTableCardProps {\n  title?: ReactNode\n  description?: ReactNode\n  summary?: DataTableCardSummaryItem[]\n  action?: ReactNode\n  /** Slot bawah (biasanya pagination). */\n  footer?: ReactNode\n  children: ReactNode\n  className?: string\n}\n\n/**\n * Pola kartu daftar tabel: header SectionCard + ringkasan + body scroll + footer.\n */\nexport function DataTableCard({\n  title,\n  description,\n  summary,\n  action,\n  footer,\n  children,\n  className,\n}: DataTableCardProps) {\n  const headerExtra =\n    summary && summary.length > 0 ? (\n      <dl className=\"flex flex-wrap gap-x-6 gap-y-1\">\n        {summary.map((item) => (\n          <div key={item.label} className=\"min-w-0\">\n            <dt className=\"text-xs text-content-tertiary\">{item.label}</dt>\n            <dd className=\"text-sm font-semibold tabular-nums text-content-primary\">\n              {item.value}\n            </dd>\n          </div>\n        ))}\n      </dl>\n    ) : undefined\n\n  return (\n    <SectionCard\n      title={title}\n      description={description}\n      action={action}\n      headerExtra={headerExtra}\n      noPadding\n      className={className}\n    >\n      <div className=\"overflow-x-auto\">{children}</div>\n      {footer ? (\n        <div\n          className={cn(\n            'flex items-center justify-between gap-3 border-t border-border-subtle px-6 py-4'\n          )}\n        >\n          {footer}\n        </div>\n      ) : null}\n    </SectionCard>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/patterns/data-table-card.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

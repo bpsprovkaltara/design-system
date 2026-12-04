@@ -10,7 +10,7 @@ A single source tree contains the private library and showcase SPA. Repository-o
 |---|---|
 | Library and showcase | React 19.2.6, TypeScript 6.0.3 and Vite 8.0.11, resolved in `bun.lock` |
 | Testing | Vitest 4.1.5, Testing Library and jsdom; versions resolve in `bun.lock` |
-| Tooling | Bun 1.3.14 in `package.json`; Node 24 in `.node-version` for Vitest and TypeScript |
+| Tooling | Bun 1.4.5 in `package.json`; Node 24 in `.node-version` for Vitest and TypeScript |
 | UI | Tailwind 4 CSS-first, React Router 7, shadcn/ui new-york and Radix UI |
 
 ## System context

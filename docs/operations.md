@@ -17,7 +17,7 @@ The showcase declares no runtime credentials; Docker sets `NODE_ENV=production`.
 
 ## Build and image
 
-The two-stage Dockerfile uses `oven/bun:1.3.14-slim`, installs with `bun install --frozen-lockfile --ignore-scripts`, then runs `bun run registry:build && bun run build`. The runtime installs `serve@14.2.4`, copies `dist`, runs as non-root `bun`, and serves port 8081 with `bun run --bun serve dist -l 8081 -s -n` (SPA fallback, no clipboard).
+The two-stage Dockerfile uses `oven/bun:1.4.5-slim`, installs with `bun install --frozen-lockfile --ignore-scripts`, then runs `bun run registry:build && bun run build`. The runtime installs `serve@14.2.4`, copies `dist`, runs as non-root `bun`, and serves port 8081 with `bun run --bun serve dist -l 8081 -s -n` (SPA fallback, no clipboard).
 
 The library build emits ESM, CJS, types, compiled `styles.css`, and raw `tokens.css` and `fonts.css`. Library and showcase builds share `dist`; build the appropriate target rather than assuming one output serves both.
 

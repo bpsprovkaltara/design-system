@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "app-topbar",
+  "registryDependencies": [
+    "https://design.kaltarastats.id/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/app-topbar.tsx",
+      "content": "'use client'\n\nimport * as React from 'react'\nimport { cn } from '@/lib/utils'\n\nexport interface AppTopbarProps extends React.HTMLAttributes<HTMLElement> {\n  /**\n   * @deprecated Prefer `start` / children slots. Kept for backward compatibility\n   * with the v4 stub that only accepted a title string.\n   */\n  appTitle?: string\n  /** Leading content (breadcrumbs, page context, mobile menu trigger). */\n  start?: React.ReactNode\n  /** Trailing content (actions, notifications, user menu). */\n  end?: React.ReactNode\n}\n\nexport function AppTopbar({ appTitle, start, end, className, children, ...props }: AppTopbarProps) {\n  return (\n    <header\n      data-slot=\"app-topbar\"\n      className={cn(\n        'flex h-topbar shrink-0 items-center gap-3 border-b border-border bg-card px-4 sm:px-6 lg:px-8',\n        className\n      )}\n      {...props}\n    >\n      <div className=\"flex min-w-0 flex-1 items-center gap-3\">\n        {start}\n        {appTitle && !start && !children ? (\n          <p className=\"truncate text-sm font-semibold text-foreground\">{appTitle}</p>\n        ) : null}\n        {children}\n      </div>\n      {end ? <div className=\"ml-auto flex shrink-0 items-center gap-2\">{end}</div> : null}\n    </header>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/app-topbar.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

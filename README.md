@@ -52,12 +52,12 @@ Resolved versions come from the runtime document of `bun.lock`; the manifest def
 | Dates | react-day-picker + date-fns |
 | Icons | lucide-react |
 | Testing | Vitest 4.1.5 + Testing Library + jsdom |
-| Package manager | Bun 1.3.14 |
+| Package manager | Bun 1.4.5 |
 | Node.js | 24 for repo tooling (`.node-version`); package/registry consumers ≥20 |
 
 ## Quick start
 
-Prerequisites for developing the showcase: Node 24 (`.node-version`), Bun 1.3.14, and access to the dependency registry if needed.
+Prerequisites for developing the showcase: Node 24 (`.node-version`), Bun 1.4.5, and access to the dependency registry if needed.
 
 ```bash
 bun install
