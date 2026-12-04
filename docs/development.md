@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-Use Node 24 from `.node-version` for Vitest and TypeScript tooling, and Bun 1.3.14 from `package.json`. Consumers do not inherit the Node tooling requirement. Check `node --version` and `bun --version`; `preinstall` rejects npm and pnpm. The resolved `bun.lock` versions are React 19.2.6, Vite 8.0.11, TypeScript 6.0.3 and Vitest 4.1.5.
+Use Node 24 from `.node-version` for Vitest and TypeScript tooling, and Bun 1.4.5 from `package.json`. Consumers do not inherit the Node tooling requirement. Check `node --version` and `bun --version`; `preinstall` rejects npm and pnpm. The resolved `bun.lock` versions are React 19.2.6, Vite 8.0.11, TypeScript 6.0.3 and Vitest 4.1.5.
 
 ## Local setup
 

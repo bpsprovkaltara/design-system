@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress-audit",
+  "registryDependencies": [
+    "https://design.kaltarastats.id/r/progress.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/progress-audit.tsx",
+      "content": "import * as React from 'react'\nimport { Progress } from '@/components/ui/progress'\n\nexport interface ProgressAuditProps {\n  totalChecklist: number\n  completedChecklist: number\n}\n\nexport function ProgressAudit({ totalChecklist, completedChecklist }: ProgressAuditProps) {\n  const safeTotal = Math.max(totalChecklist, 1)\n  const progress = Math.min(Math.round((completedChecklist / safeTotal) * 100), 100)\n\n  return (\n    <div className=\"rounded-lg border bg-card p-4 space-y-2\">\n      <p className=\"text-sm font-medium text-foreground\">Progress Kelengkapan Dokumen</p>\n      <Progress value={progress} />\n      <p className=\"text-xs text-muted-foreground\">\n        {completedChecklist}/{safeTotal} indikator terpenuhi ({progress}%)\n      </p>\n    </div>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/progress-audit.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

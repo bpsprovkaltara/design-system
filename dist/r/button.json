@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "dependencies": [
+    "class-variance-authority@^0.7.0",
+    "lucide-react@^1.14.0",
+    "radix-ui@^1.6.7"
+  ],
+  "registryDependencies": [
+    "https://design.kaltarastats.id/r/button-variants.json",
+    "https://design.kaltarastats.id/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/button.tsx",
+      "content": "'use client'\n\nimport * as React from 'react'\nimport { type VariantProps } from 'class-variance-authority'\nimport { Loader2 } from 'lucide-react'\nimport { Slot } from 'radix-ui'\n\nimport { cn } from '@/lib/utils'\nimport { buttonVariants } from '@/components/ui/button-variants'\n\ntype ButtonBaseProps = VariantProps<typeof buttonVariants> & {\n  className?: string\n  loading?: boolean\n  iconLeft?: React.ReactNode\n  iconRight?: React.ReactNode\n}\n\ntype NativeButtonProps = ButtonBaseProps &\n  Omit<React.ComponentProps<'button'>, keyof ButtonBaseProps | 'asChild'> & {\n    asChild?: false\n  }\n\ntype SlottedButtonProps = ButtonBaseProps &\n  Omit<React.HTMLAttributes<HTMLElement>, keyof ButtonBaseProps | 'disabled'> &\n  React.RefAttributes<HTMLElement> & {\n    asChild: true\n    children: React.ReactNode\n    disabled?: boolean\n  }\n\nexport type ButtonProps = NativeButtonProps | SlottedButtonProps\n\nfunction Button({\n  className,\n  variant = 'default',\n  size = 'default',\n  asChild = false,\n  loading = false,\n  iconLeft,\n  iconRight,\n  children,\n  disabled,\n  onClick,\n  onClickCapture,\n  ...props\n}: ButtonProps) {\n  const isDisabled = Boolean(disabled || loading)\n\n  function handleClickCapture(event: React.MouseEvent<HTMLElement>) {\n    if (asChild && isDisabled) {\n      event.preventDefault()\n      event.stopPropagation()\n      return\n    }\n\n    ;(onClickCapture as React.MouseEventHandler<HTMLElement> | undefined)?.(event)\n  }\n\n  function handleClick(event: React.MouseEvent<HTMLElement>) {\n    if (asChild && isDisabled) {\n      event.preventDefault()\n      event.stopPropagation()\n      return\n    }\n\n    ;(onClick as React.MouseEventHandler<HTMLElement> | undefined)?.(event)\n  }\n\n  if (asChild) {\n    return (\n      <Slot.Root\n        {...(props as Omit<React.HTMLAttributes<HTMLElement>, keyof ButtonBaseProps>)}\n        data-slot=\"button\"\n        data-variant={variant}\n        data-size={size}\n        className={cn(buttonVariants({ variant, size, className }))}\n        aria-disabled={isDisabled || undefined}\n        data-disabled={isDisabled ? true : undefined}\n        onClickCapture={handleClickCapture}\n        onClick={handleClick}\n      >\n        {loading ? (\n          <Loader2 className=\"animate-spin\" aria-hidden=\"true\" />\n        ) : (\n          iconLeft && <span aria-hidden=\"true\">{iconLeft}</span>\n        )}\n        <Slot.Slottable>{children}</Slot.Slottable>\n        {!loading && iconRight && <span aria-hidden=\"true\">{iconRight}</span>}\n      </Slot.Root>\n    )\n  }\n\n  return (\n    <button\n      {...(props as React.ComponentProps<'button'>)}\n      data-slot=\"button\"\n      data-variant={variant}\n      data-size={size}\n      className={cn(buttonVariants({ variant, size, className }))}\n      disabled={isDisabled}\n      aria-disabled={isDisabled || undefined}\n      onClickCapture={onClickCapture as React.MouseEventHandler<HTMLButtonElement> | undefined}\n      onClick={onClick as React.MouseEventHandler<HTMLButtonElement> | undefined}\n    >\n      {loading ? (\n        <Loader2 className=\"animate-spin\" aria-hidden=\"true\" />\n      ) : (\n        iconLeft && <span aria-hidden=\"true\">{iconLeft}</span>\n      )}\n      <Slot.Slottable>{children}</Slot.Slottable>\n      {!loading && iconRight && <span aria-hidden=\"true\">{iconRight}</span>}\n    </button>\n  )\n}\n\nexport { Button, buttonVariants }\n",
+      "type": "registry:ui",
+      "target": "@ui/button.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

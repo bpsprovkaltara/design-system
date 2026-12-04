@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-persisted-collapsed",
+  "files": [
+    {
+      "path": "src/hooks/use-persisted-collapsed.ts",
+      "content": "'use client'\n\nimport * as React from 'react'\n\n/**\n * State collapse sidebar yang disimpan di `localStorage`.\n * Render pertama selalu `defaultCollapsed` (hindari mismatch SSR); nilai\n * tersimpan dihidupkan setelah mount.\n */\nexport function usePersistedCollapsed(\n  storageKey: string,\n  defaultCollapsed = false\n): readonly [boolean, (next: boolean) => void] {\n  const [collapsed, setCollapsed] = React.useState(defaultCollapsed)\n\n  React.useEffect(() => {\n    let stored: string | null = null\n    try {\n      stored = localStorage.getItem(storageKey)\n    } catch {\n      return\n    }\n    if (stored !== 'true' && stored !== 'false') return\n    React.startTransition(() => {\n      setCollapsed(stored === 'true')\n    })\n  }, [storageKey])\n\n  const updateCollapsed = React.useCallback(\n    (next: boolean) => {\n      setCollapsed(next)\n      try {\n        localStorage.setItem(storageKey, String(next))\n      } catch {\n        // storage diblokir: state tetap berlaku di memori\n      }\n    },\n    [storageKey]\n  )\n\n  return [collapsed, updateCollapsed] as const\n}\n",
+      "type": "registry:hook",
+      "target": "@hooks/use-persisted-collapsed.ts"
+    }
+  ],
+  "type": "registry:hook"
+}

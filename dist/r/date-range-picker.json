@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-range-picker",
+  "dependencies": [
+    "date-fns@^4.1.0",
+    "lucide-react@^1.14.0",
+    "react-day-picker@^9.14.0"
+  ],
+  "registryDependencies": [
+    "https://design.kaltarastats.id/r/button.json",
+    "https://design.kaltarastats.id/r/calendar.json",
+    "https://design.kaltarastats.id/r/popover.json",
+    "https://design.kaltarastats.id/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/date-range-picker.tsx",
+      "content": "'use client'\n\nimport * as React from 'react'\nimport { format } from 'date-fns'\nimport { id } from 'date-fns/locale'\nimport { type DateRange } from 'react-day-picker'\nimport { Calendar as CalendarIcon, X } from 'lucide-react'\n\nimport { cn } from '@/lib/utils'\nimport { Button } from '@/components/ui/button'\nimport { Calendar } from '@/components/ui/calendar'\nimport { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'\n\nexport interface DateRangePickerProps {\n  /** Controlled bila diberikan. `null` = kosong (controlled). */\n  range?: DateRange | null\n  onChange?: (range?: DateRange) => void\n  placeholder?: string\n  className?: string\n  disabled?: boolean\n  clearable?: boolean\n}\n\nfunction formatRange(range: DateRange | undefined): string {\n  if (!range?.from) return ''\n  if (!range.to) return format(range.from, 'dd MMM yyyy', { locale: id })\n  return `${format(range.from, 'dd MMM', { locale: id })} – ${format(range.to, 'dd MMM yyyy', { locale: id })}`\n}\n\nexport function DateRangePicker({\n  range,\n  onChange,\n  placeholder = 'Pilih rentang tanggal',\n  className,\n  disabled = false,\n  clearable = true,\n}: DateRangePickerProps) {\n  const isControlled = range !== undefined\n  const [internalRange, setInternalRange] = React.useState<DateRange | undefined>(\n    range ?? undefined\n  )\n  const actualRange = isControlled ? (range ?? undefined) : internalRange\n  const showClear = clearable && actualRange?.from && !disabled\n\n  const handleSelect = (r: DateRange | undefined) => {\n    if (!isControlled) setInternalRange(r)\n    onChange?.(r)\n  }\n\n  const displayText = formatRange(actualRange)\n\n  return (\n    <div className=\"relative\">\n      <Popover>\n        <PopoverTrigger asChild>\n          <Button\n            variant=\"outline\"\n            disabled={disabled}\n            className={cn(\n              'w-full justify-start text-left font-medium border-border bg-background hover:bg-muted hover:border-border-strong transition-all shadow-sm group',\n              !actualRange?.from && 'text-muted-foreground font-normal',\n              showClear && 'pr-8',\n              className\n            )}\n          >\n            <CalendarIcon className=\"mr-2 h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors\" />\n            <span className=\"flex-1 truncate\">{displayText || placeholder}</span>\n          </Button>\n        </PopoverTrigger>\n        <PopoverContent\n          className=\"w-auto p-0 border-border shadow-xl animate-in fade-in slide-in-from-top-2 duration-200\"\n          align=\"start\"\n        >\n          <Calendar\n            mode=\"range\"\n            selected={actualRange}\n            onSelect={handleSelect}\n            autoFocus\n            numberOfMonths={2}\n            className=\"bg-background rounded-md\"\n          />\n        </PopoverContent>\n      </Popover>\n      {showClear && (\n        <button\n          type=\"button\"\n          aria-label=\"Hapus rentang tanggal\"\n          onClick={() => handleSelect(undefined)}\n          className=\"absolute right-2 top-1/2 -translate-y-1/2 rounded-sm p-1 text-muted-foreground opacity-60 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n        >\n          <X className=\"h-3 w-3\" aria-hidden=\"true\" />\n        </button>\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/date-range-picker.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}
