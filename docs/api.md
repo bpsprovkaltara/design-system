@@ -32,7 +32,7 @@ This repository owns the source and includes local extensions, so the API does n
 | Component | Principal contract |
 |---|---|
 | AppShell | Required groups and children; activeId; collapsed/defaultCollapsed/onCollapsedChange; onNavigate/renderLink; logo/collapsedLogo; sidebarFooter/mobileSidebarFooter; desktopBreakpoint md/lg; topbarStart/topbarEnd/appTitle; className/mainClassName |
-| AppSidebar/AppTopbar | Chrome primitives for shell composition; the consumer adapter controls routing |
+| AppSidebar/AppTopbar | Chrome primitives for shell composition; the consumer adapter controls routing. `AppSidebarNavItem.children` (one level) turns an item into a disclosure toggle that opens when `activeId` is one of its children; put the module overview as the first child. The collapsed rail shows children in a menu beside the icon |
 | FormSheet | title and children required; description, trigger, open/onOpenChange, footer, className, side right/left (default right). children/footer may be functions receiving close; width is set by className, without a dedicated style prop |
 | FormDialog | Dialog-based form overlay; see FormDialogProps. Controlled/uncontrolled; children may be a function receiving `close()`; no footer slot, which is only in FormSheet |
 | CommandSearch | value/defaultValue/onValueChange; open/onOpenChange; placeholder/label; loading/loadingLabel/emptyLabel; enableShortcut default true (Ctrl/⌘K); children with search results; className/panelClassName/inputClassName |

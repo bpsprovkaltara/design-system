@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **`FileUpload`**: prop `maxSize` dan `onReject`.
 - **`Combobox`**: field `description` pada opsi (ditampilkan dan ikut dicari) dan prop `allowDeselect` (default `true`, perilaku lama; `false` agar memilih ulang tidak mengosongkan nilai).
 - **`DatePicker`**: prop `formatStr` (default `'dd MMMM yyyy'`, sama seperti sebelumnya).
+- **`AppSidebar`**: item bertingkat satu level lewat `children`. Induk menjadi tombol buka-tutup (`aria-expanded`/`aria-controls`) dan terbuka sendiri bila `activeId` menunjuk salah satu anaknya; anak ditampilkan menjorok dengan garis panduan. Di rail yang diciutkan, anak dibuka dalam menu di samping ikon. Item tanpa `children` tidak berubah.
 
 ### Fixed
 
