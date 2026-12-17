@@ -1019,19 +1019,24 @@
   color: hsl(var(--content-secondary));
 }
 
-/* === Focus Ring (WCAG 2.1 AA) === */
-:focus-visible {
-  outline: 2px solid hsl(var(--ring));
-  outline-offset: 2px;
-  border-radius: var(--radius-sm);
-}
+/* === Focus Ring (WCAG 2.1 AA) ===
+   Default di @layer base, bukan unlayered: deklarasi unlayered selalu menang
+   atas @layer utilities, sehingga komponen yang sengaja memakai outline-none
+   (penanda fokusnya di pembungkus, mis. command-input) tetap mendapat outline
+   kedua. Di dalam base, utilitas outline-none / focus-visible:* menang. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
 
-/* Permukaan gelap butuh cincin fokusnya sendiri: --ring adalah token light
-   theme dan praktis tak terlihat di atas sidebar. Aturan ini unlayered dan
-   lebih spesifik, jadi menang atas :focus-visible di atas — utilitas
-   focus-visible:ring-* tidak bisa, karena utilitas hidup di dalam @layer. */
-[data-slot='app-sidebar'] :focus-visible {
-  outline-color: hsl(var(--sidebar-ring));
+  /* Permukaan gelap butuh cincin fokusnya sendiri: --ring adalah token light
+     theme dan praktis tak terlihat di atas sidebar. Selektor ini lebih
+     spesifik, jadi menang atas :focus-visible di atas dalam layer yang sama. */
+  [data-slot='app-sidebar'] :focus-visible {
+    outline-color: hsl(var(--sidebar-ring));
+  }
 }
 
 /* === Skeleton Animation === */

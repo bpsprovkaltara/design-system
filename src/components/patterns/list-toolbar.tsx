@@ -1,0 +1,150 @@
+'use client'
+
+import { useState, type ReactNode } from 'react'
+import { ChevronDown, Search, SlidersHorizontal, X } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
+import { cn } from '@/lib/utils'
+import { Input } from '@/components/ui/input'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+
+export interface ListToolbarActiveFilter {
+  key: string
+  /** Teks badge, mis. "Status: PNS". */
+  label: string
+  onRemove: () => void
+}
+
+export interface ListToolbarProps {
+  /** Deret chip cakupan (mis. SatkerFilterChips `nowrap`); digeser horizontal. */
+  chips?: ReactNode
+  search?: {
+    label: string
+    placeholder?: string
+    defaultValue?: string
+    onSubmit: (value: string) => void
+  }
+  /** Isi popover Filter; tombol Filter hanya tampil bila ada. */
+  filters?: ReactNode
+  activeFilters?: ListToolbarActiveFilter[]
+  /** Isi hanya saat ada filter aktif (termasuk chip); tombol Reset mengikutinya. */
+  onReset?: () => void
+  /** Teks ringkas di baris kedua, mis. "412 pegawai". */
+  summary?: ReactNode
+  /** Aksi halaman (mis. Tambah) di kanan baris pencarian. */
+  actions?: ReactNode
+}
+
+/**
+ * Kartu filter daftar, berdiri sendiri di atas
+ * kartu tabel: baris chip cakupan yang bisa digeser; baris kedua pencarian
+ * yang melebar + tombol Filter (popover) + aksi halaman; baris tipis berisi
+ * ringkasan, filter aktif sebagai badge yang bisa dihapus, dan Reset.
+ */
+export function ListToolbar({
+  chips,
+  search,
+  filters,
+  activeFilters = [],
+  onReset,
+  summary,
+  actions,
+}: ListToolbarProps) {
+  const [kata, setKata] = useState(search?.defaultValue ?? '')
+  const jumlahAktif = activeFilters.length
+  const adaBarisAtas = Boolean(chips || search || filters || actions)
+
+  return (
+    <Card variant="surface" className="space-y-3 p-4 sm:px-5">
+      {chips ? (
+        // Pudar di tepi kanan menandakan masih ada chip; pr-6 menjaga chip
+        // terakhir tetap utuh bila tidak ada yang tersembunyi.
+        <div className="overflow-x-auto pr-6 [mask-image:linear-gradient(to_right,black_calc(100%-24px),transparent)] [scrollbar-width:none]">
+          {chips}
+        </div>
+      ) : null}
+      {search || filters || actions ? (
+        <div className="flex flex-wrap items-center gap-2">
+          {search ? (
+            <form
+              role="search"
+              className="relative min-w-48 flex-1"
+              onSubmit={(e) => {
+                e.preventDefault()
+                search.onSubmit(kata.trim())
+              }}
+            >
+              <Search
+                aria-hidden
+                className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+              />
+              <Input
+                type="search"
+                aria-label={search.label}
+                placeholder={search.placeholder}
+                value={kata}
+                onChange={(e) => setKata(e.target.value)}
+                className="h-8 pl-9"
+              />
+            </form>
+          ) : null}
+          {filters ? (
+            <Popover>
+              <PopoverTrigger asChild>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant={jumlahAktif > 0 ? 'secondary' : 'outline'}
+                  className="w-full justify-between sm:w-44"
+                >
+                  <span className="inline-flex items-center gap-1.5">
+                    <SlidersHorizontal aria-hidden />
+                    Filter{jumlahAktif > 0 ? ` (${jumlahAktif})` : ''}
+                  </span>
+                  <ChevronDown aria-hidden className="text-muted-foreground" />
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent align="end" className="w-72 space-y-3">
+                {filters}
+              </PopoverContent>
+            </Popover>
+          ) : null}
+          {actions ? (
+            <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>
+          ) : null}
+        </div>
+      ) : null}
+      {summary || jumlahAktif > 0 || onReset ? (
+        <div
+          className={cn(
+            'flex flex-wrap items-center gap-2 text-xs text-content-tertiary',
+            adaBarisAtas && 'border-t border-border-subtle pt-3'
+          )}
+        >
+          {summary ? <span className="tabular-nums">{summary}</span> : null}
+          {activeFilters.map((f) => (
+            <span
+              key={f.key}
+              className="inline-flex items-center gap-1 rounded-full bg-brand-primary/10 py-0.5 pl-2.5 pr-1 font-medium text-content-primary"
+            >
+              {f.label}
+              <button
+                type="button"
+                onClick={f.onRemove}
+                aria-label={`Hapus filter ${f.label}`}
+                className="inline-flex size-5 items-center justify-center rounded-full hover:bg-brand-primary/15 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand-primary"
+              >
+                <X aria-hidden className="size-3" />
+              </button>
+            </span>
+          ))}
+          {onReset ? (
+            <Button type="button" size="xs" variant="ghost" onClick={onReset}>
+              Reset
+            </Button>
+          ) : null}
+        </div>
+      ) : null}
+    </Card>
+  )
+}

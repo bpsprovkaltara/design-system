@@ -122,7 +122,8 @@ export function CommandSearch({
         onBlur={() => setOpen(false)}
         placeholder={placeholder}
         aria-keyshortcuts="Meta+K Control+K"
-        wrapperClassName="border-b-0"
+        // Satu penanda fokus saja: ring focus-within di root, bukan ring kedua di wrapper input.
+        wrapperClassName="border-b-0 has-[:focus-visible]:ring-0"
         className={cn('h-9', inputClassName)}
       >
         {/* eslint-disable-next-line jsx-a11y/role-supports-aria-props -- cmdk supplies the combobox role and defaults aria-expanded to true. */}
