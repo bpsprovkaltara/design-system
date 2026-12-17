@@ -81,7 +81,7 @@ import { DataTable } from '@bpsprovkaltara/design-system'
 
 ## Patterns and hooks
 
-Patterns include EmptyState, SectionCard, DataTableCard, FilterChips, SectionTabs/resolveActiveTab and PageSkeleton with props/types. EmptyState requires title; illustration accepts empty/search/error or ReactNode, plus description, action/secondaryAction, compact and className. FilterChips supports renderLink; the app determines href and navigation.
+Patterns include EmptyState, SectionCard, DataTableCard, ListToolbar, FilterChips, SectionTabs/resolveActiveTab and PageSkeleton with props/types. EmptyState requires title; illustration accepts empty/search/error or ReactNode, plus description, action/secondaryAction, compact and className. FilterChips supports renderLink; the app determines href and navigation. ListToolbar is the filter card placed above DataTableCard: optional `chips` (scrolls horizontally), `search` (`label`, `onSubmit` with the trimmed value), `filters` (popover content; the Filter button appears only when set), `activeFilters` (removable badges, counted on the Filter button), `onReset`, `summary` and `actions`. It holds no URL state; the app applies filters. DataTableCard hides its footer strip when the footer renders nothing.
 
 Hooks include useToast (mount Toaster in the tree) and usePersistedCollapsed; useTheme is exported from theme-toggle. `cn` combines clsx and tailwind-merge.
 

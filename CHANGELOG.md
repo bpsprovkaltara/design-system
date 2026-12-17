@@ -13,10 +13,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **`FileUpload`**: prop `maxSize` dan `onReject`.
 - **`Combobox`**: field `description` pada opsi (ditampilkan dan ikut dicari) dan prop `allowDeselect` (default `true`, perilaku lama; `false` agar memilih ulang tidak mengosongkan nilai).
 - **`DatePicker`**: prop `formatStr` (default `'dd MMMM yyyy'`, sama seperti sebelumnya).
+- **`ListToolbar`** (#57): kartu filter daftar di atas `DataTableCard`: chip cakupan yang bisa digeser, pencarian, tombol Filter dengan popover dan jumlah filter aktif, aksi halaman, lalu ringkasan, badge filter aktif yang bisa dihapus dan Reset. Diekspor dari barrel (`ListToolbar`, `ListToolbarProps`, `ListToolbarActiveFilter`) dan tersedia sebagai item registry `list-toolbar`. Konsumen yang punya salinan lokal (Menara) bisa menggantinya dengan item ini.
 - **`AppSidebar`**: item bertingkat satu level lewat `children`. Induk menjadi tombol buka-tutup (`aria-expanded`/`aria-controls`) dan terbuka sendiri bila `activeId` menunjuk salah satu anaknya; anak ditampilkan menjorok dengan garis panduan. Di rail yang diciutkan, anak dibuka dalam menu di samping ikon. Item tanpa `children` tidak berubah.
 
 ### Fixed
 
+- **Fokus default (#58)**: aturan `:focus-visible` di `tokens.css` (registry `bps-tokens`) pindah ke `@layer base`, sehingga `outline-none` / `focus-visible:outline-none` pada komponen berlaku lagi. Komponen yang tidak mengatur fokusnya sendiri tetap mendapat outline yang sama. Konsumen bisa menghapus override seperti `[data-slot="command-input"]:focus-visible { outline: none }`.
+- **`CommandSearch` (#59)**: hanya satu ring fokus (di kartu pencarian); pembungkus input tidak lagi menggambar ring kedua. Konsumen bisa menghapus `[&_[data-slot=command-input-wrapper]]:ring-0!`.
+- **`DataTableCard` (#60)**: strip footer disembunyikan (`empty:hidden`) bila komponen `footer` merender `null`, mis. `TablePagination` satu halaman.
 - **`AppShell`**: pemulihan status sidebar tidak menganimasikan perubahan lebar; toggle pengguna tetap mengaktifkan transisi.
 - **Aksesibilitas (#29, #30, #32, #33)**: target `aria-controls` pada `CommandSearch` tetap tersedia saat panel tertutup. Skeleton dekoratif disembunyikan dari teknologi bantu dan wrapper loading menyediakan status bernama. `DatePicker` dan `DateInput` meneruskan atribut label dan validasi ke tombol pemicu. Wilayah gulir utama `AppShell` dapat dijangkau dengan Tab.
 - **Audit dependensi (#35)**: perbarui tooling dan resolusi transitif. Minimum peer opsional `zod` naik ke `^4.6.6`. CI menolak temuan audit dengan tingkat `high` atau lebih tinggi.

@@ -5,6 +5,15 @@ import { CommandSearch } from './command-search'
 import { CommandGroup, CommandItem } from './command'
 
 describe('CommandSearch', () => {
+  it('draws a single focus ring: on the root, not again on the input wrapper (#59)', () => {
+    const { container } = render(<CommandSearch />)
+    const wrapper = container.querySelector('[data-slot="command-input-wrapper"]')!
+    expect(wrapper.closest('[data-slot="command"]')).toHaveClass('focus-within:ring-2')
+    expect(wrapper).toHaveClass('has-[:focus-visible]:ring-0')
+    expect(wrapper).not.toHaveClass('has-[:focus-visible]:ring-2')
+    expect(screen.getByRole('combobox')).toHaveClass('focus-visible:outline-none')
+  })
+
   it('keeps the controlled list reference valid while closed, empty and populated (#29)', async () => {
     const user = userEvent.setup()
     const { rerender } = render(<CommandSearch />)
