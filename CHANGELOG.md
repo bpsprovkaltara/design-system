@@ -18,6 +18,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 
+- **`cn()`**: ukuran font token (`text-caption`, `text-body-sm`, dan sejenisnya) tidak lagi hilang saat digabung dengan warna teks, dan warna teks `Button` tidak lagi terbuang. Tampilan berubah: mis. `Badge` kembali ke 12px dari 16px. Aplikasi konsumen perlu memperbarui `cn()` masing-masing (item registry `utils`).
 - **Fokus default (#58)**: aturan `:focus-visible` di `tokens.css` (registry `bps-tokens`) pindah ke `@layer base`, sehingga `outline-none` / `focus-visible:outline-none` pada komponen berlaku lagi. Komponen yang tidak mengatur fokusnya sendiri tetap mendapat outline yang sama. Konsumen bisa menghapus override seperti `[data-slot="command-input"]:focus-visible { outline: none }`.
 - **`CommandSearch` (#59)**: hanya satu ring fokus (di kartu pencarian); pembungkus input tidak lagi menggambar ring kedua. Konsumen bisa menghapus `[&_[data-slot=command-input-wrapper]]:ring-0!`.
 - **`DataTableCard` (#60)**: strip footer disembunyikan (`empty:hidden`) bila komponen `footer` merender `null`, mis. `TablePagination` satu halaman.
