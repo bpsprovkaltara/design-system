@@ -53,6 +53,16 @@ CI checks on `main` and `v3` include frozen install, typecheck, lint, client dir
 
 The registry build (`bun run registry:build`) generates `registry.json` from source and writes `public/r/*.json`; neither is committed. Vite copies the registry to `dist/r/`. Items are available at `https://design.kaltarastats.id/r/<item>.json`; consumers configure namespace `@bps` and use `shadcn add @bps/<item>`. For local checks, set `REGISTRY_BASE_URL=http://localhost:4010` when building and serve `public/` on that port. See `docs/adr/0003-distribute-via-shadcn-registry.md`.
 
+Apps track their registry copies with `scripts/bps-ui.mjs` (registry item `bps-ui-sync`) and `bps-ui.lock.json`; see `docs/adr/0005-consumer-lock-file.md`. Run `node scripts/bps-ui.mjs <command>` in the app:
+
+| Command | Network | Behavior |
+|---|---|---|
+| `adopt` | yes | Records existing copies; lists those that differ from the registry |
+| `check` | no | Exits 1 if a copy differs from the recorded version; for CI |
+| `status` | yes | Lists outdated, differing and forked items |
+| `update [item...]` | yes | Updates outdated or named items; refuses while a copy has local edits, or when a differing app file is not in the lock |
+| `update <item> --overwrite` | yes | Discards local edits of the named items only |
+
 ## Health check and monitoring
 
 The showcase uses SPA fallback rather than a library health endpoint; inspect container status, logs, HTTP root and deep routes, CSS and fonts. The Dockerfile has no HEALTHCHECK. Monitoring, intervals and escalation contacts are operator-maintained. A CDN font failure should fall back rather than stop the application.

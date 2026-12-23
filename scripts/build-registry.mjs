@@ -79,6 +79,11 @@ items.push({
   type: 'registry:file',
   files: [{ path: 'tokens.css', type: 'registry:file', target: '~/src/styles/bps-tokens.css' }],
 })
+items.push({
+  name: 'bps-ui-sync',
+  type: 'registry:file',
+  files: [{ path: 'scripts/bps-ui.mjs', type: 'registry:file', target: '~/scripts/bps-ui.mjs' }],
+})
 items.sort((a, b) => a.name.localeCompare(b.name))
 
 // Self-check: dijalankan di setiap CI dan Docker build
@@ -97,8 +102,8 @@ for (const item of items) {
   if ((item.dependencies ?? []).some((d) => /^react(-dom)?@/.test(d)))
     throw new Error(`${item.name}: react tidak boleh jadi dependency`)
 }
-if (items.length !== files.length + 1)
-  throw new Error(`jumlah item ${items.length} != file sumber ${files.length} + 1`)
+if (items.length !== files.length + 2)
+  throw new Error(`jumlah item ${items.length} != file sumber ${files.length} + 2`)
 
 const registry = {
   $schema: 'https://ui.shadcn.com/schema/registry.json',
