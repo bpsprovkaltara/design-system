@@ -36,7 +36,10 @@ function matchKeywords(_value: string, search: string, keywords?: string[]) {
   return i === query.length ? 0.5 : 0
 }
 
-export interface ComboboxProps {
+export interface ComboboxProps extends Pick<
+  React.ComponentProps<'button'>,
+  'id' | 'aria-label' | 'aria-labelledby' | 'aria-describedby' | 'aria-invalid'
+> {
   options: ComboboxOption[]
   value?: string
   onChange?: (value: string) => void
@@ -73,6 +76,7 @@ export function Combobox({
   inputWrapperClassName,
   disabled = false,
   allowDeselect = true,
+  ...triggerProps
 }: ComboboxProps) {
   const [open, setOpen] = React.useState(false)
 
@@ -84,6 +88,7 @@ export function Combobox({
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <Button
+          {...triggerProps}
           variant="outline"
           role="combobox"
           aria-expanded={open}

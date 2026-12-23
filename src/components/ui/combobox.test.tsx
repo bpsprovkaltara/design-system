@@ -138,4 +138,17 @@ describe('Combobox', () => {
     await userEvent.click(screen.getAllByText('Sama')[1])
     expect(onChange).toHaveBeenCalledWith('x2')
   })
+
+  it('forwards id and ARIA state to the trigger', () => {
+    render(
+      <>
+        <label htmlFor="kota">Kota</label>
+        <p id="hint">Wajib dipilih</p>
+        <Combobox id="kota" aria-describedby="hint" aria-invalid options={options} />
+      </>
+    )
+    const trigger = screen.getByRole('combobox', { name: 'Kota' })
+    expect(trigger).toHaveAccessibleDescription('Wajib dipilih')
+    expect(trigger).toBeInvalid()
+  })
 })
