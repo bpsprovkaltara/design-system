@@ -9,11 +9,11 @@ colors:
   surface-overlay: "hsl(218 70% 8%)"
   content-primary: "hsl(215 60% 13%)"
   content-secondary: "hsl(215 19% 35%)"
-  content-tertiary: "hsl(215 20% 65%)"
+  content-tertiary: "hsl(215 17% 42%)"
   content-disabled: "hsl(213 27% 84%)"
   content-inverse: "hsl(0 0% 100%)"
   content-brand: "hsl(214 52% 20%)"
-  content-accent: "hsl(28 87% 37%)"
+  content-accent: "hsl(28 87% 35%)"
   border-subtle: "hsl(36 30% 89%)"
   border-default: "hsl(214 32% 91%)"
   border-strong: "hsl(213 27% 84%)"
@@ -25,11 +25,11 @@ colors:
   brand-accent-fg: "hsl(218 70% 8%)"
   primary-foreground: "hsl(210 40% 98%)"
   card: "hsl(34 29% 94%)"
-  feedback-success: "hsl(161 94% 30%)"
+  feedback-success: "hsl(163 94% 24%)"
   feedback-success-bg: "hsl(152 81% 96%)"
-  feedback-warning: "hsl(32 95% 44%)"
+  feedback-warning: "hsl(28 87% 35%)"
   feedback-warning-bg: "hsl(40 100% 97%)"
-  feedback-danger: "hsl(0 72% 51%)"
+  feedback-danger: "hsl(0 74% 42%)"
   feedback-danger-bg: "hsl(0 86% 97%)"
   feedback-info: "hsl(214 89% 40%)"
   feedback-info-bg: "hsl(214 100% 96%)"
@@ -220,7 +220,7 @@ The consumer palette is the light-mode semantic tokens. The frontmatter is alrea
 ### Secondary
 
 - **Accent amber** (hsl(35 93% 54%)): `brand-accent`. Second accent, warning data, and the economy chart series.
-- **Amber text** (hsl(28 87% 37%)): `content-accent`. Amber text with sufficient contrast; do not use amber-500 for small text on a light canvas.
+- **Amber text** (hsl(28 87% 35%)): `content-accent`. Amber text with sufficient contrast; do not use amber-500 for small text on a light canvas.
 - **Text on amber** (hsl(218 70% 8%)): `brand-accent-fg`.
 
 ### Neutral
@@ -230,7 +230,7 @@ The consumer palette is the light-mode semantic tokens. The frontmatter is alrea
 - **Card surface** (hsl(34 29% 94%)): `card` and `surface-sunken`. The default card uses `card`; inset areas use `surface-sunken`. Both resolve to warm-100 in light mode.
 - **Primary text** (hsl(215 60% 13%)): `content-primary`. Also `surface-inverse`.
 - **Secondary text** (hsl(215 19% 35%)): `content-secondary`. Descriptions and captions.
-- **Tertiary text** (hsl(215 20% 65%)): `content-tertiary`. Placeholder.
+- **Tertiary text** (hsl(215 17% 42%)): `content-tertiary`. Placeholder.
 - **Disabled text** (hsl(213 27% 84%)): `content-disabled`.
 - **Inverse text** (hsl(0 0% 100%)): `content-inverse`. Text on dark surfaces.
 - **Subtle line** (hsl(36 30% 89%)): `border-subtle`. Also the input border (shadcn `--input` and `--border`).
@@ -246,9 +246,10 @@ The consumer palette is the light-mode semantic tokens. The frontmatter is alrea
 
 ### Feedback
 
-- **Success** (hsl(161 94% 30%)): `feedback-success`, with background `feedback-success-bg` (hsl(152 81% 96%)).
-- **Warning** (hsl(32 95% 44%)): `feedback-warning`, with background `feedback-warning-bg` (hsl(40 100% 97%)).
-- **Danger** (hsl(0 72% 51%)): `feedback-danger` and `data-negative`, with background `feedback-danger-bg` (hsl(0 86% 97%)).
+- **Success** (hsl(163 94% 24%)): `feedback-success`, with background `feedback-success-bg` (hsl(152 81% 96%)).
+- **Warning** (hsl(28 87% 35%)): `feedback-warning`, with background `feedback-warning-bg` (hsl(40 100% 97%)).
+- **Danger** (hsl(0 74% 42%)): `feedback-danger`, with background `feedback-danger-bg` (hsl(0 86% 97%)).
+- **Negative data** (hsl(0 72% 51%)): `data-negative`.
 - **Information** (hsl(214 89% 40%)): `feedback-info`, with background `feedback-info-bg` (hsl(214 100% 96%)).
 - **Neutral data** (hsl(215 20% 65%)): `data-neutral`.
 - **Highlight data** (hsl(38 96% 73%)): `data-highlight`.
