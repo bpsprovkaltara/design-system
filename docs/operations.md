@@ -17,7 +17,7 @@ The showcase declares no runtime credentials; Docker sets `NODE_ENV=production`.
 
 ## Build and image
 
-The two-stage Dockerfile uses `oven/bun:1.4.5-slim`, installs with `bun install --frozen-lockfile --ignore-scripts`, then runs `bun run registry:build && bun run build`. The runtime installs `serve@14.2.4`, copies `dist`, runs as non-root `bun`, and serves port 8081 with `bun run --bun serve dist -l 8081 -s -n` (SPA fallback, no clipboard).
+The two-stage Dockerfile uses `oven/bun:1.4.5-slim`, installs with `bun install --frozen-lockfile --ignore-scripts`, then runs `bun run registry:build && bun run build`. The runtime installs `serve@14.2.4`, copies `dist`, runs as non-root `bun`, and serves port 8081 with `bun run --bun serve dist -l 8081 -n` (no clipboard). `public/serve.json` limits the SPA fallback to the showcase routes and turns off directory listing, so a missing file or a bare directory returns 404.
 
 The library build emits ESM, CJS, types, compiled `styles.css`, and raw `tokens.css` and `fonts.css`. Library and showcase builds share `dist`; build the appropriate target rather than assuming one output serves both.
 
@@ -33,6 +33,8 @@ flowchart LR
 ```
 
 Traefik and its configured entrypoint must already be available, as must the external `proxy_network`.
+
+A deploy is complete only when `bun run registry:build && node scripts/registry-live-check.mjs` passes on the deployed commit.
 
 ```bash
 docker network inspect proxy_network
