@@ -275,6 +275,29 @@ The shadcn aliases physically live in the semantic block. background → surface
 **Warm exception.** warm-50/100/200 are already wrapped in hsl: use var(--warm-*) directly. When you need a channel/opacity, use hsl(var(--warm-*-hsl)). Do not use hsl(var(--warm-50)). The .dark mode replaces semantics and aliases in the same source.
 
 
+### Theme variants
+
+One family, three variants, selected with `data-ds-theme` on `<html>` or a wrapper. Everything above describes `internal`, the default (no attribute). Variants override part of layer B and the layer C aliases in `tokens.css`; the primitive scales, components and API stay the same, and `.dark` combines with every variant.
+
+| Variant | For | Status |
+|---|---|---|
+| `internal` | Staff and administrative apps (Kinara, Suaraku, Menara) | Default |
+| `teknis` | Data and technical-support apps (Sigura) | Available, light and dark |
+| `eksternal` | Public service apps | Reserved slot; inherits `internal` until its direction is decided |
+
+**Teknis** keeps the navy root and the BPS chart palette but trades the editorial paper feel for a modern, quiet data look:
+
+- Cool neutral canvas (`hsl(220 20% 98%)`) instead of warm paper; cards are white (`surface-raised`) with a hairline border.
+- Primary is navy-900; the single accent is BPS blue (`hsl(201 96% 32%)`, white text) for focus, links and key data. Amber is not the accent here.
+- Secondary becomes a light neutral fill with dark text.
+- Smaller radius: buttons and inputs 4px, dialogs 6px, cards 8px.
+- Thinner, neutral shadows; hairlines carry most separation.
+- Display text uses IBM Plex Sans (600, tighter tracking), not Fraunces.
+- Denser tables (36px header, 6px cell padding block) with tabular numbers.
+- Feedback, data and chart series tokens are unchanged so status reads the same in every app.
+
+**The Variant Alias Rule.** A variant block must restate every alias it depends on (`--background`, `--card`, `--radius`, `--shadow-*`, sidebar tokens), because `var()` in a custom property resolves where it is declared. Every token the light variant block overrides must also be overridden in its dark block. `src/tokens.contrast.test.ts` checks both teknis modes.
+
 ## Typography
 
 **Display font:** Fraunces (fallback Georgia, 'Times New Roman', serif)

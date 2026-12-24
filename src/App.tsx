@@ -5,6 +5,7 @@ import { ShowcaseLayout } from '@/layouts/ShowcaseLayout'
 import { ColorsPage } from '@/pages/foundations/ColorsPage'
 import { TypographyPage } from '@/pages/foundations/TypographyPage'
 import { SpacingPage } from '@/pages/foundations/SpacingPage'
+import { ThemesPage } from '@/pages/foundations/ThemesPage'
 import { OverviewPage } from '@/pages/overview/OverviewPage'
 import { InstallationPage } from '@/pages/overview/InstallationPage'
 import { ButtonsPage } from '@/pages/components/ButtonsPage'
@@ -50,6 +51,7 @@ function App() {
             <Route path="colors" element={<ColorsPage />} />
             <Route path="typography" element={<TypographyPage />} />
             <Route path="spacing" element={<SpacingPage />} />
+            <Route path="themes" element={<ThemesPage />} />
           </Route>
 
           {/* Components */}

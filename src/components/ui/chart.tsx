@@ -84,6 +84,7 @@ function BarChart({ data, className, showValues = true }: BarChartProps) {
               </span>
             )}
             <div
+              data-slot="bar-chart-track"
               className="flex w-full items-end overflow-hidden rounded-sm bg-warm-200"
               style={{ height: 80 }}
             >

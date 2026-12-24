@@ -934,6 +934,199 @@
 }
 
 /* ============================================================
+   VARIAN TEMA — data-ds-theme
+   ============================================================
+   Satu keluarga, tiga varian. Varian dipilih lewat atribut
+   `data-ds-theme` pada <html> atau pada pembungkus mana pun:
+
+     internal   (default, tanpa atribut) — aplikasi kepegawaian/administrasi
+     teknis     — aplikasi data dan dukungan teknis (mis. Sigura)
+     eksternal  — layanan publik (slot disiapkan, belum berisi token)
+
+   Varian hanya menimpa sebagian token Layer B dan alias Layer C; skala
+   primitif, komponen, dan API tidak berubah. Alias (`--background`,
+   `--card`, `--radius`, `--shadow-*`, dst.) ditulis ulang di blok varian
+   karena var() pada custom property dihitung di elemen tempat ia
+   dideklarasikan: tanpa penulisan ulang, alias tetap membawa nilai :root.
+
+   Teknis: kanvas netral sejuk (bukan kertas hangat), kartu putih ber-hairline,
+   navy tergelap sebagai warna utama, satu aksen biru BPS untuk fokus, tautan
+   dan data penting, radius lebih kecil, bayangan lebih tipis, display memakai
+   IBM Plex Sans (bukan Fraunces), dan tabel lebih rapat.
+   ============================================================ */
+
+[data-ds-theme='teknis'] {
+  /* Surface */
+  --surface-canvas:    220 20% 98%;
+  --surface-raised:    0 0% 100%;
+  --surface-sunken:    220 16% 96%;
+  --surface-inverse:   222 47% 11%;
+  --surface-overlay:   222 47% 6%;
+
+  /* Content */
+  --content-primary:   222 47% 11%;
+  --content-secondary: 218 15% 35%;
+  --content-tertiary:  218 12% 42%;
+  --content-disabled:  218 12% 78%;
+  --content-inverse:   0 0% 100%;
+  --content-brand:     var(--navy-800);
+  --content-accent:    201 96% 30%;
+
+  /* Border */
+  --border-subtle:     220 14% 92%;
+  --border-default:    220 13% 89%;
+  --border-strong:     218 12% 80%;
+  --border-brand:      var(--navy-800);
+  --border-focus:      201 96% 32%;
+
+  /* Brand */
+  --brand-primary:     var(--navy-900);
+  --brand-primary-fg:  0 0% 100%;
+  --brand-accent:      201 96% 32%;
+  --brand-accent-fg:   0 0% 100%;
+
+  /* shadcn/ui compat */
+  --background:           var(--surface-canvas);
+  --foreground:           var(--content-primary);
+  --card:                 var(--surface-raised);
+  --card-foreground:      var(--content-primary);
+  --popover:              var(--surface-raised);
+  --popover-foreground:   var(--content-primary);
+  --primary:              var(--brand-primary);
+  --primary-foreground:   var(--navy-50);
+  --secondary:            220 14% 93%;
+  --secondary-foreground: var(--content-primary);
+  --muted:                var(--surface-sunken);
+  --muted-foreground:     var(--content-secondary);
+  --accent:               var(--brand-accent);
+  --accent-foreground:    var(--brand-accent-fg);
+  --border:               var(--border-subtle);
+  --input:                var(--border-default);
+  --ring:                 var(--border-focus);
+
+  /* Sidebar — grafit kebiruan, aksen biru */
+  --sidebar-bg:           222 47% 7%;
+  --sidebar-foreground:   0 0% 100%;
+  --sidebar-muted:        218 14% 66%;
+  --sidebar-active:       199 89% 55%;
+  --sidebar-hover:        222 30% 14%;
+  --sidebar-ring:         199 89% 60%;
+  --sidebar-border:       222 30% 14%;
+
+  /* Shape — lebih kecil dari internal */
+  --radius-xs:   0.125rem;   /* 2px */
+  --radius-sm:   0.1875rem;  /* 3px */
+  --radius-md:   0.25rem;    /* 4px  — button, input */
+  --radius-lg:   0.375rem;   /* 6px  — dialog */
+  --radius-xl:   0.5rem;     /* 8px  — kartu */
+  --radius:      var(--radius-md);
+
+  /* Elevation — netral dan tipis; hairline melakukan sebagian besar kerja */
+  --elevation-1: 0 1px 2px 0 rgba(15, 23, 42, 0.04);
+  --elevation-2: 0 1px 2px 0 rgba(15, 23, 42, 0.05), 0 1px 1px 0 rgba(15, 23, 42, 0.03);
+  --elevation-3: 0 4px 12px -2px rgba(15, 23, 42, 0.07), 0 1px 2px 0 rgba(15, 23, 42, 0.04);
+  --elevation-4: 0 12px 24px -6px rgba(15, 23, 42, 0.10), 0 2px 4px -1px rgba(15, 23, 42, 0.05);
+  --elevation-5: 0 20px 40px -8px rgba(15, 23, 42, 0.14), 0 4px 8px -2px rgba(15, 23, 42, 0.06);
+  --shadow-xs:    var(--elevation-1);
+  --shadow-sm:    0 1px 2px 0 rgba(15, 23, 42, 0.04);
+  --shadow-md:    var(--elevation-3);
+  --shadow-lg:    var(--elevation-4);
+  --shadow-xl:    var(--elevation-5);
+  --shadow-inner: inset 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+
+  /* Typography — display tanpa serif, tracking lebih rapat */
+  --font-display: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --text-display-2xl-weight: 600;
+  --text-display-2xl-ls:     -0.04em;
+  --text-display-xl-weight:  600;
+  --text-display-xl-ls:      -0.035em;
+  --text-display-lg-weight:  600;
+  --text-display-lg-ls:      -0.03em;
+  --text-h1-ls:      -0.022em;
+  --text-h2-ls:      -0.018em;
+  --text-h3-ls:      -0.012em;
+}
+
+/* Teknis gelap. Selektor lebih spesifik dari blok terang di atas agar
+   berlaku ketika `.dark` ada di <html> dan varian di pembungkus, atau
+   sebaliknya. Setiap token yang ditimpa blok terang wajib ditimpa di sini. */
+.dark [data-ds-theme='teknis'],
+.dark[data-ds-theme='teknis'],
+[data-ds-theme='teknis'] .dark {
+  /* Surface */
+  --surface-canvas:    222 28% 6%;
+  --surface-raised:    222 22% 9%;
+  --surface-sunken:    222 30% 4%;
+  --surface-inverse:   0 0% 100%;
+  --surface-overlay:   222 40% 3%;
+
+  /* Content */
+  --content-primary:   220 14% 96%;
+  --content-secondary: 218 11% 68%;
+  --content-tertiary:  218 10% 60%;
+  --content-disabled:  220 9% 34%;
+  --content-inverse:   222 28% 6%;
+  --content-brand:     var(--navy-200);
+  --content-accent:    199 89% 66%;
+
+  /* Border */
+  --border-subtle:     222 16% 15%;
+  --border-default:    222 14% 19%;
+  --border-strong:     222 12% 27%;
+  --border-brand:      var(--navy-400);
+  --border-focus:      199 89% 62%;
+
+  /* Brand */
+  --brand-primary:     220 14% 96%;
+  --brand-primary-fg:  222 28% 6%;
+  --brand-accent:      199 89% 62%;
+  --brand-accent-fg:   222 28% 6%;
+
+  /* shadcn/ui compat */
+  --background:           var(--surface-canvas);
+  --foreground:           var(--content-primary);
+  --card:                 var(--surface-raised);
+  --card-foreground:      var(--content-primary);
+  --popover:              var(--surface-raised);
+  --popover-foreground:   var(--content-primary);
+  --primary:              var(--brand-primary);
+  --primary-foreground:   var(--brand-primary-fg);
+  --secondary:            222 16% 15%;
+  --secondary-foreground: 220 14% 92%;
+  --muted:                var(--surface-sunken);
+  --muted-foreground:     var(--content-secondary);
+  --accent:               var(--brand-accent);
+  --accent-foreground:    var(--brand-accent-fg);
+  --border:               var(--border-subtle);
+  --input:                var(--border-default);
+  --ring:                 var(--border-focus);
+
+  /* Sidebar */
+  --sidebar-bg:           222 30% 4%;
+  --sidebar-foreground:   0 0% 100%;
+  --sidebar-muted:        218 11% 62%;
+  --sidebar-active:       199 89% 62%;
+  --sidebar-hover:        222 20% 11%;
+  --sidebar-ring:         199 89% 62%;
+  --sidebar-border:       222 20% 11%;
+
+  /* Shadows — dalam di permukaan gelap */
+  --shadow-xs:    0 1px 2px 0 rgba(0, 0, 0, 0.5);
+  --shadow-sm:    0 1px 2px 0 rgba(0, 0, 0, 0.5);
+  --shadow-md:    0 4px 12px -2px rgba(0, 0, 0, 0.6);
+  --shadow-lg:    0 12px 24px -6px rgba(0, 0, 0, 0.6);
+  --shadow-xl:    0 20px 40px -8px rgba(0, 0, 0, 0.65);
+  --shadow-inner: inset 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* Eksternal — slot layanan publik. Sengaja belum berisi token: sampai
+   arah visualnya diputuskan, atribut ini mewarisi varian internal.
+   Isi dengan pola yang sama seperti teknis (blok terang + blok gelap). */
+[data-ds-theme='eksternal'] {
+  --ds-theme-slot: eksternal;
+}
+
+/* ============================================================
    BASE ELEMENT STYLES
    Tailwind v4 preflight handles box-sizing and margin resets.
    Keep html/body inside @layer base so Tailwind utilities win
@@ -1108,4 +1301,50 @@
   --primary-foreground: 218 70% 8%;    /* deep navy against navy-300 bg */
   --destructive-foreground: 218 70% 8%;
   --success-foreground: 218 70% 8%;
+}
+
+/* === Varian teknis — penyesuaian di luar token ===
+   Di @layer utilities dengan spesifisitas 0-2-0 agar menang atas utilitas
+   bawaan komponen (`h-10`, `p-2`, `font-display`). Konsumen yang ingin
+   menimpa di dalam varian teknis memakai modifier `!`. */
+@layer utilities {
+  /* Tabel lebih rapat, angka selalu tabular */
+  [data-ds-theme='teknis'] [data-slot='table'] {
+    font-variant-numeric: tabular-nums;
+  }
+  [data-ds-theme='teknis'] [data-slot='table-head'] {
+    height: 2.25rem;
+    font-size: var(--text-caption-size);
+    letter-spacing: 0.01em;
+  }
+  [data-ds-theme='teknis'] [data-slot='table-cell'] {
+    padding-block: 0.375rem;
+  }
+
+  /* Lintasan BarChart memakai warm-200 di internal; di teknis ikut kanvas netral. */
+  [data-ds-theme='teknis'] [data-slot='bar-chart-track'] {
+    background-color: hsl(var(--surface-sunken));
+  }
+
+  /* `font-display` di @theme inline berisi nilai literal (Fraunces);
+     di varian teknis arahkan ke token yang sudah ditimpa. */
+  [data-ds-theme='teknis'] .font-display {
+    font-family: var(--font-display);
+  }
+
+  [data-ds-theme='teknis'] .display-2xl,
+  [data-ds-theme='teknis'] .display-xl,
+  [data-ds-theme='teknis'] .display-lg {
+    font-feature-settings: normal;
+  }
+}
+
+[data-ds-theme='teknis'] .skeleton {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--surface-sunken)) 25%,
+    hsl(var(--border-subtle)) 50%,
+    hsl(var(--surface-sunken)) 75%
+  );
+  background-size: 1000px 100%;
 }

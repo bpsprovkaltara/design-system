@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
+- **Varian tema `data-ds-theme`**: satu keluarga token dengan tiga varian. `internal` tetap default (tanpa atribut, tampilan tidak berubah). `teknis` untuk aplikasi data seperti Sigura: kanvas netral sejuk, kartu putih ber-hairline, navy 900 sebagai warna utama, aksen biru BPS, radius lebih kecil, bayangan lebih tipis, display IBM Plex Sans, dan tabel lebih rapat; berlaku di mode terang dan gelap. `eksternal` disiapkan sebagai slot kosong yang untuk sementara mewarisi internal. Pasang atribut pada `<html>` atau pembungkus mana pun. Halaman showcase baru: Foundations → Varian Tema. Uji kontras token kini juga memeriksa teknis terang dan gelap.
 - **Registry item `bps-ui-sync`**: alat sinkronisasi untuk aplikasi (`scripts/bps-ui.mjs`) dengan `bps-ui.lock.json`. Mendeteksi salinan yang disunting atau tertinggal, dan menolak menimpa suntingan lokal.
 - **`FormError`**: pesan validasi per field dengan `role="alert"`, tersedia melalui barrel dan item registry `form-error` (#47).
 - **`Collapsible`, `CollapsibleTrigger`, `CollapsibleContent`**: primitive Radix tanpa gaya bawaan (pola shadcn/ui) untuk satu area yang dibuka-tutup; diekspor dari barrel dan tersedia sebagai item registry `collapsible`.
