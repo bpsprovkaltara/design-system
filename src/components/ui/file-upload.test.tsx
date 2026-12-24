@@ -150,4 +150,43 @@ describe('FileUpload', () => {
     await userEvent.upload(input, big)
     expect(input.files).toHaveLength(0)
   })
+
+  it('keeps the native input in sync after drop and removal', async () => {
+    // jsdom tidak punya DataTransfer dan menolak FileList buatan.
+    vi.stubGlobal(
+      'DataTransfer',
+      class {
+        files: File[] = []
+        items = { add: (file: File) => this.files.push(file) }
+      }
+    )
+    try {
+      render(<FileUpload multiple />)
+      const input = document.querySelector('input[type="file"]') as HTMLInputElement
+      let native: File[] = []
+      Object.defineProperty(input, 'files', {
+        configurable: true,
+        get: () => native,
+        set: (files: File[]) => {
+          native = files
+        },
+      })
+      const a = pdf('a.pdf')
+      const b = pdf('b.pdf')
+      drop([a, b])
+      expect(native).toEqual([a, b])
+      await userEvent.click(screen.getByRole('button', { name: 'Hapus a.pdf' }))
+      expect(native).toEqual([b])
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
+  it('links the error message to the input', () => {
+    render(<FileUpload error="Format berkas tidak didukung." />)
+    const input = screen.getByLabelText(/Unggah berkas/)
+    expect(input).toBeInvalid()
+    expect(input).toHaveAccessibleDescription('Format berkas tidak didukung.')
+    expect(screen.getByRole('alert')).toHaveTextContent('Format berkas tidak didukung.')
+  })
 })

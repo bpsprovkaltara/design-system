@@ -1,0 +1,9 @@
+{
+  "directoryListing": false,
+  "rewrites": [
+    { "source": "/installation", "destination": "/index.html" },
+    { "source": "/components/**", "destination": "/index.html" },
+    { "source": "/foundations/**", "destination": "/index.html" },
+    { "source": "/prototypes/**", "destination": "/index.html" }
+  ]
+}

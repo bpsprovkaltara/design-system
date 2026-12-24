@@ -493,11 +493,11 @@
   /* === CONTENT (text) === */
   --content-primary:   var(--navy-900);       /* Default body text */
   --content-secondary: var(--slate-600);      /* Secondary / caption */
-  --content-tertiary:  var(--slate-400);      /* Placeholder, disabled */
+  --content-tertiary:  215 17% 42%;           /* Placeholder, teks pendukung kecil (AA) */
   --content-disabled:  var(--slate-300);
   --content-inverse:   0 0% 100%;            /* Text on dark surface */
   --content-brand:     var(--navy-800);       /* Brand tinted text */
-  --content-accent:    var(--amber-700);      /* Amber text — use amber-700+ for contrast */
+  --content-accent:    28 87% 35%;            /* Amber text — use amber-700+ for contrast */
 
   /* === BORDER === */
   --border-subtle:     var(--warm-200-hsl);
@@ -513,11 +513,11 @@
   --brand-accent-fg:   var(--navy-950);
 
   /* === FEEDBACK === */
-  --feedback-success:     var(--emerald-600);
+  --feedback-success:     var(--emerald-700);
   --feedback-success-bg:  var(--emerald-50);
-  --feedback-warning:     var(--amber-600);
+  --feedback-warning:     28 87% 35%;
   --feedback-warning-bg:  var(--amber-50);
-  --feedback-danger:      var(--crimson-600);
+  --feedback-danger:      var(--crimson-700);
   --feedback-danger-bg:   var(--crimson-50);
   --feedback-info:        214 89% 40%;
   --feedback-info-bg:     214 100% 96%;
@@ -570,7 +570,7 @@
   --success:              var(--feedback-success);
   --success-foreground:   var(--navy-50);
   --warning:              var(--feedback-warning);
-  --warning-foreground:   var(--navy-950);
+  --warning-foreground:   var(--navy-50);
   --info:                 var(--feedback-info);
   --info-foreground:      var(--navy-50);
   --border:               var(--border-subtle);
@@ -618,7 +618,7 @@
   /* Content */
   --content-primary:   var(--navy-50);
   --content-secondary: var(--slate-400);
-  --content-tertiary:  var(--slate-500);
+  --content-tertiary:  215 18% 58%;
   --content-disabled:  var(--slate-600);
   --content-inverse:   var(--navy-950);
   --content-brand:     var(--navy-200);
@@ -1106,6 +1106,6 @@
 
 .dark {
   --primary-foreground: 218 70% 8%;    /* deep navy against navy-300 bg */
-  --destructive-foreground: 210 40% 98%;
+  --destructive-foreground: 218 70% 8%;
   --success-foreground: 218 70% 8%;
 }
