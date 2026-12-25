@@ -367,6 +367,8 @@ import { AppShell } from '@bpsprovkaltara/design-system'
 
 Prefer `filters: FilterField[]` or `children`. The old `{ keyword, status, unitKerja }` API still works; the domain preset is `DocumentFilterBar`.
 
+When filters apply only on submit, set `submitLabel` together with `onSubmit`. Browsers do not submit on Enter when a form has several text fields and no submit button.
+
 ### DataTable states & server pagination
 
 - `loading` / `error` / empty (`EmptyState`)
