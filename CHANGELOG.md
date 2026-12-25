@@ -21,6 +21,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 
+- **`Breadcrumb`, `Pagination`**: daftar tidak lagi mewarisi indentasi dan jarak antarbutir dari gaya dasar, sehingga butir sejajar. `PaginationLink` dengan `renderLink` kini meneruskan `aria-current="page"` untuk halaman aktif.
+- **`Switch` (teknis)**: keadaan mati kini abu-abu, tidak lagi sehijau keadaan menyala.
+- **`SheetTitle`**: jarak ke deskripsi tidak lagi berlebih.
+- **Atribusi MapLibre (teknis)**: versi ringkas bersudut siku dan terbaca di mode gelap.
 - **`Dialog`, `FormDialog`, `ConfirmDialog`**: dialog terkendali tanpa trigger kini mengembalikan fokus ke elemen pembuka saat ditutup.
 - **`DateRangePicker`**: satu bulan pada layar di bawah 640px, sehingga tombol pindah bulan tidak terpotong.
 - **`TablePagination`**: angka ringkasan dan halaman memakai pemisah ribuan id-ID.

@@ -21,7 +21,7 @@ function PaginationContent({ className, ...props }: React.ComponentProps<'ul'>) 
   return (
     <ul
       data-slot="pagination-content"
-      className={cn('flex flex-row items-center gap-1', className)}
+      className={cn('m-0 flex list-none flex-row items-center gap-1 p-0 [&>li]:m-0', className)}
       {...props}
     />
   )
@@ -63,7 +63,16 @@ function PaginationLink({
   )
 
   if (renderLink) {
-    return <>{renderLink({ ...props, isActive, className: linkClassName })}</>
+    return (
+      <>
+        {renderLink({
+          'aria-current': isActive ? 'page' : undefined,
+          ...props,
+          isActive,
+          className: linkClassName,
+        })}
+      </>
+    )
   }
 
   return (

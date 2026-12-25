@@ -1489,6 +1489,11 @@
     inset: -8px;
   }
 
+  /* border-strong di varian ini hijau seperti primary; keadaan mati harus netral */
+  [data-ds-theme='teknis'] [data-slot='switch'][data-state='unchecked'] {
+    background-color: hsl(var(--content-tertiary));
+  }
+
   /* Tombol hapus bawaan peramban berwarna biru */
   [data-ds-theme='teknis'] input[type='search']::-webkit-search-cancel-button {
     filter: grayscale(1);
@@ -1589,6 +1594,15 @@
 [data-ds-theme='teknis'] .maplibregl-ctrl-attrib {
   background: hsl(var(--surface-canvas) / 0.85);
   color: hsl(var(--content-secondary));
+}
+/* Bentuk ringkas di peta kecil: MapLibre memberi pil putih, juga di tema gelap. */
+[data-ds-theme='teknis'] .maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact {
+  border-radius: 0;
+  background: hsl(var(--surface-canvas));
+  color: hsl(var(--content-secondary));
+}
+.dark[data-ds-theme='teknis'] .maplibregl-ctrl-attrib-button {
+  filter: invert(1);
 }
 [data-ds-theme='teknis'] .maplibregl-ctrl-attrib a {
   color: inherit;
