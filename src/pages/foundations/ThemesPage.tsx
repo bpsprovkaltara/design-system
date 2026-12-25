@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 import { Activity, AlertTriangle, CheckCircle2, Download, FileStack, Search } from 'lucide-react'
 import { SectionHeader, ShowcaseSection } from '@/components/showcase/SectionHeader'
 import { CodeBlock } from '@/components/showcase/CodeBlock'
@@ -91,13 +92,17 @@ const batches: {
 ]
 
 const tokenComparison = [
-  { token: 'Kanvas', internal: 'Kertas hangat (warm-50)', teknis: 'Abu netral sejuk' },
-  { token: 'Kartu', internal: 'warm-100', teknis: 'Putih dengan hairline' },
-  { token: 'Warna utama', internal: 'Navy 800', teknis: 'Navy 900' },
-  { token: 'Aksen', internal: 'Amber BPS', teknis: 'Biru BPS' },
-  { token: 'Radius tombol/input', internal: '6px', teknis: '4px' },
-  { token: 'Radius kartu', internal: '10px', teknis: '8px' },
-  { token: 'Huruf display', internal: 'Fraunces', teknis: 'IBM Plex Sans' },
+  {
+    token: 'Kanvas',
+    internal: 'Kertas hangat (warm-50)',
+    teknis: 'Pucat kehijauan, kisi pada kepala halaman',
+  },
+  { token: 'Kartu', internal: 'warm-100', teknis: 'Putih bergaris; SectionCard bertanda "+"' },
+  { token: 'Warna utama', internal: 'Navy 800', teknis: 'Hitam, teks hijau limau' },
+  { token: 'Aksen', internal: 'Amber BPS', teknis: 'Hijau; hijau limau di mode gelap' },
+  { token: 'Radius', internal: '6px dan 10px', teknis: 'Siku' },
+  { token: 'Bayangan', internal: 'Bertingkat', teknis: 'Hanya popover' },
+  { token: 'Huruf display', internal: 'Fraunces', teknis: 'Archivo' },
   { token: 'Tabel', internal: 'Standar', teknis: 'Rapat, angka tabular' },
 ]
 
@@ -169,9 +174,7 @@ function VariantPreview({ variant }: { variant: ThemeVariant }) {
             <CardDescription>Ribuan baris per hari</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
-            <div className="numeric text-left text-h2 font-semibold">
-              {angka.format(1280)}
-            </div>
+            <div className="numeric text-left text-h2 font-semibold">{angka.format(1280)}</div>
             <Sparkline data={throughput} className="h-16 text-accent" />
           </CardContent>
         </Card>
@@ -233,7 +236,7 @@ export function ThemesPage() {
     <div className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-500">
       <SectionHeader
         title="Varian Tema"
-        description="Satu keluarga, tiga varian. Internal untuk aplikasi kepegawaian, teknis untuk aplikasi data seperti Sigura, dan eksternal untuk layanan publik. Komponen dan API sama; yang berubah hanya token."
+        description="Satu keluarga, tiga varian. Internal untuk aplikasi kepegawaian, teknis untuk aplikasi data seperti Sigura, dan eksternal untuk layanan publik. Komponen dan API sama; yang berubah hanya token dan aturan gaya."
       />
 
       <ShowcaseSection title="Internal (default)">
@@ -242,6 +245,13 @@ export function ThemesPage() {
 
       <ShowcaseSection title="Teknis">
         <VariantPreview variant="teknis" />
+        <p className="mt-3 text-body-sm text-content-secondary">
+          Contoh satu aplikasi penuh dengan daftar, dialog, dan formulir ada di{' '}
+          <Link to="/prototypes/teknis" className="underline underline-offset-4">
+            Aplikasi Teknis
+          </Link>
+          .
+        </p>
       </ShowcaseSection>
 
       <ShowcaseSection title="Eksternal">
@@ -284,13 +294,14 @@ export function ThemesPage() {
 
       <ShowcaseSection title="Cara memakai">
         <p className="text-body-sm text-content-secondary">
-          Pasang atribut pada elemen akar aplikasi. Mode gelap tetap memakai kelas{' '}
+          Pasang atribut pada <code>&lt;html&gt;</code>: dialog dan popover dirender di{' '}
+          <code>&lt;body&gt;</code>, di luar pembungkus mana pun. Mode gelap tetap memakai kelas{' '}
           <code>.dark</code> dan bisa digabung dengan varian.
         </p>
         <CodeBlock language="html">{`<!-- Seluruh aplikasi (mis. Sigura) -->
 <html lang="id" data-ds-theme="teknis">
 
-<!-- Atau hanya sebagian halaman -->
+<!-- Atau sebagian halaman, tanpa dialog atau popover -->
 <section data-ds-theme="teknis">...</section>`}</CodeBlock>
       </ShowcaseSection>
     </div>

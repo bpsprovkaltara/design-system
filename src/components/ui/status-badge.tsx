@@ -36,6 +36,7 @@ export interface StatusBadgeProps
 function StatusBadge({ className, variant, tone, style, ...props }: StatusBadgeProps) {
   return (
     <div
+      data-slot="status-badge"
       className={cn(statusBadgeVariants({ variant }), className)}
       style={
         tone ? { backgroundColor: `hsl(${tone} / 0.12)`, color: `hsl(${tone})`, ...style } : style

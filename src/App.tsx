@@ -22,6 +22,7 @@ import { AuthPage } from '@/pages/prototypes/AuthPage'
 import { ListPage } from '@/pages/prototypes/ListPage'
 import { DetailPage } from '@/pages/prototypes/DetailPage'
 import { SettingsPage } from '@/pages/prototypes/SettingsPage'
+import { TeknisPage } from '@/pages/prototypes/TeknisPage'
 
 import { NavigationMenuPage } from '@/pages/components/NavigationMenuPage'
 import { CarouselPage } from '@/pages/components/CarouselPage'
@@ -89,6 +90,8 @@ function App() {
             <Route path="settings" element={<SettingsPage />} />
           </Route>
         </Route>
+        {/* Di luar ShowcaseLayout: varian dipasang pada <html> dan memakai AppShell sendiri */}
+        <Route path="/prototypes/teknis" element={<TeknisPage />} />
       </Routes>
     </BrowserRouter>
   )

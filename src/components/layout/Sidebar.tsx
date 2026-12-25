@@ -92,6 +92,7 @@ const navGroups = [
       { id: '/prototypes/list', label: 'List Page', icon: List },
       { id: '/prototypes/detail', label: 'Detail Page', icon: FileText },
       { id: '/prototypes/settings', label: 'Settings Page', icon: Settings },
+      { id: '/prototypes/teknis', label: 'Aplikasi Teknis', icon: SwatchBook },
     ],
   },
 ]

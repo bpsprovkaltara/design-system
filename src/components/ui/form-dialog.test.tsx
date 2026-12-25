@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
@@ -74,5 +75,24 @@ describe('FormDialog', () => {
 
     await user.keyboard('{Escape}')
     expect(onOpenChange).toHaveBeenCalledWith(false)
+  })
+
+  it('mengembalikan fokus ke pembuka saat dialog terkendali tanpa trigger ditutup', async () => {
+    const user = userEvent.setup()
+    function Terkendali() {
+      const [open, setOpen] = useState(false)
+      return (
+        <>
+          <Button onClick={() => setOpen(true)}>Tinjau</Button>
+          <FormDialog title="Tinjau" open={open} onOpenChange={setOpen}>
+            <p>Konten</p>
+          </FormDialog>
+        </>
+      )
+    }
+    render(<Terkendali />)
+    await user.click(screen.getByRole('button', { name: 'Tinjau' }))
+    await user.keyboard('{Escape}')
+    expect(screen.getByRole('button', { name: 'Tinjau' })).toHaveFocus()
   })
 })

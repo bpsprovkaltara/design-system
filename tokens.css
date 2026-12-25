@@ -949,40 +949,39 @@
    karena var() pada custom property dihitung di elemen tempat ia
    dideklarasikan: tanpa penulisan ulang, alias tetap membawa nilai :root.
 
-   Teknis: kanvas netral sejuk (bukan kertas hangat), kartu putih ber-hairline,
-   navy tergelap sebagai warna utama, satu aksen biru BPS untuk fokus, tautan
-   dan data penting, radius lebih kecil, bayangan lebih tipis, display memakai
-   IBM Plex Sans (bukan Fraunces), dan tabel lebih rapat.
+   Teknis ("cetak biru"): hitam dan hijau di atas kanvas pucat, kisi halus
+   pada kepala halaman, sudut siku, garis tipis sebagai pemisah, tanpa
+   bayangan. Display Archivo, isi IBM Plex Sans, kode IBM Plex Mono.
    ============================================================ */
 
 [data-ds-theme='teknis'] {
   /* Surface */
-  --surface-canvas:    220 20% 98%;
+  --surface-canvas:    90 20% 97%;
   --surface-raised:    0 0% 100%;
-  --surface-sunken:    220 16% 96%;
-  --surface-inverse:   222 47% 11%;
-  --surface-overlay:   222 47% 6%;
+  --surface-sunken:    90 16% 92%;
+  --surface-inverse:   100 10% 6%;
+  --surface-overlay:   100 14% 5%;
 
   /* Content */
-  --content-primary:   222 47% 11%;
-  --content-secondary: 218 15% 35%;
-  --content-tertiary:  218 12% 42%;
-  --content-disabled:  218 12% 78%;
+  --content-primary:   100 14% 8%;
+  --content-secondary: 100 7% 29%;
+  --content-tertiary:  100 6% 36%;
+  --content-disabled:  90 6% 72%;
   --content-inverse:   0 0% 100%;
-  --content-brand:     var(--navy-800);
-  --content-accent:    201 96% 30%;
+  --content-brand:     100 12% 8%;
+  --content-accent:    88 90% 24%;
 
   /* Border */
-  --border-subtle:     220 14% 92%;
-  --border-default:    220 13% 89%;
-  --border-strong:     218 12% 80%;
-  --border-brand:      var(--navy-800);
-  --border-focus:      201 96% 32%;
+  --border-subtle:     88 14% 84%;
+  --border-default:    88 16% 60%;
+  --border-strong:     88 80% 26%;
+  --border-brand:      100 12% 8%;
+  --border-focus:      88 90% 24%;
 
   /* Brand */
-  --brand-primary:     var(--navy-900);
-  --brand-primary-fg:  0 0% 100%;
-  --brand-accent:      201 96% 32%;
+  --brand-primary:     100 12% 8%;
+  --brand-primary-fg:  76 95% 62%;
+  --brand-accent:      88 88% 27%;
   --brand-accent-fg:   0 0% 100%;
 
   /* shadcn/ui compat */
@@ -993,8 +992,8 @@
   --popover:              var(--surface-raised);
   --popover-foreground:   var(--content-primary);
   --primary:              var(--brand-primary);
-  --primary-foreground:   var(--navy-50);
-  --secondary:            220 14% 93%;
+  --primary-foreground:   var(--brand-primary-fg);
+  --secondary:            90 14% 90%;
   --secondary-foreground: var(--content-primary);
   --muted:                var(--surface-sunken);
   --muted-foreground:     var(--content-secondary);
@@ -1004,47 +1003,54 @@
   --input:                var(--border-default);
   --ring:                 var(--border-focus);
 
-  /* Sidebar — grafit kebiruan, aksen biru */
-  --sidebar-bg:           222 47% 7%;
-  --sidebar-foreground:   0 0% 100%;
-  --sidebar-muted:        218 14% 66%;
-  --sidebar-active:       199 89% 55%;
-  --sidebar-hover:        222 30% 14%;
-  --sidebar-ring:         199 89% 60%;
-  --sidebar-border:       222 30% 14%;
+  /* Sidebar — hitam, penanda aktif hijau limau */
+  --sidebar-bg:           100 10% 6%;
+  --sidebar-foreground:   90 12% 94%;
+  --sidebar-muted:        90 6% 64%;
+  --sidebar-active:       76 95% 58%;
+  --sidebar-hover:        90 8% 14%;
+  --sidebar-ring:         76 95% 58%;
+  --sidebar-border:       90 6% 20%;
 
-  /* Shape — lebih kecil dari internal */
-  --radius-xs:   0.125rem;   /* 2px */
-  --radius-sm:   0.1875rem;  /* 3px */
-  --radius-md:   0.25rem;    /* 4px  — button, input */
-  --radius-lg:   0.375rem;   /* 6px  — dialog */
-  --radius-xl:   0.5rem;     /* 8px  — kartu */
+  /* Shape — semua sudut siku; bentuk bulat hanya untuk radio, switch, avatar */
+  --radius-xs:   0;
+  --radius-sm:   0;
+  --radius-md:   0;
+  --radius-lg:   0;
+  --radius-xl:   0;
+  --radius-2xl:  0;
+  --radius-3xl:  0;
   --radius:      var(--radius-md);
 
-  /* Elevation — netral dan tipis; hairline melakukan sebagian besar kerja */
-  --elevation-1: 0 1px 2px 0 rgba(15, 23, 42, 0.04);
-  --elevation-2: 0 1px 2px 0 rgba(15, 23, 42, 0.05), 0 1px 1px 0 rgba(15, 23, 42, 0.03);
-  --elevation-3: 0 4px 12px -2px rgba(15, 23, 42, 0.07), 0 1px 2px 0 rgba(15, 23, 42, 0.04);
-  --elevation-4: 0 12px 24px -6px rgba(15, 23, 42, 0.10), 0 2px 4px -1px rgba(15, 23, 42, 0.05);
-  --elevation-5: 0 20px 40px -8px rgba(15, 23, 42, 0.14), 0 4px 8px -2px rgba(15, 23, 42, 0.06);
+  /* Elevation — garis yang memisahkan, bukan bayangan; hanya popover yang melayang.
+     Bukan `none`: nilai ini digabung dengan cincin fokus dalam satu box-shadow. */
+  --elevation-1: 0 0 #0000;
+  --elevation-2: 0 0 #0000;
+  --elevation-3: 0 0 #0000;
+  --elevation-4: 0 10px 24px -10px rgba(16, 22, 14, 0.28);
+  --elevation-5: 0 0 #0000;
   --shadow-xs:    var(--elevation-1);
-  --shadow-sm:    0 1px 2px 0 rgba(15, 23, 42, 0.04);
+  --shadow-sm:    0 0 #0000;
   --shadow-md:    var(--elevation-3);
   --shadow-lg:    var(--elevation-4);
   --shadow-xl:    var(--elevation-5);
-  --shadow-inner: inset 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+  --shadow-inner: 0 0 #0000;
 
-  /* Typography — display tanpa serif, tracking lebih rapat */
-  --font-display: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
-  --text-display-2xl-weight: 600;
+  /* Typography — display Archivo; dimuat oleh aplikasi (lihat fonts.css) */
+  --font-display: 'Archivo', 'IBM Plex Sans', system-ui, sans-serif;
+  --text-display-2xl-weight: 700;
   --text-display-2xl-ls:     -0.04em;
-  --text-display-xl-weight:  600;
+  --text-display-xl-weight:  700;
   --text-display-xl-ls:      -0.035em;
-  --text-display-lg-weight:  600;
+  --text-display-lg-weight:  700;
   --text-display-lg-ls:      -0.03em;
-  --text-h1-ls:      -0.022em;
-  --text-h2-ls:      -0.018em;
-  --text-h3-ls:      -0.012em;
+  --text-h1-ls:      -0.03em;
+  --text-h2-ls:      -0.03em;
+  --text-h3-ls:      -0.015em;
+
+  /* Kisi cetak biru: garis panel dan latar kepala halaman */
+  --blueprint-line: 88 18% 68%;
+  --blueprint-grid: 88 60% 30%;
 }
 
 /* Teknis gelap. Selektor lebih spesifik dari blok terang di atas agar
@@ -1054,33 +1060,33 @@
 .dark[data-ds-theme='teknis'],
 [data-ds-theme='teknis'] .dark {
   /* Surface */
-  --surface-canvas:    222 28% 6%;
-  --surface-raised:    222 22% 9%;
-  --surface-sunken:    222 30% 4%;
-  --surface-inverse:   0 0% 100%;
-  --surface-overlay:   222 40% 3%;
+  --surface-canvas:    100 10% 5%;
+  --surface-raised:    100 9% 7%;
+  --surface-sunken:    90 7% 13%;
+  --surface-inverse:   90 14% 94%;
+  --surface-overlay:   100 14% 3%;
 
   /* Content */
-  --content-primary:   220 14% 96%;
-  --content-secondary: 218 11% 68%;
-  --content-tertiary:  218 10% 60%;
-  --content-disabled:  220 9% 34%;
-  --content-inverse:   222 28% 6%;
-  --content-brand:     var(--navy-200);
-  --content-accent:    199 89% 66%;
+  --content-primary:   90 14% 94%;
+  --content-secondary: 90 6% 70%;
+  --content-tertiary:  90 5% 61%;
+  --content-disabled:  90 5% 36%;
+  --content-inverse:   100 10% 5%;
+  --content-brand:     76 95% 58%;
+  --content-accent:    76 95% 58%;
 
   /* Border */
-  --border-subtle:     222 16% 15%;
-  --border-default:    222 14% 19%;
-  --border-strong:     222 12% 27%;
-  --border-brand:      var(--navy-400);
-  --border-focus:      199 89% 62%;
+  --border-subtle:     90 6% 17%;
+  --border-default:    88 10% 35%;
+  --border-strong:     76 95% 58%;
+  --border-brand:      76 95% 58%;
+  --border-focus:      76 95% 58%;
 
   /* Brand */
-  --brand-primary:     220 14% 96%;
-  --brand-primary-fg:  222 28% 6%;
-  --brand-accent:      199 89% 62%;
-  --brand-accent-fg:   222 28% 6%;
+  --brand-primary:     76 95% 58%;
+  --brand-primary-fg:  100 20% 6%;
+  --brand-accent:      76 95% 58%;
+  --brand-accent-fg:   100 20% 6%;
 
   /* shadcn/ui compat */
   --background:           var(--surface-canvas);
@@ -1091,8 +1097,8 @@
   --popover-foreground:   var(--content-primary);
   --primary:              var(--brand-primary);
   --primary-foreground:   var(--brand-primary-fg);
-  --secondary:            222 16% 15%;
-  --secondary-foreground: 220 14% 92%;
+  --secondary:            90 6% 17%;
+  --secondary-foreground: var(--content-primary);
   --muted:                var(--surface-sunken);
   --muted-foreground:     var(--content-secondary);
   --accent:               var(--brand-accent);
@@ -1102,21 +1108,25 @@
   --ring:                 var(--border-focus);
 
   /* Sidebar */
-  --sidebar-bg:           222 30% 4%;
-  --sidebar-foreground:   0 0% 100%;
-  --sidebar-muted:        218 11% 62%;
-  --sidebar-active:       199 89% 62%;
-  --sidebar-hover:        222 20% 11%;
-  --sidebar-ring:         199 89% 62%;
-  --sidebar-border:       222 20% 11%;
+  --sidebar-bg:           100 10% 4%;
+  --sidebar-foreground:   90 12% 94%;
+  --sidebar-muted:        90 6% 64%;
+  --sidebar-active:       76 95% 58%;
+  --sidebar-hover:        90 8% 13%;
+  --sidebar-ring:         76 95% 58%;
+  --sidebar-border:       90 6% 20%;
 
-  /* Shadows — dalam di permukaan gelap */
-  --shadow-xs:    0 1px 2px 0 rgba(0, 0, 0, 0.5);
-  --shadow-sm:    0 1px 2px 0 rgba(0, 0, 0, 0.5);
-  --shadow-md:    0 4px 12px -2px rgba(0, 0, 0, 0.6);
-  --shadow-lg:    0 12px 24px -6px rgba(0, 0, 0, 0.6);
-  --shadow-xl:    0 20px 40px -8px rgba(0, 0, 0, 0.65);
-  --shadow-inner: inset 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+  /* Shadows — hanya popover */
+  --shadow-xs:    0 0 #0000;
+  --shadow-sm:    0 0 #0000;
+  --shadow-md:    0 0 #0000;
+  --shadow-lg:    0 10px 24px -10px rgba(0, 0, 0, 0.8);
+  --shadow-xl:    0 0 #0000;
+  --shadow-inner: 0 0 #0000;
+
+  /* Kisi cetak biru */
+  --blueprint-line: 88 12% 27%;
+  --blueprint-grid: 80 55% 55%;
 }
 
 /* Eksternal — slot layanan publik. Sengaja belum berisi token: sampai
@@ -1326,6 +1336,216 @@
     background-color: hsl(var(--surface-sunken));
   }
 
+  /* Kepala halaman dan area pembuka: kisi cetak biru */
+  [data-ds-theme='teknis'] :is([data-slot='page-header'], .bg-blueprint) {
+    background-color: hsl(var(--surface-canvas));
+    background-image:
+      linear-gradient(hsl(var(--blueprint-grid) / 0.2) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--blueprint-grid) / 0.2) 1px, transparent 1px),
+      linear-gradient(hsl(var(--blueprint-grid) / 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--blueprint-grid) / 0.08) 1px, transparent 1px);
+    background-size: 90px 90px, 90px 90px, 18px 18px, 18px 18px;
+  }
+  [data-ds-theme='teknis'] [data-slot='page-header'] {
+    padding: 2rem 1.5rem 1.5rem;
+    border-color: hsl(var(--blueprint-line));
+  }
+  [data-ds-theme='teknis'] [data-slot='page-header'] h1 {
+    margin-bottom: 0.25rem;
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  @media (max-width: 639px) {
+    [data-ds-theme='teknis'] [data-slot='page-header'] {
+      padding: 1.5rem 1rem 1.25rem;
+    }
+    [data-ds-theme='teknis'] [data-slot='page-header'] h1 {
+      font-size: 1.875rem;
+    }
+  }
+
+  /* Kartu: garis kisi; `surface` diberi tanda register "+" di dua sudut */
+  [data-ds-theme='teknis'] [data-slot='card'] {
+    border-color: hsl(var(--blueprint-line));
+  }
+  [data-ds-theme='teknis'] [data-slot='card'][data-variant='surface'] {
+    position: relative;
+    overflow: visible;
+  }
+  [data-ds-theme='teknis'] [data-slot='card'][data-variant='surface']::before,
+  [data-ds-theme='teknis'] [data-slot='card'][data-variant='surface']::after {
+    content: '';
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    pointer-events: none;
+    background:
+      linear-gradient(hsl(var(--border-strong)) 0 0) center / 13px 1.5px no-repeat,
+      linear-gradient(hsl(var(--border-strong)) 0 0) center / 1.5px 13px no-repeat;
+  }
+  [data-ds-theme='teknis'] [data-slot='card'][data-variant='surface']::before {
+    top: -7px;
+    left: -7px;
+  }
+  [data-ds-theme='teknis'] [data-slot='card'][data-variant='surface']::after {
+    right: -7px;
+    bottom: -7px;
+  }
+
+  /* KPI: angka besar, tanpa pita warna dan huruf kapital */
+  [data-ds-theme='teknis'] [data-kpi] {
+    border-left-width: 1px;
+  }
+  [data-ds-theme='teknis'] [data-kpi] > [aria-hidden='true'] {
+    display: none;
+  }
+  [data-ds-theme='teknis'] [data-kpi] [data-slot='card-title'] {
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+
+  /* Status dan lencana: kotak bergaris */
+  [data-ds-theme='teknis'] :is([data-slot='status-badge'], [data-slot='badge']) {
+    border-radius: 0;
+  }
+  [data-ds-theme='teknis'] [data-slot='status-badge'] {
+    border: 1px solid currentColor;
+    padding-block: 1px;
+  }
+  [data-ds-theme='teknis']
+    [data-slot='status-badge']:is(.bg-muted, .bg-warning-bg, .bg-info-bg, .bg-success-bg) {
+    background-color: transparent;
+  }
+
+  /* Pilihan berjajar (tab, tab rute, saringan): satu bentuk, segmen aktif hitam */
+  [data-ds-theme='teknis']
+    :is([data-slot='tabs-list'], [data-slot='section-tabs'], [data-slot='toggle-group']) {
+    gap: 0;
+    height: auto;
+    padding: 0;
+    border: 1px solid hsl(var(--border-default));
+    background-color: hsl(var(--surface-raised));
+  }
+  [data-ds-theme='teknis']
+    :is([data-slot='tabs-trigger'], [data-slot='section-tabs'] > *, [data-slot='toggle-group-item']) {
+    height: 2.125rem;
+    padding-inline: 0.875rem;
+    color: hsl(var(--content-secondary));
+    background-color: transparent;
+  }
+  [data-ds-theme='teknis']
+    :is(
+      [data-slot='tabs-trigger'],
+      [data-slot='section-tabs'] > *,
+      [data-slot='toggle-group-item']
+    ):not(:last-child) {
+    border-right: 1px solid hsl(var(--border-default));
+  }
+  [data-ds-theme='teknis']
+    :is(
+      [data-slot='tabs-trigger'],
+      [data-slot='section-tabs'] > *,
+      [data-slot='toggle-group-item']
+    ):hover {
+    color: hsl(var(--content-primary));
+    background-color: hsl(var(--surface-sunken));
+  }
+  [data-ds-theme='teknis']
+    :is(
+      [data-slot='tabs-trigger'][data-state='active'],
+      [data-slot='section-tabs'] > [aria-current='page'],
+      [data-slot='toggle-group-item'][data-state='on']
+    ) {
+    color: hsl(var(--brand-primary-fg));
+    background-color: hsl(var(--brand-primary));
+  }
+
+  /* Celah cincin fokus bawaan Tailwind putih; di mode gelap jadi bingkai putih */
+  [data-ds-theme='teknis'] * {
+    --tw-ring-offset-color: hsl(var(--surface-canvas));
+  }
+  [data-ds-theme='teknis'] [aria-invalid='true']:focus-visible {
+    --tw-ring-color: hsl(var(--destructive));
+  }
+
+  /* Hari ini di kalender: Button ghost menimpa warna teks sel */
+  [data-ds-theme='teknis'] [data-today]:not([data-selected]) > [data-slot='button'] {
+    background-color: transparent;
+    color: hsl(var(--accent-foreground));
+  }
+
+  /* Area tekan 32px tanpa mengubah tampilan */
+  [data-ds-theme='teknis'] [data-slot='checkbox'] {
+    position: relative;
+  }
+  [data-ds-theme='teknis'] :is([data-slot='checkbox'], [data-slot='dialog-close'].absolute)::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+  }
+
+  /* Tombol hapus bawaan peramban berwarna biru */
+  [data-ds-theme='teknis'] input[type='search']::-webkit-search-cancel-button {
+    filter: grayscale(1);
+  }
+
+  /* Ilustrasi keadaan kosong memakai primitif amber */
+  [data-ds-theme='teknis'] [data-slot='empty-state'] {
+    --amber-100: var(--surface-sunken);
+    --amber-400: var(--brand-accent);
+    --warm-100-hsl: var(--surface-sunken);
+  }
+
+  /* Bayangan dan gerak tombol tidak dipakai; garis yang membedakan */
+  [data-ds-theme='teknis']
+    :is(
+      .shadow-xs,
+      .shadow-sm,
+      [data-slot='card'],
+      [data-slot='button'],
+      [data-slot='tabs-trigger'],
+      [data-slot='section-tabs'] > *,
+      [data-slot='dialog-content']
+    ) {
+    --tw-shadow: 0 0 #0000;
+  }
+  [data-ds-theme='teknis'] [data-slot='button']:hover {
+    translate: none;
+    transform: none;
+  }
+  [data-ds-theme='teknis'] [data-slot='app-shell'] button[aria-controls].rounded-full {
+    border-radius: 0;
+  }
+
+  /* Dialog: rata kiri di semua lebar, tirai netral */
+  [data-ds-theme='teknis'] :is([data-slot='dialog-overlay'], [data-slot='sheet-overlay']) {
+    background-color: hsl(100 14% 5% / 0.62);
+  }
+  [data-ds-theme='teknis'] [data-slot='dialog-content'] {
+    border-color: hsl(var(--content-primary));
+  }
+  .dark[data-ds-theme='teknis'] [data-slot='dialog-content'] {
+    border-color: hsl(var(--border-default));
+  }
+  [data-ds-theme='teknis'] [data-slot='dialog-header'] {
+    padding-right: 2rem;
+    text-align: left;
+  }
+  [data-ds-theme='teknis'] :is([data-slot='dialog-title'], [data-slot='dialog-description']) {
+    margin: 0;
+  }
+  [data-ds-theme='teknis'] [data-slot='dialog-title'] {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
   /* `font-display` di @theme inline berisi nilai literal (Fraunces);
      di varian teknis arahkan ke token yang sudah ditimpa. */
   [data-ds-theme='teknis'] .font-display {
@@ -1337,6 +1557,64 @@
   [data-ds-theme='teknis'] .display-lg {
     font-feature-settings: normal;
   }
+}
+
+/* Di luar @layer karena .numeric juga tidak berlapis. */
+[data-ds-theme='teknis'] [data-kpi] .numeric {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-align: left;
+}
+
+/* Peta MapLibre. Di luar @layer karena maplibre-gl.css juga tidak berlapis. */
+[data-ds-theme='teknis'] .maplibregl-ctrl-group {
+  border: 1px solid hsl(var(--border-default));
+  border-radius: 0;
+  background: hsl(var(--surface-canvas));
+  box-shadow: none;
+}
+[data-ds-theme='teknis'] .maplibregl-ctrl-group button {
+  width: 34px;
+  height: 34px;
+  color: hsl(var(--content-primary));
+}
+[data-ds-theme='teknis'] .maplibregl-ctrl-group button + button {
+  border-top-color: hsl(var(--border-default));
+}
+.dark[data-ds-theme='teknis'] .maplibregl-ctrl-group .maplibregl-ctrl-icon {
+  filter: invert(1);
+}
+[data-ds-theme='teknis'] .maplibregl-ctrl-attrib {
+  background: hsl(var(--surface-canvas) / 0.85);
+  color: hsl(var(--content-secondary));
+}
+[data-ds-theme='teknis'] .maplibregl-ctrl-attrib a {
+  color: inherit;
+}
+/* will-change bawaan MapLibre membuat Chromium mengosongkan peta di bawah kartu. */
+[data-ds-theme='teknis'] .maplibregl-popup {
+  will-change: auto;
+}
+[data-ds-theme='teknis'] .maplibregl-popup-content {
+  padding: 0.75rem 1rem;
+  border: 1px solid hsl(var(--content-primary));
+  border-radius: 0;
+  background: hsl(var(--surface-raised));
+  color: hsl(var(--content-primary));
+  box-shadow: none;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+}
+[data-ds-theme='teknis'] .maplibregl-popup-tip {
+  display: none;
+}
+[data-ds-theme='teknis'] .maplibregl-popup-close-button {
+  width: 2rem;
+  height: 2rem;
+  color: inherit;
+  font-size: 1.125rem;
 }
 
 [data-ds-theme='teknis'] .skeleton {

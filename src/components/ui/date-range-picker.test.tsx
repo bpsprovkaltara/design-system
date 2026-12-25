@@ -72,4 +72,20 @@ describe('DateRangePicker', () => {
     expect(trigger).toHaveAccessibleDescription('Wajib diisi')
     expect(trigger).toBeInvalid()
   })
+
+  it.each([
+    { lebar: true, bulan: 2 },
+    { lebar: false, bulan: 1 },
+  ])('menampilkan $bulan bulan bila layar lebar = $lebar', async ({ lebar, bulan }) => {
+    vi.stubGlobal('matchMedia', () => ({
+      matches: lebar,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }))
+    const user = userEvent.setup()
+    render(<DateRangePicker />)
+    await user.click(screen.getByRole('button'))
+    expect(screen.getAllByRole('grid')).toHaveLength(bulan)
+    vi.unstubAllGlobals()
+  })
 })

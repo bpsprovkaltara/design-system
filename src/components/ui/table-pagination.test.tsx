@@ -107,4 +107,9 @@ describe('TablePagination', () => {
     await user.click(screen.getByLabelText('Halaman sebelumnya'))
     expect(onPageChange).toHaveBeenCalledWith(1)
   })
+
+  it('memformat angka ribuan dengan id-ID', () => {
+    render(<TablePagination page={101} pageSize={10} total={12480} onPageChange={vi.fn()} />)
+    expect(screen.getByText('Menampilkan 1.001–1.010 dari 12.480')).toBeInTheDocument()
+  })
 })

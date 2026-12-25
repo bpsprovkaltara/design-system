@@ -22,6 +22,7 @@ export function PageHeader({
 }: PageHeaderProps) {
   return (
     <div
+      data-slot="page-header"
       className={cn(
         'flex flex-col gap-3 border-b pb-4 md:flex-row md:items-end md:justify-between',
         className

@@ -322,6 +322,8 @@ export { FilterChips } from '@/components/patterns/filter-chips'
 export type { FilterChipsProps, FilterChipItem } from '@/components/patterns/filter-chips'
 export { SectionTabs, resolveActiveTab } from '@/components/patterns/section-tabs'
 export type { SectionTabsProps, SectionTab } from '@/components/patterns/section-tabs'
+export { createMapStyle, mapPalette, MAP_LABEL_LAYER } from '@/components/patterns/map-style'
+export type { MapPalette, MapStyle, MapStyleOptions } from '@/components/patterns/map-style'
 export { PageSkeleton } from '@/components/patterns/page-skeleton'
 export type { PageSkeletonProps, PageSkeletonVariant } from '@/components/patterns/page-skeleton'
 

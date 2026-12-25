@@ -8,7 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
-- **Varian tema `data-ds-theme`**: satu keluarga token dengan tiga varian. `internal` tetap default (tanpa atribut, tampilan tidak berubah). `teknis` untuk aplikasi data seperti Sigura: kanvas netral sejuk, kartu putih ber-hairline, navy 900 sebagai warna utama, aksen biru BPS, radius lebih kecil, bayangan lebih tipis, display IBM Plex Sans, dan tabel lebih rapat; berlaku di mode terang dan gelap. `eksternal` disiapkan sebagai slot kosong yang untuk sementara mewarisi internal. Pasang atribut pada `<html>` atau pembungkus mana pun. Halaman showcase baru: Foundations → Varian Tema. Uji kontras token kini juga memeriksa teknis terang dan gelap.
+- **Varian tema `data-ds-theme`**: satu keluarga token dengan tiga varian. `internal` tetap default (tanpa atribut, tampilan tidak berubah). `teknis` untuk aplikasi data seperti Sigura: hitam dan hijau, kisi cetak biru pada kepala halaman, sudut siku, garis tipis sebagai pengganti bayangan, display Archivo, status bergaris, dan tabel lebih rapat; berlaku di mode terang dan gelap. `eksternal` disiapkan sebagai slot kosong yang untuk sementara mewarisi internal. Pasang atribut pada `<html>`. Halaman showcase baru: Foundations → Varian Tema dan Prototypes → Aplikasi Teknis. Uji kontras token kini juga memeriksa teknis terang dan gelap.
+- **`createMapStyle`, `mapPalette`**: peta dasar MapLibre yang pucat dan tanpa warna untuk aplikasi teknis, terang dan gelap, tanpa menambah dependensi (item registry `map-style`).
 - **Registry item `bps-ui-sync`**: alat sinkronisasi untuk aplikasi (`scripts/bps-ui.mjs`) dengan `bps-ui.lock.json`. Mendeteksi salinan yang disunting atau tertinggal, dan menolak menimpa suntingan lokal.
 - **`FormError`**: pesan validasi per field dengan `role="alert"`, tersedia melalui barrel dan item registry `form-error` (#47).
 - **`Collapsible`, `CollapsibleTrigger`, `CollapsibleContent`**: primitive Radix tanpa gaya bawaan (pola shadcn/ui) untuk satu area yang dibuka-tutup; diekspor dari barrel dan tersedia sebagai item registry `collapsible`.
@@ -20,6 +21,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 
+- **`Dialog`, `FormDialog`, `ConfirmDialog`**: dialog terkendali tanpa trigger kini mengembalikan fokus ke elemen pembuka saat ditutup.
+- **`DateRangePicker`**: satu bulan pada layar di bawah 640px, sehingga tombol pindah bulan tidak terpotong.
+- **`TablePagination`**: angka ringkasan dan halaman memakai pemisah ribuan id-ID.
 - **`DateInput`, `SelectInput`, `CheckboxInput`**: tampilan mengikuti nilai awal, `reset()`, dan `setValue()` react-hook-form serta tombol reset native; nilai awal `SelectInput` tidak lagi terhapus. `id`/`aria-*` diteruskan ke kontrol yang terlihat, dan label `CheckboxInput` kini `<label>` sehingga menamai kotak centangnya. `id` pada `CheckboxInput` kini berada di kontrol yang terlihat, bukan di input native.
 - **Kontras warna (#28)**: `content-tertiary`, `content-accent`, `feedback-success`, `feedback-warning`, dan `feedback-danger` digelapkan di mode terang, `content-tertiary` diterangkan di mode gelap, dan teks di atas `destructive` mode gelap menjadi gelap; semua pasangan teks utama kini minimal 4,5:1. `warning-foreground` di mode terang berubah menjadi terang. Bar dan titik status yang memakai warna `feedback-*` ikut menggelap.
 - **`FileUpload`**: input native kini selalu memuat persis berkas yang tampil, termasuk setelah berkas diseret atau dihapus satu per satu, sehingga submit form native tidak kehilangan berkas. Pesan `error` tertaut ke input dan diumumkan pembaca layar.
