@@ -16,6 +16,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **`DatePicker`**: prop `formatStr` (default `'dd MMMM yyyy'`, sama seperti sebelumnya).
 - **`ListToolbar`** (#57): kartu filter daftar di atas `DataTableCard`: chip cakupan yang bisa digeser, pencarian, tombol Filter dengan popover dan jumlah filter aktif, aksi halaman, lalu ringkasan, badge filter aktif yang bisa dihapus dan Reset. Diekspor dari barrel (`ListToolbar`, `ListToolbarProps`, `ListToolbarActiveFilter`) dan tersedia sebagai item registry `list-toolbar`. Konsumen yang punya salinan lokal (Menara) bisa menggantinya dengan item ini.
 - **`AppSidebar`**: item bertingkat satu level lewat `children`. Induk menjadi tombol buka-tutup (`aria-expanded`/`aria-controls`) dan terbuka sendiri bila `activeId` menunjuk salah satu anaknya; anak ditampilkan menjorok dengan garis panduan. Di rail yang diciutkan, anak dibuka dalam menu di samping ikon. Item tanpa `children` tidak berubah.
+- **`FilterBar`**: prop `submitLabel` dan `submitDisabled` untuk tombol submit, dipakai bersama `onSubmit`.
+
+### Changed
+
+- **`FilterBar`**: garis pemisah di atas tombol Reset dan submit.
+- **`KpiCard`**: judul lebih ringan (500), baris keterangan lebih renggang (20px), dan jarak atas 20px bila memakai `accent`.
 
 ### Fixed
 

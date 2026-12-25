@@ -388,11 +388,11 @@ Not a manual heading. Flex container, 12px spacing, bottom line using the `--bor
 
 ### KPI card
 
-A card with a numeric value. Without `accent`, the 4px left edge uses `brand-primary`. With `accent` (`brand`, `accent`, `success`, `info`, `warning`), the 4px top bar uses the matching feedback or brand color, and the icon sits in a 28px chip with lg corners. Title: 12px, uppercase, 0.05em tracking, color `content-secondary`. Value: IBM Plex Mono, 1.5rem, weight 700, tabular, right-aligned. Description: 12px, `content-secondary`.
+A card with a numeric value. Without `accent`, the 4px left edge uses `brand-primary`. With `accent` (`brand`, `accent`, `success`, `info`, `warning`), the 4px top bar uses the matching feedback or brand color, and the icon sits in a 28px chip with lg corners. Title: 12px, weight 500, uppercase, 0.05em tracking, color `content-secondary`. Value: IBM Plex Mono, 1.5rem, weight 700, tabular, right-aligned. Description: 12px with 20px line height, `content-secondary`.
 
 - **Corner Style:** Follows the default card (10px).
 - **Background:** `card` token.
-- **Internal Padding:** Header and content 24px; the KPI header tightens its bottom padding to 8px.
+- **Internal Padding:** Header and content 24px; the KPI header tightens its bottom padding to 8px, and its top padding to 20px under the `accent` bar.
 
 ## Motion
 

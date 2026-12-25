@@ -37,7 +37,7 @@ This repository owns the source and includes local extensions, so the API does n
 | FormDialog | Dialog-based form overlay; see FormDialogProps. Controlled/uncontrolled; children may be a function receiving `close()`; no footer slot, which is only in FormSheet |
 | CommandSearch | value/defaultValue/onValueChange; open/onOpenChange; placeholder/label; loading/loadingLabel/emptyLabel; enableShortcut default true (Ctrl/⌘K); children with search results; className/panelClassName/inputClassName |
 | DataStatePanel | loading/error/empty/ready state; title/description/onRetry/children. ready renders children; fetching stays in the app |
-| FilterBar | filters: FilterField[] or children; onReset/onSubmit/resetLabel, columns 2/3/4, aria-label, variant default/surface. FilterField search/select/custom; legacy keyword/status/unitKerja API is deprecated |
+| FilterBar | filters: FilterField[] or children; onReset/resetLabel, onSubmit with submitLabel/submitDisabled for an explicit submit button, columns 2/3/4, aria-label, variant default/surface. FilterField search/select/custom; legacy keyword/status/unitKerja API is deprecated |
 | DocumentFilterBar | Compatibility domain preset: value/onChange/onReset and status/unit options |
 | SectionTabs | tabs, label and pathname required; renderLink/className. SectionTab href/label/matchPrefixes; resolveActiveTab selects the longest prefix. This navigates sibling routes; use Tabs for panels within a page |
 | NotificationPopover/SidebarAccount | Notification/account presentation and slots; data, auth and unread persistence remain in the app |
