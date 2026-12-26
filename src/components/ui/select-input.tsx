@@ -7,7 +7,6 @@ import {
   isValidElement,
   useCallback,
   useId,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -18,6 +17,7 @@ import {
 } from 'react'
 
 import { cn } from '@/lib/utils'
+import { useNativeSync } from '@/hooks/use-native-sync'
 import {
   Select,
   SelectContent,
@@ -69,7 +69,22 @@ function toStringValue(value: SelectHTMLAttributes<HTMLSelectElement>['value']):
  */
 export const SelectInput = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSelectElement>>(
   function SelectInput(
-    { className, children, value, defaultValue, disabled, id, name, onBlur, onChange, ...props },
+    {
+      className,
+      children,
+      value,
+      defaultValue,
+      disabled,
+      id,
+      name,
+      onBlur,
+      onChange,
+      'aria-label': ariaLabel,
+      'aria-labelledby': ariaLabelledBy,
+      'aria-describedby': ariaDescribedBy,
+      'aria-invalid': ariaInvalid,
+      ...props
+    },
     ref
   ) {
     const emptyValue = `${useId()}-empty`
@@ -90,14 +105,10 @@ export const SelectInput = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HT
       [ref]
     )
 
-    useLayoutEffect(() => {
-      if (!isControlled && hiddenRef.current) {
-        setInternalValue(hiddenRef.current.value)
-      }
-      if (isControlled && hiddenRef.current) {
-        hiddenRef.current.value = selectedValue
-      }
-    }, [isControlled, selectedValue])
+    const syncFromNative = useCallback(() => {
+      if (hiddenRef.current) setInternalValue(hiddenRef.current.value)
+    }, [])
+    useNativeSync(hiddenRef, 'value', !isControlled, syncFromNative)
 
     const toRadixValue = (nextValue: string) => (nextValue === '' ? emptyValue : nextValue)
     const fromRadixValue = (nextValue: string) => (nextValue === emptyValue ? '' : nextValue)
@@ -128,7 +139,9 @@ export const SelectInput = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HT
           ref={setRefs}
           name={name}
           disabled={disabled}
-          defaultValue={defaultSelectValue}
+          defaultValue={isControlled ? undefined : defaultSelectValue}
+          value={isControlled ? selectedValue : undefined}
+          onChange={isControlled ? () => {} : undefined}
           tabIndex={-1}
           aria-hidden="true"
           hidden
@@ -137,10 +150,21 @@ export const SelectInput = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HT
         </select>
         <Select
           value={toRadixValue(selectedValue)}
-          onValueChange={(nextValue: string) => notifyChange(fromRadixValue(nextValue))}
+          onValueChange={(nextValue: string) => {
+            if (nextValue === '') return
+            notifyChange(fromRadixValue(nextValue))
+          }}
           disabled={disabled}
         >
-          <SelectTrigger id={id} onBlur={notifyBlur} className={cn('w-full', className)}>
+          <SelectTrigger
+            id={id}
+            aria-label={ariaLabel}
+            aria-labelledby={ariaLabelledBy}
+            aria-describedby={ariaDescribedBy}
+            aria-invalid={ariaInvalid}
+            onBlur={notifyBlur}
+            className={cn('w-full', className)}
+          >
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

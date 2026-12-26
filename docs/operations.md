@@ -17,7 +17,7 @@ The showcase declares no runtime credentials; Docker sets `NODE_ENV=production`.
 
 ## Build and image
 
-The two-stage Dockerfile uses `oven/bun:1.4.5-slim`, installs with `bun install --frozen-lockfile --ignore-scripts`, then runs `bun run registry:build && bun run build`. The runtime installs `serve@14.2.4`, copies `dist`, runs as non-root `bun`, and serves port 8081 with `bun run --bun serve dist -l 8081 -s -n` (SPA fallback, no clipboard).
+The two-stage Dockerfile uses `oven/bun:1.4.5-slim`, installs with `bun install --frozen-lockfile --ignore-scripts`, then runs `bun run registry:build && bun run build`. The runtime installs `serve@14.2.4`, copies `dist`, runs as non-root `bun`, and serves port 8081 with `bun run --bun serve dist -l 8081 -n` (no clipboard). `public/serve.json` limits the SPA fallback to the showcase routes and turns off directory listing, so a missing file or a bare directory returns 404.
 
 The library build emits ESM, CJS, types, compiled `styles.css`, and raw `tokens.css` and `fonts.css`. Library and showcase builds share `dist`; build the appropriate target rather than assuming one output serves both.
 
@@ -33,6 +33,8 @@ flowchart LR
 ```
 
 Traefik and its configured entrypoint must already be available, as must the external `proxy_network`.
+
+A deploy is complete only when `bun run registry:build && node scripts/registry-live-check.mjs` passes on the deployed commit.
 
 ```bash
 docker network inspect proxy_network
@@ -50,6 +52,16 @@ Compose defines service `web`, container `design-system`, restart `unless-stoppe
 CI checks on `main` and `v3` include frozen install, typecheck, lint, client directive checks, tests, library build and showcase build; CI does not deploy Docker. `release.yml` runs checks for `v*` tags, checks the manifest version, selects the `legacy` tag for major 3 or `latest` otherwise, and publishes to GitHub Packages. See the [release-tag skill](../.claude/skills/release-tag/SKILL.md). Do not publish, tag or push without a task-specific request.
 
 The registry build (`bun run registry:build`) generates `registry.json` from source and writes `public/r/*.json`; neither is committed. Vite copies the registry to `dist/r/`. Items are available at `https://design.kaltarastats.id/r/<item>.json`; consumers configure namespace `@bps` and use `shadcn add @bps/<item>`. For local checks, set `REGISTRY_BASE_URL=http://localhost:4010` when building and serve `public/` on that port. See `docs/adr/0003-distribute-via-shadcn-registry.md`.
+
+Apps track their registry copies with `scripts/bps-ui.mjs` (registry item `bps-ui-sync`) and `bps-ui.lock.json`; see `docs/adr/0005-consumer-lock-file.md`. Run `node scripts/bps-ui.mjs <command>` in the app:
+
+| Command | Network | Behavior |
+|---|---|---|
+| `adopt` | yes | Records existing copies; lists those that differ from the registry |
+| `check` | no | Exits 1 if a copy differs from the recorded version; for CI |
+| `status` | yes | Lists outdated, differing and forked items |
+| `update [item...]` | yes | Updates outdated or named items; refuses while a copy has local edits, or when a differing app file is not in the lock |
+| `update <item> --overwrite` | yes | Discards local edits of the named items only |
 
 ## Health check and monitoring
 

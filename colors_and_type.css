@@ -17,7 +17,7 @@
    Showcase dev memuat font lewat <link> di index.html. */
 
 @import "tailwindcss";
-@import "tw-animate-css";
+/* tw-animate-css diimpor oleh tokens.css */
 @source "./src/**/*.{js,ts,jsx,tsx,mdx}";
 @source "./ui_kits/**/*.{js,ts,jsx,tsx,html}";
 

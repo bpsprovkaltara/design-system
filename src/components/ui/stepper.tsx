@@ -44,7 +44,7 @@ function Stepper({ steps, current, statuses, onStepClick, stepErrors, className 
                 aria-current={status === 'current' ? 'step' : undefined}
                 className={cn(
                   'flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 font-mono text-xs font-semibold transition-colors',
-                  status === 'complete' && 'border-amber-500 bg-amber-500 text-white',
+                  status === 'complete' && 'border-amber-500 bg-amber-500 text-accent-foreground',
                   status === 'current' && 'border-amber-500 bg-background text-amber-700',
                   status === 'upcoming' &&
                     'border-border-default bg-background text-content-tertiary',

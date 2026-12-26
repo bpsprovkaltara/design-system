@@ -9,11 +9,11 @@ colors:
   surface-overlay: "hsl(218 70% 8%)"
   content-primary: "hsl(215 60% 13%)"
   content-secondary: "hsl(215 19% 35%)"
-  content-tertiary: "hsl(215 20% 65%)"
+  content-tertiary: "hsl(215 17% 42%)"
   content-disabled: "hsl(213 27% 84%)"
   content-inverse: "hsl(0 0% 100%)"
   content-brand: "hsl(214 52% 20%)"
-  content-accent: "hsl(28 87% 37%)"
+  content-accent: "hsl(28 87% 35%)"
   border-subtle: "hsl(36 30% 89%)"
   border-default: "hsl(214 32% 91%)"
   border-strong: "hsl(213 27% 84%)"
@@ -25,11 +25,11 @@ colors:
   brand-accent-fg: "hsl(218 70% 8%)"
   primary-foreground: "hsl(210 40% 98%)"
   card: "hsl(34 29% 94%)"
-  feedback-success: "hsl(161 94% 30%)"
+  feedback-success: "hsl(163 94% 24%)"
   feedback-success-bg: "hsl(152 81% 96%)"
-  feedback-warning: "hsl(32 95% 44%)"
+  feedback-warning: "hsl(28 87% 35%)"
   feedback-warning-bg: "hsl(40 100% 97%)"
-  feedback-danger: "hsl(0 72% 51%)"
+  feedback-danger: "hsl(0 74% 42%)"
   feedback-danger-bg: "hsl(0 86% 97%)"
   feedback-info: "hsl(214 89% 40%)"
   feedback-info-bg: "hsl(214 100% 96%)"
@@ -220,7 +220,7 @@ The consumer palette is the light-mode semantic tokens. The frontmatter is alrea
 ### Secondary
 
 - **Accent amber** (hsl(35 93% 54%)): `brand-accent`. Second accent, warning data, and the economy chart series.
-- **Amber text** (hsl(28 87% 37%)): `content-accent`. Amber text with sufficient contrast; do not use amber-500 for small text on a light canvas.
+- **Amber text** (hsl(28 87% 35%)): `content-accent`. Amber text with sufficient contrast; do not use amber-500 for small text on a light canvas.
 - **Text on amber** (hsl(218 70% 8%)): `brand-accent-fg`.
 
 ### Neutral
@@ -230,7 +230,7 @@ The consumer palette is the light-mode semantic tokens. The frontmatter is alrea
 - **Card surface** (hsl(34 29% 94%)): `card` and `surface-sunken`. The default card uses `card`; inset areas use `surface-sunken`. Both resolve to warm-100 in light mode.
 - **Primary text** (hsl(215 60% 13%)): `content-primary`. Also `surface-inverse`.
 - **Secondary text** (hsl(215 19% 35%)): `content-secondary`. Descriptions and captions.
-- **Tertiary text** (hsl(215 20% 65%)): `content-tertiary`. Placeholder.
+- **Tertiary text** (hsl(215 17% 42%)): `content-tertiary`. Placeholder.
 - **Disabled text** (hsl(213 27% 84%)): `content-disabled`.
 - **Inverse text** (hsl(0 0% 100%)): `content-inverse`. Text on dark surfaces.
 - **Subtle line** (hsl(36 30% 89%)): `border-subtle`. Also the input border (shadcn `--input` and `--border`).
@@ -246,9 +246,10 @@ The consumer palette is the light-mode semantic tokens. The frontmatter is alrea
 
 ### Feedback
 
-- **Success** (hsl(161 94% 30%)): `feedback-success`, with background `feedback-success-bg` (hsl(152 81% 96%)).
-- **Warning** (hsl(32 95% 44%)): `feedback-warning`, with background `feedback-warning-bg` (hsl(40 100% 97%)).
-- **Danger** (hsl(0 72% 51%)): `feedback-danger` and `data-negative`, with background `feedback-danger-bg` (hsl(0 86% 97%)).
+- **Success** (hsl(163 94% 24%)): `feedback-success`, with background `feedback-success-bg` (hsl(152 81% 96%)).
+- **Warning** (hsl(28 87% 35%)): `feedback-warning`, with background `feedback-warning-bg` (hsl(40 100% 97%)).
+- **Danger** (hsl(0 74% 42%)): `feedback-danger`, with background `feedback-danger-bg` (hsl(0 86% 97%)).
+- **Negative data** (hsl(0 72% 51%)): `data-negative`.
 - **Information** (hsl(214 89% 40%)): `feedback-info`, with background `feedback-info-bg` (hsl(214 100% 96%)).
 - **Neutral data** (hsl(215 20% 65%)): `data-neutral`.
 - **Highlight data** (hsl(38 96% 73%)): `data-highlight`.
@@ -387,15 +388,29 @@ Not a manual heading. Flex container, 12px spacing, bottom line using the `--bor
 
 ### KPI card
 
-A card with a numeric value. Without `accent`, the 4px left edge uses `brand-primary`. With `accent` (`brand`, `accent`, `success`, `info`, `warning`), the 4px top bar uses the matching feedback or brand color, and the icon sits in a 28px chip with lg corners. Title: 12px, uppercase, 0.05em tracking, color `content-secondary`. Value: IBM Plex Mono, 1.5rem, weight 700, tabular, right-aligned. Description: 12px, `content-secondary`.
+A card with a numeric value. Without `accent`, the 4px left edge uses `brand-primary`. With `accent` (`brand`, `accent`, `success`, `info`, `warning`), the 4px top bar uses the matching feedback or brand color, and the icon sits in a 28px chip with lg corners. Title: 12px, weight 500, uppercase, 0.05em tracking, color `content-secondary`. Value: IBM Plex Mono, 1.5rem, weight 700, tabular, right-aligned. Description: 12px with 20px line height, `content-secondary`.
 
 - **Corner Style:** Follows the default card (10px).
 - **Background:** `card` token.
-- **Internal Padding:** Header and content 24px; the KPI header tightens its bottom padding to 8px.
+- **Internal Padding:** Header and content 24px; the KPI header tightens its bottom padding to 8px, and its top padding to 20px under the `accent` bar.
 
 ## Motion
 
-Source duration tokens: instant 50ms, fast 120ms, base 200ms, slow 320ms, slower 480ms, with the source CSS easing. prefers-reduced-motion in tokens.css reduces animation/transition; verify that interactive implementations still respect the preference. Do not add a JavaScript motion library; [ADR 0002](docs/adr/0002-no-motion-js-dependency.md) is immutable.
+Source duration tokens: instant 50ms, fast 120ms, base 200ms, slow 320ms, slower 480ms, with the source CSS easing (ease-out `cubic-bezier(0.16, 1, 0.3, 1)`, in-out `cubic-bezier(0.65, 0, 0.35, 1)`). The `duration-*` utilities set both `transition-duration` and `--tw-duration`, so they also time tw-animate-css enter/exit animations. prefers-reduced-motion in tokens.css reduces animation/transition; verify that interactive implementations still respect the preference. Do not add a JavaScript motion library; [ADR 0002](docs/adr/0002-no-motion-js-dependency.md) is immutable.
+
+`tokens.css` imports `tw-animate-css`, so every consumer of the token file (registry item `bps-tokens` or npm `tokens.css`) gets the `animate-in`/`animate-out` classes the Radix components use. Before this, apps that copied only the tokens had overlays that opened and closed with no motion.
+
+| Tier | Where | Enter | Exit |
+|---|---|---|---|
+| Micro | button, link, nav item, row hover, input focus, switch, checkbox | `duration-fast` ease-out; buttons `active:scale-[0.98]` | same |
+| Small overlay | dropdown, popover, select, tooltip, combobox, command panel | fade + zoom-95 + 2 from the trigger side, `duration-base` | `duration-fast` |
+| Dialog | dialog, confirm dialog | overlay fade; content fade + zoom-95, `duration-base` | `duration-fast` |
+| Sheet / drawer | sheet, mobile navigation, side panels | slide from the edge, `duration-slow` | `duration-base` |
+| Disclosure | accordion, collapsible, sidebar collapse, chevrons | height or width 200–320ms in-out (`animate-accordion-*`, `animate-collapsible-*`) | same |
+| Navigation | route change, tab panels | `animate-page-in` (fade + 8px rise, 200ms) on the page wrapper; tab panels fade | none |
+| Feedback | toasts, data state panels, bulk action bar, validation | fade (+ small slide) `duration-base` | `duration-fast` |
+
+Animate only opacity and transform/scale for enter and exit. Exits are shorter than enters. No spring or bounce on functional UI. Stagger at most 40ms per item and 6 items. In Tailwind 4, `scale-*`, `translate-*` and `rotate-*` set their own CSS properties, so an explicit transition list must name `scale`/`translate`, not only `transform`. `animate-page-in` uses fill-mode `backwards` so the wrapper keeps no transform after it ends (a leftover transform would become the containing block of `position: fixed` children). Apps add the page wrapper themselves: a Next.js `template.tsx` or a router outlet keyed by pathname.
 
 ## Accessibility
 

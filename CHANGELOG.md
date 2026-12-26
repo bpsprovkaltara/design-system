@@ -8,14 +8,42 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
+- **Standar motion**: `tokens.css` (registry `bps-tokens`) kini mengimpor `tw-animate-css`, sehingga dialog, sheet, dropdown, popover, select, tooltip, toast, dan date picker beranimasi juga di aplikasi yang hanya menyalin token. Item `bps-tokens` dan setiap komponen yang memakai kelas tw-animate mencantumkan `tw-animate-css` sebagai dependency. Konsumen yang sudah mengimpor `tw-animate-css` sendiri bisa menghapus impor itu.
+- **Token motion**: `animate-page-in` (transisi halaman, fade + naik 8px, 200ms, tanpa transform tersisa) dan `animate-collapsible-down/up`. Utilitas `duration-instant|fast|base|slow|slower` kini juga mengatur `--tw-duration`, sehingga ikut menentukan durasi animasi masuk/keluar.
+
+- **Registry item `bps-ui-sync`**: alat sinkronisasi untuk aplikasi (`scripts/bps-ui.mjs`) dengan `bps-ui.lock.json`. Mendeteksi salinan yang disunting atau tertinggal, dan menolak menimpa suntingan lokal.
 - **`FormError`**: pesan validasi per field dengan `role="alert"`, tersedia melalui barrel dan item registry `form-error` (#47).
 - **`Collapsible`, `CollapsibleTrigger`, `CollapsibleContent`**: primitive Radix tanpa gaya bawaan (pola shadcn/ui) untuk satu area yang dibuka-tutup; diekspor dari barrel dan tersedia sebagai item registry `collapsible`.
 - **`FileUpload`**: prop `maxSize` dan `onReject`.
 - **`Combobox`**: field `description` pada opsi (ditampilkan dan ikut dicari) dan prop `allowDeselect` (default `true`, perilaku lama; `false` agar memilih ulang tidak mengosongkan nilai).
 - **`DatePicker`**: prop `formatStr` (default `'dd MMMM yyyy'`, sama seperti sebelumnya).
+- **`ListToolbar`** (#57): kartu filter daftar di atas `DataTableCard`: chip cakupan yang bisa digeser, pencarian, tombol Filter dengan popover dan jumlah filter aktif, aksi halaman, lalu ringkasan, badge filter aktif yang bisa dihapus dan Reset. Diekspor dari barrel (`ListToolbar`, `ListToolbarProps`, `ListToolbarActiveFilter`) dan tersedia sebagai item registry `list-toolbar`. Konsumen yang punya salinan lokal (Menara) bisa menggantinya dengan item ini.
+- **`AppSidebar`**: item bertingkat satu level lewat `children`. Induk menjadi tombol buka-tutup (`aria-expanded`/`aria-controls`) dan terbuka sendiri bila `activeId` menunjuk salah satu anaknya; anak ditampilkan menjorok dengan garis panduan. Di rail yang diciutkan, anak dibuka dalam menu di samping ikon. Item tanpa `children` tidak berubah.
+- **`FilterBar`**: prop `submitLabel` dan `submitDisabled` untuk tombol submit, dipakai bersama `onSubmit`.
+
+### Changed
+
+- **Motion komponen**: `Button` memberi umpan balik tekan (`active:scale-[0.98]`) dan mentransisikan properti eksplisit, bukan `transition-all`. `Sheet` masuk 320ms dan keluar 200ms dengan ease-out (sebelumnya 500/300ms ease-in-out). `Dialog`, `Popover`, `DropdownMenu`, `Select`, dan `Toast` masuk 200ms dan keluar 120ms. Indikator `Checkbox` dan `RadioGroup` memudar dan membesar saat dicentang. Panel `Tabs` yang baru aktif memudar masuk. `AppSidebar`: lebar 320ms, submenu dan penanda aktif memudar masuk, chevron berputar. Panel `CommandSearch`, `BulkActionBar`, dan `DataStatePanel` memudar masuk. Fokus `Input`, `Textarea`, dan pemicu `Select` bertransisi.
+- **`scale-in`**: memakai ease-out, tidak lagi spring.
+
+- **`FilterBar`**: garis pemisah di atas tombol Reset dan submit.
+- **`KpiCard`**: judul lebih ringan (500), baris keterangan lebih renggang (20px), dan jarak atas 20px bila memakai `accent`.
 
 ### Fixed
 
+- **`DatePicker`, `DateRangePicker`, `Combobox`**: kelas animasi ganda pada konten popover dihapus; animasi kini mengikuti sisi `Popover` (sebelumnya selalu bergeser dari atas walau popover terbuka ke atas).
+
+- **`DateInput`, `SelectInput`, `CheckboxInput`**: tampilan mengikuti nilai awal, `reset()`, dan `setValue()` react-hook-form serta tombol reset native; nilai awal `SelectInput` tidak lagi terhapus. `id`/`aria-*` diteruskan ke kontrol yang terlihat, dan label `CheckboxInput` kini `<label>` sehingga menamai kotak centangnya. `id` pada `CheckboxInput` kini berada di kontrol yang terlihat, bukan di input native.
+- **Kontras warna (#28)**: `content-tertiary`, `content-accent`, `feedback-success`, `feedback-warning`, dan `feedback-danger` digelapkan di mode terang, `content-tertiary` diterangkan di mode gelap, dan teks di atas `destructive` mode gelap menjadi gelap; semua pasangan teks utama kini minimal 4,5:1. `warning-foreground` di mode terang berubah menjadi terang. Bar dan titik status yang memakai warna `feedback-*` ikut menggelap.
+- **`FileUpload`**: input native kini selalu memuat persis berkas yang tampil, termasuk setelah berkas diseret atau dihapus satu per satu, sehingga submit form native tidak kehilangan berkas. Pesan `error` tertaut ke input dan diumumkan pembaca layar.
+- **`Combobox`, `DateRangePicker`**: `id`, `aria-label`, `aria-labelledby`, `aria-describedby`, dan `aria-invalid` diteruskan ke tombol pemicu, sama seperti `DatePicker`.
+- **`DateRangePicker`**: tahun awal ikut tampil bila rentang melewati pergantian tahun.
+- **`ConfirmDialog`**: galat alasan wajib tertaut ke isian dan diumumkan pembaca layar. Bila `onConfirm` melempar galat, dialog menampilkan pesan umum (atau `error` dari pemanggil) dan galat tetap diteruskan. Id isian alasan kini unik; jangan mengandalkan `#confirm-reason`.
+- **`cn()`**: ukuran font token (`text-caption`, `text-body-sm`, dan sejenisnya) tidak lagi hilang saat digabung dengan warna teks, dan warna teks `Button` tidak lagi terbuang. Tampilan berubah: mis. `Badge` kembali ke 12px dari 16px. Aplikasi konsumen perlu memperbarui `cn()` masing-masing (item registry `utils`).
+- **Registry**: item yang tidak ada kini dijawab 404, bukan HTML showcase dengan status 200. Pemeriksaan terjadwal melaporkan bila registry langsung tertinggal dari `main`.
+- **Fokus default (#58)**: aturan `:focus-visible` di `tokens.css` (registry `bps-tokens`) pindah ke `@layer base`, sehingga `outline-none` / `focus-visible:outline-none` pada komponen berlaku lagi. Komponen yang tidak mengatur fokusnya sendiri tetap mendapat outline yang sama. Konsumen bisa menghapus override seperti `[data-slot="command-input"]:focus-visible { outline: none }`.
+- **`CommandSearch` (#59)**: hanya satu ring fokus (di kartu pencarian); pembungkus input tidak lagi menggambar ring kedua. Konsumen bisa menghapus `[&_[data-slot=command-input-wrapper]]:ring-0!`.
+- **`DataTableCard` (#60)**: strip footer disembunyikan (`empty:hidden`) bila komponen `footer` merender `null`, mis. `TablePagination` satu halaman.
 - **`AppShell`**: pemulihan status sidebar tidak menganimasikan perubahan lebar; toggle pengguna tetap mengaktifkan transisi.
 - **Aksesibilitas (#29, #30, #32, #33)**: target `aria-controls` pada `CommandSearch` tetap tersedia saat panel tertutup. Skeleton dekoratif disembunyikan dari teknologi bantu dan wrapper loading menyediakan status bernama. `DatePicker` dan `DateInput` meneruskan atribut label dan validasi ke tombol pemicu. Wilayah gulir utama `AppShell` dapat dijangkau dengan Tab.
 - **Audit dependensi (#35)**: perbarui tooling dan resolusi transitif. Minimum peer opsional `zod` naik ke `^4.6.6`. CI menolak temuan audit dengan tingkat `high` atau lebih tinggi.

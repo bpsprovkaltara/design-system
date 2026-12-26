@@ -117,6 +117,107 @@ describe('AppSidebar', () => {
   })
 })
 
+describe('AppSidebar nested items', () => {
+  const nestedGroups = [
+    {
+      title: 'Proses',
+      items: [
+        { id: 'home', label: 'Beranda', href: '/' },
+        {
+          id: 'plan',
+          label: 'Perencanaan',
+          children: [
+            { id: 'plan-home', label: 'Ringkasan', href: '/plan' },
+            { id: 'plan-map', label: 'Peta Jabatan', href: '/plan/map' },
+          ],
+        },
+        {
+          id: 'kp',
+          label: 'Kenaikan Pangkat',
+          children: [{ id: 'kp-home', label: 'Ringkasan KP', href: '/kp' }],
+        },
+      ],
+    },
+  ]
+
+  it('opens the parent of the active child and marks only the child current', () => {
+    render(<AppSidebar groups={nestedGroups} activeId="plan-map" />)
+    const parent = screen.getByRole('button', { name: 'Perencanaan' })
+    expect(parent).toHaveAttribute('aria-expanded', 'true')
+    expect(parent).not.toHaveAttribute('aria-current')
+    expect(screen.getByRole('link', { name: 'Peta Jabatan' })).toHaveAttribute(
+      'aria-current',
+      'page'
+    )
+    // Modul lain tetap tertutup: anaknya tidak terbaca.
+    expect(screen.getByRole('button', { name: 'Kenaikan Pangkat' })).toHaveAttribute(
+      'aria-expanded',
+      'false'
+    )
+    expect(screen.queryByRole('link', { name: 'Ringkasan KP' })).toBeNull()
+  })
+
+  it('toggles a parent with the keyboard and points aria-controls at its list', async () => {
+    const user = userEvent.setup()
+    render(<AppSidebar groups={nestedGroups} activeId="home" />)
+    const parent = screen.getByRole('button', { name: 'Kenaikan Pangkat' })
+    parent.focus()
+    await user.keyboard('{Enter}')
+    expect(parent).toHaveAttribute('aria-expanded', 'true')
+    const list = document.getElementById(parent.getAttribute('aria-controls') ?? '')
+    expect(list).not.toBeNull()
+    expect(
+      within(list as HTMLElement).getByRole('link', { name: 'Ringkasan KP' })
+    ).toBeInTheDocument()
+    await user.keyboard(' ')
+    expect(parent).toHaveAttribute('aria-expanded', 'false')
+  })
+
+  it('opens the module when navigation lands on one of its children', () => {
+    const { rerender } = render(<AppSidebar groups={nestedGroups} activeId="home" />)
+    expect(screen.getByRole('button', { name: 'Perencanaan' })).toHaveAttribute(
+      'aria-expanded',
+      'false'
+    )
+    rerender(<AppSidebar groups={nestedGroups} activeId="plan-home" />)
+    expect(screen.getByRole('button', { name: 'Perencanaan' })).toHaveAttribute(
+      'aria-expanded',
+      'true'
+    )
+  })
+
+  it('forwards child navigation through renderLink', async () => {
+    const user = userEvent.setup()
+    const onNavigate = vi.fn()
+    render(
+      <AppSidebar
+        groups={nestedGroups}
+        activeId="plan-home"
+        onNavigate={onNavigate}
+        renderLink={(item, children) => <a href={item.href}>{children}</a>}
+      />
+    )
+    await user.click(screen.getByRole('link', { name: 'Peta Jabatan' }))
+    expect(onNavigate).toHaveBeenCalledWith(expect.objectContaining({ id: 'plan-map' }))
+  })
+
+  it('shows children in a menu beside the collapsed rail', async () => {
+    const user = userEvent.setup()
+    const onNavigate = vi.fn()
+    render(
+      <AppSidebar groups={nestedGroups} activeId="plan-map" collapsed onNavigate={onNavigate} />
+    )
+    const trigger = screen.getByRole('button', { name: 'Perencanaan' })
+    expect(trigger).toHaveAttribute('data-active', 'true')
+    await user.click(trigger)
+    const menu = await screen.findByRole('menu')
+    const current = within(menu).getByRole('menuitem', { name: 'Peta Jabatan' })
+    expect(current).toHaveAttribute('aria-current', 'page')
+    await user.click(within(menu).getByRole('menuitem', { name: 'Ringkasan' }))
+    expect(onNavigate).toHaveBeenCalledWith(expect.objectContaining({ id: 'plan-home' }))
+  })
+})
+
 describe('AppShell', () => {
   it('hydrates a collapsed server rail without replacing its landmarks', async () => {
     const view = (

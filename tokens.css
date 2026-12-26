@@ -23,6 +23,11 @@
    diproses oleh Tailwind milik konsumen, bukan plain CSS siap-runtime.
    ============================================================ */
 
+/* Animasi masuk/keluar (animate-in/out, fade-in-*, zoom-in-*, slide-in-from-*) untuk
+   komponen Radix/shadcn. Dibawa token agar setiap konsumen registry mendapatkannya;
+   konsumen perlu dependensi `tw-animate-css` (item registry bps-tokens mencantumkannya). */
+@import "tw-animate-css";
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
@@ -206,9 +211,14 @@
   --animate-shimmer: shimmer 1.8s infinite linear;
   --animate-fade-in: fade-in 200ms var(--motion-ease-out) forwards;
   --animate-slide-in-right: slide-in-right 320ms var(--motion-ease-out) forwards;
-  --animate-scale-in: scale-in 200ms var(--motion-ease-spring) forwards;
-  --animate-accordion-down: accordion-down 200ms ease-out;
-  --animate-accordion-up: accordion-up 200ms ease-out;
+  --animate-scale-in: scale-in 200ms var(--motion-ease-out) forwards;
+  --animate-accordion-down: accordion-down 200ms var(--motion-ease-in-out);
+  --animate-accordion-up: accordion-up 200ms var(--motion-ease-in-out);
+  /* Transisi halaman: tanpa fill-mode forwards agar wrapper tidak menyimpan transform
+     (transform tersisa menjadikannya containing block bagi elemen position: fixed). */
+  --animate-page-in: page-in 200ms var(--motion-ease-out) backwards;
+  --animate-collapsible-down: collapsible-down 200ms var(--motion-ease-in-out);
+  --animate-collapsible-up: collapsible-up 200ms var(--motion-ease-in-out);
 
   @keyframes shimmer {
     0% { background-position: -1000px 0; }
@@ -228,6 +238,21 @@
   @keyframes scale-in {
     from { opacity: 0; transform: scale(0.96); }
     to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes page-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes collapsible-down {
+    from { height: 0; }
+    to { height: var(--radix-collapsible-content-height); }
+  }
+
+  @keyframes collapsible-up {
+    from { height: var(--radix-collapsible-content-height); }
+    to { height: 0; }
   }
 
   @keyframes accordion-down {
@@ -372,11 +397,11 @@
   line-height: var(--text-mono-lh);
 }
 
-@utility duration-instant { transition-duration: var(--motion-duration-instant); }
-@utility duration-fast { transition-duration: var(--motion-duration-fast); }
-@utility duration-base { transition-duration: var(--motion-duration-base); }
-@utility duration-slow { transition-duration: var(--motion-duration-slow); }
-@utility duration-slower { transition-duration: var(--motion-duration-slower); }
+@utility duration-instant { --tw-duration: var(--motion-duration-instant); transition-duration: var(--motion-duration-instant); }
+@utility duration-fast { --tw-duration: var(--motion-duration-fast); transition-duration: var(--motion-duration-fast); }
+@utility duration-base { --tw-duration: var(--motion-duration-base); transition-duration: var(--motion-duration-base); }
+@utility duration-slow { --tw-duration: var(--motion-duration-slow); transition-duration: var(--motion-duration-slow); }
+@utility duration-slower { --tw-duration: var(--motion-duration-slower); transition-duration: var(--motion-duration-slower); }
 
 @utility max-w-container-sm { max-width: var(--layout-container-sm); }
 @utility max-w-container-md { max-width: var(--layout-container-md); }
@@ -493,11 +518,11 @@
   /* === CONTENT (text) === */
   --content-primary:   var(--navy-900);       /* Default body text */
   --content-secondary: var(--slate-600);      /* Secondary / caption */
-  --content-tertiary:  var(--slate-400);      /* Placeholder, disabled */
+  --content-tertiary:  215 17% 42%;           /* Placeholder, teks pendukung kecil (AA) */
   --content-disabled:  var(--slate-300);
   --content-inverse:   0 0% 100%;            /* Text on dark surface */
   --content-brand:     var(--navy-800);       /* Brand tinted text */
-  --content-accent:    var(--amber-700);      /* Amber text — use amber-700+ for contrast */
+  --content-accent:    28 87% 35%;            /* Amber text — use amber-700+ for contrast */
 
   /* === BORDER === */
   --border-subtle:     var(--warm-200-hsl);
@@ -513,11 +538,11 @@
   --brand-accent-fg:   var(--navy-950);
 
   /* === FEEDBACK === */
-  --feedback-success:     var(--emerald-600);
+  --feedback-success:     var(--emerald-700);
   --feedback-success-bg:  var(--emerald-50);
-  --feedback-warning:     var(--amber-600);
+  --feedback-warning:     28 87% 35%;
   --feedback-warning-bg:  var(--amber-50);
-  --feedback-danger:      var(--crimson-600);
+  --feedback-danger:      var(--crimson-700);
   --feedback-danger-bg:   var(--crimson-50);
   --feedback-info:        214 89% 40%;
   --feedback-info-bg:     214 100% 96%;
@@ -570,7 +595,7 @@
   --success:              var(--feedback-success);
   --success-foreground:   var(--navy-50);
   --warning:              var(--feedback-warning);
-  --warning-foreground:   var(--navy-950);
+  --warning-foreground:   var(--navy-50);
   --info:                 var(--feedback-info);
   --info-foreground:      var(--navy-50);
   --border:               var(--border-subtle);
@@ -618,7 +643,7 @@
   /* Content */
   --content-primary:   var(--navy-50);
   --content-secondary: var(--slate-400);
-  --content-tertiary:  var(--slate-500);
+  --content-tertiary:  215 18% 58%;
   --content-disabled:  var(--slate-600);
   --content-inverse:   var(--navy-950);
   --content-brand:     var(--navy-200);
@@ -1019,19 +1044,24 @@
   color: hsl(var(--content-secondary));
 }
 
-/* === Focus Ring (WCAG 2.1 AA) === */
-:focus-visible {
-  outline: 2px solid hsl(var(--ring));
-  outline-offset: 2px;
-  border-radius: var(--radius-sm);
-}
+/* === Focus Ring (WCAG 2.1 AA) ===
+   Default di @layer base, bukan unlayered: deklarasi unlayered selalu menang
+   atas @layer utilities, sehingga komponen yang sengaja memakai outline-none
+   (penanda fokusnya di pembungkus, mis. command-input) tetap mendapat outline
+   kedua. Di dalam base, utilitas outline-none / focus-visible:* menang. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
 
-/* Permukaan gelap butuh cincin fokusnya sendiri: --ring adalah token light
-   theme dan praktis tak terlihat di atas sidebar. Aturan ini unlayered dan
-   lebih spesifik, jadi menang atas :focus-visible di atas — utilitas
-   focus-visible:ring-* tidak bisa, karena utilitas hidup di dalam @layer. */
-[data-slot='app-sidebar'] :focus-visible {
-  outline-color: hsl(var(--sidebar-ring));
+  /* Permukaan gelap butuh cincin fokusnya sendiri: --ring adalah token light
+     theme dan praktis tak terlihat di atas sidebar. Selektor ini lebih
+     spesifik, jadi menang atas :focus-visible di atas dalam layer yang sama. */
+  [data-slot='app-sidebar'] :focus-visible {
+    outline-color: hsl(var(--sidebar-ring));
+  }
 }
 
 /* === Skeleton Animation === */
@@ -1101,6 +1131,6 @@
 
 .dark {
   --primary-foreground: 218 70% 8%;    /* deep navy against navy-300 bg */
-  --destructive-foreground: 210 40% 98%;
+  --destructive-foreground: 218 70% 8%;
   --success-foreground: 218 70% 8%;
 }

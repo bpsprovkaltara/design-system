@@ -316,6 +316,8 @@ export type {
   DataTableCardProps,
   DataTableCardSummaryItem,
 } from '@/components/patterns/data-table-card'
+export { ListToolbar } from '@/components/patterns/list-toolbar'
+export type { ListToolbarProps, ListToolbarActiveFilter } from '@/components/patterns/list-toolbar'
 export { FilterChips } from '@/components/patterns/filter-chips'
 export type { FilterChipsProps, FilterChipItem } from '@/components/patterns/filter-chips'
 export { SectionTabs, resolveActiveTab } from '@/components/patterns/section-tabs'

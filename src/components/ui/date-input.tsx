@@ -3,7 +3,6 @@
 import {
   forwardRef,
   useCallback,
-  useLayoutEffect,
   useRef,
   useState,
   type ChangeEvent,
@@ -13,6 +12,7 @@ import {
 
 import { cn } from '@/lib/utils'
 import { DatePicker } from '@/components/ui/date-picker'
+import { useNativeSync } from '@/hooks/use-native-sync'
 
 function parseDateString(value: string): Date | undefined {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value.trim())
@@ -67,15 +67,10 @@ export const DateInput = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLIn
       [ref]
     )
 
-    useLayoutEffect(() => {
-      if (!isControlled && hiddenRef.current) {
-        const next = hiddenRef.current.value
-        if (next !== internalValue) setInternalValue(next)
-      }
-      if (isControlled && hiddenRef.current) {
-        hiddenRef.current.value = stringValue
-      }
-    }, [isControlled, internalValue, stringValue])
+    const syncFromNative = useCallback(() => {
+      if (hiddenRef.current) setInternalValue(hiddenRef.current.value)
+    }, [])
+    useNativeSync(hiddenRef, 'value', !isControlled, syncFromNative)
 
     const notifyChange = (nextValue: string) => {
       if (!isControlled) setInternalValue(nextValue)
@@ -101,7 +96,8 @@ export const DateInput = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLIn
         <input
           {...props}
           ref={setRefs}
-          type="hidden"
+          type="text"
+          hidden
           name={name}
           disabled={disabled}
           defaultValue={isControlled ? undefined : defaultStr}

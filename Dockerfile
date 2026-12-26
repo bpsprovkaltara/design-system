@@ -24,4 +24,4 @@ EXPOSE 8081
 
 USER bun
 
-CMD ["bun", "run", "--bun", "serve", "dist", "-l", "8081", "-s", "-n"]
+CMD ["bun", "run", "--bun", "serve", "dist", "-l", "8081", "-n"]
