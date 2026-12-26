@@ -966,7 +966,7 @@
 
      internal   (default, tanpa atribut) — aplikasi kepegawaian/administrasi
      teknis     — aplikasi data dan dukungan teknis (mis. Sigura)
-     eksternal  — layanan publik (slot disiapkan, belum berisi token)
+     eksternal  — layanan publik (mis. SEBATIK), hanya mode terang
 
    Varian hanya menimpa sebagian token Layer B dan alias Layer C; skala
    primitif, komponen, dan API tidak berubah. Alias (`--background`,
@@ -977,6 +977,10 @@
    Teknis ("cetak biru"): hitam dan hijau di atas kanvas pucat, kisi halus
    pada kepala halaman, sudut siku, garis tipis sebagai pemisah, tanpa
    bayangan. Display Archivo, isi IBM Plex Sans, kode IBM Plex Mono.
+
+   Eksternal ("portal statistik"): biru BPS untuk tindakan dan pita kepala
+   halaman, navy untuk teks, amber hanya untuk pilihan aktif, kanvas abu
+   sejuk, target sentuh 44px. Seluruhnya IBM Plex Sans.
    ============================================================ */
 
 [data-ds-theme='teknis'] {
@@ -1154,11 +1158,138 @@
   --blueprint-grid: 80 55% 55%;
 }
 
-/* Eksternal — slot layanan publik. Sengaja belum berisi token: sampai
-   arah visualnya diputuskan, atribut ini mewarisi varian internal.
-   Isi dengan pola yang sama seperti teknis (blok terang + blok gelap). */
+/* Eksternal — layanan publik, hanya mode terang. Semua token yang diubah
+   `.dark` ditulis ulang di sini agar tetap terang di dalam halaman gelap;
+   dijaga oleh src/tokens.contrast.test.ts. */
 [data-ds-theme='eksternal'] {
-  --ds-theme-slot: eksternal;
+  color-scheme: light;
+
+  /* Surface */
+  --surface-canvas:    210 22% 96%;
+  --surface-raised:    0 0% 100%;
+  --surface-sunken:    202 70% 95%;
+  --surface-inverse:   var(--navy-900);
+  --surface-overlay:   var(--navy-950);
+
+  /* Content */
+  --content-primary:   var(--navy-900);
+  --content-secondary: var(--slate-600);
+  --content-tertiary:  215 17% 40%;
+  --content-disabled:  var(--slate-300);
+  --content-inverse:   0 0% 100%;
+  --content-brand:     202 87% 29%;
+  --content-accent:    28 87% 33%;
+
+  /* Border */
+  --border-subtle:     210 25% 89%;
+  --border-default:    209 21% 81%;
+  --border-strong:     212 16% 53%;
+  --border-brand:      202 87% 29%;
+  --border-focus:      202 87% 29%;
+
+  /* Brand */
+  --brand-primary:     202 87% 29%;
+  --brand-primary-fg:  0 0% 100%;
+  --brand-accent:      var(--amber-500);
+  --brand-accent-fg:   var(--navy-950);
+  --brand-band:        201 88% 32%;   /* Pita kepala halaman */
+
+  /* Feedback */
+  --feedback-success:     var(--emerald-700);
+  --feedback-success-bg:  var(--emerald-50);
+  --feedback-warning:     28 87% 33%;
+  --feedback-warning-bg:  var(--amber-50);
+  --feedback-danger:      var(--crimson-700);
+  --feedback-danger-bg:   var(--crimson-50);
+  --feedback-info:        214 89% 40%;
+  --feedback-info-bg:     214 100% 96%;
+
+  /* Data */
+  --data-positive:    var(--emerald-500);
+  --data-negative:    var(--crimson-600);
+  --data-neutral:     var(--slate-400);
+  --data-warning:     var(--amber-500);
+  --data-highlight:   var(--amber-300);
+  --chart-1:          196 100% 40%;
+  --chart-2:          35  93%  54%;
+  --chart-3:          160 84%  39%;
+  --chart-4:          262 72%  58%;
+  --chart-5:          175 84%  32%;
+  --chart-6:          0   72%  51%;
+  --chart-7:          214 89%  43%;
+  --chart-8:          38  93%  50%;
+  --chart-9:          330 70%  55%;
+  --chart-10:         86  50%  50%;
+
+  /* Peta sekuensial — biru BPS; tier-0 untuk data kosong */
+  --map-tier-0:      var(--slate-200);
+  --map-tier-1:      198 80% 85%;
+  --map-tier-2:      200 79% 70%;
+  --map-tier-3:      199 72% 57%;
+  --map-tier-4:      200 82% 44%;
+  --map-tier-5:      203 91% 30%;
+  --map-tier-active: var(--brand-accent);
+
+  /* shadcn/ui compat */
+  --background:           var(--surface-canvas);
+  --foreground:           var(--content-primary);
+  --card:                 var(--surface-raised);
+  --card-foreground:      var(--content-primary);
+  --popover:              var(--surface-raised);
+  --popover-foreground:   var(--content-primary);
+  --primary:              var(--brand-primary);
+  --primary-foreground:   var(--brand-primary-fg);
+  --secondary:            var(--slate-600);
+  --secondary-foreground: var(--navy-50);
+  --muted:                var(--surface-sunken);
+  --muted-foreground:     var(--content-secondary);
+  --accent:               var(--brand-accent);
+  --accent-foreground:    var(--brand-accent-fg);
+  --destructive:          var(--crimson-700);
+  --destructive-foreground: 0 0% 100%;
+  --success:              var(--feedback-success);
+  --success-foreground:   0 0% 100%;
+  --success-bg:           var(--feedback-success-bg);
+  --warning:              var(--feedback-warning);
+  --warning-foreground:   0 0% 100%;
+  --warning-bg:           var(--feedback-warning-bg);
+  --error:                var(--feedback-danger);
+  --error-bg:             var(--feedback-danger-bg);
+  --info:                 var(--feedback-info);
+  --info-foreground:      0 0% 100%;
+  --info-bg:              var(--feedback-info-bg);
+  --border:               var(--border-subtle);
+  --input:                var(--border-strong);
+  --ring:                 var(--border-focus);
+
+  /* Sidebar */
+  --sidebar-bg:           var(--navy-900);
+  --sidebar-foreground:   0 0% 100%;
+  --sidebar-muted:        var(--navy-300);
+  --sidebar-active:       var(--amber-500);
+  --sidebar-hover:        var(--navy-800);
+  --sidebar-ring:         var(--amber-500);
+  --sidebar-border:       var(--navy-800);
+
+  /* Shape */
+  --radius-md:   0.5rem;
+  --radius-lg:   0.75rem;
+  --radius-xl:   0.75rem;
+  --radius:      var(--radius-md);
+
+  /* Elevation */
+  --shadow-xs:        var(--elevation-1);
+  --shadow-sm:        0 1px 3px 0 rgba(8, 28, 52, 0.06), 0 1px 2px -1px rgba(8, 28, 52, 0.04);
+  --shadow-md:        var(--elevation-3);
+  --shadow-lg:        var(--elevation-4);
+  --shadow-xl:        var(--elevation-5);
+  --shadow-inner:     inset 0 2px 4px 0 rgba(8, 28, 52, 0.06);
+
+  /* Typography — tanpa serif */
+  --font-display: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --text-display-2xl-weight: 700;
+  --text-display-xl-weight:  700;
+  --text-display-lg-weight:  700;
 }
 
 /* ============================================================
@@ -1664,4 +1795,63 @@
     hsl(var(--surface-sunken)) 75%
   );
   background-size: 1000px 100%;
+}
+
+/* === Varian eksternal — penyesuaian di luar token === */
+@layer utilities {
+  /* Target sentuh 44px untuk kontrol ukuran default; 16px mencegah zoom iOS */
+  [data-ds-theme='eksternal'] :is([data-slot='button'], [data-slot='input'], [data-slot='toggle']).h-9,
+  [data-ds-theme='eksternal'] [data-slot='select-trigger'][data-size='default'] {
+    height: 2.75rem;
+  }
+  [data-ds-theme='eksternal'] [data-slot='button'].h-9.w-9 {
+    width: 2.75rem;
+  }
+  [data-ds-theme='eksternal'] :is([data-slot='input'], [data-slot='textarea'], [data-slot='select-trigger']) {
+    background-color: hsl(var(--surface-raised));
+    font-size: var(--text-body-size);
+  }
+
+  [data-ds-theme='eksternal'] [data-slot='table'] {
+    font-variant-numeric: tabular-nums;
+  }
+  [data-ds-theme='eksternal'] [data-slot='bar-chart-track'] {
+    background-color: hsl(var(--surface-sunken));
+  }
+
+  /* Pita kepala halaman: token diarahkan ulang agar isi di atas biru terbaca */
+  [data-ds-theme='eksternal'] [data-slot='page-header'] {
+    --foreground:        0 0% 100%;
+    --muted-foreground:  204 70% 93%;
+    --primary:           var(--brand-accent);
+    --primary-foreground: var(--brand-accent-fg);
+    --ring:              0 0% 100%;
+    /* Lewat token karena kelas .h2 tidak berlapis dan mengalahkan utilities */
+    --text-h2-size:      clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+    --text-h2-weight:    700;
+    --text-h2-lh:        1.12;
+    padding: 2.5rem clamp(1rem, 4vw, 2.5rem);
+    border: 0;
+    color: hsl(var(--foreground));
+    background-color: hsl(var(--brand-band));
+  }
+  [data-ds-theme='eksternal'] [data-slot='page-header'] h1 {
+    margin-bottom: 0.25rem;
+    text-wrap: balance;
+  }
+  [data-ds-theme='eksternal'] [data-slot='page-header'] p {
+    font-size: var(--text-body-size);
+  }
+  /* Tombol sekunder di pita memakai permukaan putih, bukan transparan */
+  [data-ds-theme='eksternal'] [data-slot='page-header'] [data-slot='button']:not(.bg-primary) {
+    background-color: hsl(var(--surface-raised));
+    color: hsl(var(--content-primary));
+  }
+  [data-ds-theme='eksternal'] [data-slot='page-header'] :focus-visible {
+    --tw-ring-offset-color: hsl(var(--brand-band));
+  }
+
+  [data-ds-theme='eksternal'] .font-display {
+    font-family: var(--font-display);
+  }
 }
