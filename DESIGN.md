@@ -396,7 +396,21 @@ A card with a numeric value. Without `accent`, the 4px left edge uses `brand-pri
 
 ## Motion
 
-Source duration tokens: instant 50ms, fast 120ms, base 200ms, slow 320ms, slower 480ms, with the source CSS easing. prefers-reduced-motion in tokens.css reduces animation/transition; verify that interactive implementations still respect the preference. Do not add a JavaScript motion library; [ADR 0002](docs/adr/0002-no-motion-js-dependency.md) is immutable.
+Source duration tokens: instant 50ms, fast 120ms, base 200ms, slow 320ms, slower 480ms, with the source CSS easing (ease-out `cubic-bezier(0.16, 1, 0.3, 1)`, in-out `cubic-bezier(0.65, 0, 0.35, 1)`). The `duration-*` utilities set both `transition-duration` and `--tw-duration`, so they also time tw-animate-css enter/exit animations. prefers-reduced-motion in tokens.css reduces animation/transition; verify that interactive implementations still respect the preference. Do not add a JavaScript motion library; [ADR 0002](docs/adr/0002-no-motion-js-dependency.md) is immutable.
+
+`tokens.css` imports `tw-animate-css`, so every consumer of the token file (registry item `bps-tokens` or npm `tokens.css`) gets the `animate-in`/`animate-out` classes the Radix components use. Before this, apps that copied only the tokens had overlays that opened and closed with no motion.
+
+| Tier | Where | Enter | Exit |
+|---|---|---|---|
+| Micro | button, link, nav item, row hover, input focus, switch, checkbox | `duration-fast` ease-out; buttons `active:scale-[0.98]` | same |
+| Small overlay | dropdown, popover, select, tooltip, combobox, command panel | fade + zoom-95 + 2 from the trigger side, `duration-base` | `duration-fast` |
+| Dialog | dialog, confirm dialog | overlay fade; content fade + zoom-95, `duration-base` | `duration-fast` |
+| Sheet / drawer | sheet, mobile navigation, side panels | slide from the edge, `duration-slow` | `duration-base` |
+| Disclosure | accordion, collapsible, sidebar collapse, chevrons | height or width 200–320ms in-out (`animate-accordion-*`, `animate-collapsible-*`) | same |
+| Navigation | route change, tab panels | `animate-page-in` (fade + 8px rise, 200ms) on the page wrapper; tab panels fade | none |
+| Feedback | toasts, data state panels, bulk action bar, validation | fade (+ small slide) `duration-base` | `duration-fast` |
+
+Animate only opacity and transform/scale for enter and exit. Exits are shorter than enters. No spring or bounce on functional UI. Stagger at most 40ms per item and 6 items. In Tailwind 4, `scale-*`, `translate-*` and `rotate-*` set their own CSS properties, so an explicit transition list must name `scale`/`translate`, not only `transform`. `animate-page-in` uses fill-mode `backwards` so the wrapper keeps no transform after it ends (a leftover transform would become the containing block of `position: fixed` children). Apps add the page wrapper themselves: a Next.js `template.tsx` or a router outlet keyed by pathname.
 
 ## Accessibility
 

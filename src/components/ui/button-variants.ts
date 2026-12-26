@@ -5,7 +5,9 @@ import { cva } from 'class-variance-authority'
 export const buttonVariants = cva(
   [
     'inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium rounded-md cursor-pointer',
-    'transition-all duration-fast ease-out outline-none',
+    'transition-[color,background-color,border-color,box-shadow,opacity,translate,scale] duration-fast ease-out outline-none',
+    // Umpan balik tekan (T1). Tailwind 4 memakai properti `scale`, jadi ikut di daftar transisi.
+    'active:scale-[0.98]',
     'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
     'disabled:pointer-events-none disabled:opacity-50',
     'aria-disabled:pointer-events-none aria-disabled:opacity-50',
@@ -27,7 +29,7 @@ export const buttonVariants = cva(
         secondary:
           'bg-surface-sunken text-content-primary hover:bg-muted border border-border-subtle',
         ghost: 'text-content-primary hover:bg-surface-sunken',
-        link: 'text-content-brand underline-offset-4 hover:underline p-0 h-auto',
+        link: 'text-content-brand underline-offset-4 hover:underline p-0 h-auto active:scale-100',
         success:
           'bg-success text-success-foreground shadow-elevation-1 hover:bg-success/90 hover:shadow-elevation-2 hover:-translate-y-px active:translate-y-0',
         'danger-outline':
