@@ -73,11 +73,24 @@ const items = files.map((file) => {
     files: [{ path: file.path, type: file.type, target: file.target }],
   }
 })
-// tokens.css tidak mengimpor tw-animate-css; paritas dengan konsumen paket saat ini
+// tokens.css mengimpor tw-animate-css (animasi masuk/keluar), jadi item ini dan
+// setiap komponen yang memakai kelas tw-animate mencantumkannya sebagai dependency.
+const TW_ANIMATE = `tw-animate-css@${versions['tw-animate-css']}`
+const TW_ANIMATE_CLASS = /\b(animate-in|animate-out|animate-collapsible-(?:down|up))\b/
+for (const [index, item] of items.entries()) {
+  if (!TW_ANIMATE_CLASS.test(readFileSync(resolve(root, files[index].path), 'utf8'))) continue
+  item.dependencies = [...new Set([...(item.dependencies ?? []), TW_ANIMATE])].sort()
+}
 items.push({
   name: 'bps-tokens',
   type: 'registry:file',
+  dependencies: [TW_ANIMATE],
   files: [{ path: 'tokens.css', type: 'registry:file', target: '~/src/styles/bps-tokens.css' }],
+})
+items.push({
+  name: 'bps-ui-sync',
+  type: 'registry:file',
+  files: [{ path: 'scripts/bps-ui.mjs', type: 'registry:file', target: '~/scripts/bps-ui.mjs' }],
 })
 items.sort((a, b) => a.name.localeCompare(b.name))
 
@@ -97,8 +110,8 @@ for (const item of items) {
   if ((item.dependencies ?? []).some((d) => /^react(-dom)?@/.test(d)))
     throw new Error(`${item.name}: react tidak boleh jadi dependency`)
 }
-if (items.length !== files.length + 1)
-  throw new Error(`jumlah item ${items.length} != file sumber ${files.length} + 1`)
+if (items.length !== files.length + 2)
+  throw new Error(`jumlah item ${items.length} != file sumber ${files.length} + 2`)
 
 const registry = {
   $schema: 'https://ui.shadcn.com/schema/registry.json',

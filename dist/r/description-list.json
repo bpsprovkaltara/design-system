@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "description-list",
+  "registryDependencies": [
+    "https://design.kaltarastats.id/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/description-list.tsx",
+      "content": "import * as React from 'react'\n\nimport { cn } from '@/lib/utils'\n\nfunction DescriptionList({ className, ref, ...props }: React.ComponentPropsWithRef<'dl'>) {\n  return (\n    <dl\n      ref={ref}\n      className={cn(\n        'grid gap-0 overflow-hidden rounded-lg border border-border-default bg-card text-card-foreground',\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction DescriptionListItem({ className, ref, ...props }: React.ComponentPropsWithRef<'div'>) {\n  return (\n    <div\n      ref={ref}\n      className={cn(\n        'grid gap-1 border-b border-border-default px-4 py-3 last:border-b-0 sm:grid-cols-[12rem_1fr] sm:gap-4',\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction DescriptionTerm({ className, ref, ...props }: React.ComponentPropsWithRef<'dt'>) {\n  return (\n    <dt\n      ref={ref}\n      className={cn('text-body-sm font-medium text-content-secondary', className)}\n      {...props}\n    />\n  )\n}\n\nfunction DescriptionDetails({ className, ref, ...props }: React.ComponentPropsWithRef<'dd'>) {\n  return (\n    <dd\n      ref={ref}\n      className={cn('min-w-0 text-body-sm font-medium text-content-primary', className)}\n      {...props}\n    />\n  )\n}\n\nexport { DescriptionList, DescriptionListItem, DescriptionTerm, DescriptionDetails }\n",
+      "type": "registry:ui",
+      "target": "@ui/description-list.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

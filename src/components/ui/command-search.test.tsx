@@ -5,6 +5,44 @@ import { CommandSearch } from './command-search'
 import { CommandGroup, CommandItem } from './command'
 
 describe('CommandSearch', () => {
+  it('draws a single focus ring: on the root, not again on the input wrapper (#59)', () => {
+    const { container } = render(<CommandSearch />)
+    const wrapper = container.querySelector('[data-slot="command-input-wrapper"]')!
+    expect(wrapper.closest('[data-slot="command"]')).toHaveClass('focus-within:ring-2')
+    expect(wrapper).toHaveClass('has-[:focus-visible]:ring-0')
+    expect(wrapper).not.toHaveClass('has-[:focus-visible]:ring-2')
+    expect(screen.getByRole('combobox')).toHaveClass('focus-visible:outline-none')
+  })
+
+  it('keeps the controlled list reference valid while closed, empty and populated (#29)', async () => {
+    const user = userEvent.setup()
+    const { rerender } = render(<CommandSearch />)
+    const input = screen.getByRole('combobox')
+    const controls = input.getAttribute('aria-controls')!
+    expect(input).toHaveAttribute('aria-expanded', 'false')
+    expect(document.getElementById(controls)).toBeInTheDocument()
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
+
+    await user.type(input, 'abc')
+    expect(input).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByRole('listbox')).toHaveAttribute('id', controls)
+    expect(screen.getByText('Tidak ada hasil.')).toBeVisible()
+
+    rerender(
+      <CommandSearch>
+        <CommandItem>Hasil</CommandItem>
+      </CommandSearch>
+    )
+    expect(screen.getByRole('option', { name: 'Hasil' })).toBeVisible()
+    expect(screen.getByRole('listbox')).toHaveAttribute('id', controls)
+    await user.keyboard('{Escape}')
+    expect(input).toHaveAttribute('aria-expanded', 'false')
+    expect(document.getElementById(controls)).toBeInTheDocument()
+    expect(screen.queryByRole('option')).not.toBeInTheDocument()
+    await user.click(input)
+    expect(screen.getByRole('listbox')).toHaveAttribute('id', controls)
+  })
+
   it('shows the results panel once the query is non-empty', async () => {
     const user = userEvent.setup()
     const onValueChange = vi.fn()

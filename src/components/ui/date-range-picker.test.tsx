@@ -53,4 +53,23 @@ describe('DateRangePicker', () => {
     expect(screen.getByText('Pilih rentang tanggal')).toBeInTheDocument()
     expect(screen.queryByText(/01 Jan.*31 Mar 2026/)).not.toBeInTheDocument()
   })
+
+  it('shows both years when the range crosses a year', () => {
+    const range = { from: new Date(2024, 11, 28), to: new Date(2026, 0, 3) }
+    render(<DateRangePicker range={range} onChange={vi.fn()} />)
+    expect(screen.getByText('28 Des 2024 – 03 Jan 2026')).toBeInTheDocument()
+  })
+
+  it('forwards id and ARIA state to the trigger', () => {
+    render(
+      <>
+        <label htmlFor="periode">Periode</label>
+        <p id="hint">Wajib diisi</p>
+        <DateRangePicker id="periode" aria-describedby="hint" aria-invalid />
+      </>
+    )
+    const trigger = screen.getByRole('button', { name: 'Periode' })
+    expect(trigger).toHaveAccessibleDescription('Wajib diisi')
+    expect(trigger).toBeInvalid()
+  })
 })

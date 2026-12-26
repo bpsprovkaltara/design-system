@@ -93,6 +93,32 @@ describe('FilterBar', () => {
     expect(screen.getByRole('button', { name: 'Reset filter' })).toHaveAttribute('type', 'button')
   })
 
+  it('renders a submit button only when submitLabel is set', async () => {
+    const user = userEvent.setup()
+    const onSubmit = vi.fn()
+    const field = (id: string) => ({
+      type: 'search' as const,
+      id,
+      label: id,
+      value: '',
+      onChange: () => undefined,
+    })
+    const filters = [field('nama'), field('nomor')]
+    const { rerender } = render(<FilterBar filters={filters} onSubmit={onSubmit} />)
+    expect(screen.queryByRole('button')).toBeNull()
+
+    rerender(<FilterBar filters={filters} onSubmit={onSubmit} submitLabel="Terapkan" />)
+    await user.click(screen.getByRole('button', { name: 'Terapkan' }))
+    expect(onSubmit).toHaveBeenCalledOnce()
+    await user.type(screen.getByLabelText('nomor'), '{Enter}')
+    expect(onSubmit).toHaveBeenCalledTimes(2)
+
+    rerender(
+      <FilterBar filters={filters} onSubmit={onSubmit} submitLabel="Terapkan" submitDisabled />
+    )
+    expect(screen.getByRole('button', { name: 'Terapkan' })).toBeDisabled()
+  })
+
   it('renders custom fields and the document preset', () => {
     const { rerender } = render(
       <FilterBar

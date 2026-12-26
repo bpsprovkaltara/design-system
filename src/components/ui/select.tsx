@@ -31,7 +31,7 @@ function SelectTrigger({
       data-slot="select-trigger"
       data-size={size}
       className={cn(
-        'flex w-full items-center justify-between gap-2 rounded-md border border-input bg-transparent px-3 py-2 text-body-sm whitespace-nowrap shadow-xs transition-colors outline-none cursor-pointer',
+        'flex w-full items-center justify-between gap-2 rounded-md border border-input bg-transparent px-3 py-2 text-body-sm whitespace-nowrap shadow-xs transition-[color,background-color,border-color,box-shadow] duration-fast ease-out outline-none cursor-pointer',
         'placeholder:text-content-tertiary data-[placeholder]:text-content-tertiary',
         'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
         'disabled:cursor-not-allowed disabled:opacity-50',
@@ -64,7 +64,7 @@ function SelectContent({
         data-slot="select-content"
         className={cn(
           'relative z-popover max-h-(--radix-select-content-available-height) min-w-[8rem] origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-md border border-border-default bg-popover text-popover-foreground shadow-elevation-4',
-          'data-[state=open]:animate-in data-[state=closed]:animate-out',
+          'data-[state=open]:animate-in data-[state=closed]:animate-out duration-base ease-out data-[state=closed]:duration-fast',
           'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
           'data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95',
           'data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2',

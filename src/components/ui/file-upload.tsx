@@ -50,10 +50,13 @@ function FileUpload({
   onReject,
   ref,
   id,
+  'aria-describedby': ariaDescribedBy,
+  'aria-invalid': ariaInvalid,
   ...props
 }: FileUploadProps) {
   const generatedId = React.useId()
   const inputId = id ?? generatedId
+  const errorId = `${inputId}-error`
   const inputRef = React.useRef<HTMLInputElement | null>(null)
   const [files, setFiles] = React.useState<File[]>([])
   const [dragActive, setDragActive] = React.useState(false)
@@ -73,14 +76,17 @@ function FileUpload({
     return { accepted, rejected }
   }
 
-  // Berkas yang ditolak tidak boleh ikut terkirim lewat submit form native.
-  function keepOnlyAccepted(input: HTMLInputElement, accepted: File[]) {
+  // Input native harus memuat persis berkas yang tampil, agar submit form native
+  // tidak kehilangan berkas hasil seret dan tidak mengirim berkas yang ditolak.
+  function syncNativeInput(nextFiles: File[]) {
+    const input = inputRef.current
+    if (!input) return
     if (typeof DataTransfer === 'undefined') {
       input.value = ''
       return
     }
     const transfer = new DataTransfer()
-    accepted.forEach((file) => transfer.items.add(file))
+    nextFiles.forEach((file) => transfer.items.add(file))
     input.files = transfer.files
   }
 
@@ -102,7 +108,7 @@ function FileUpload({
         onDrop={(event) => {
           event.preventDefault()
           setDragActive(false)
-          if (!disabled) updateFiles(event.dataTransfer.files)
+          if (!disabled) syncNativeInput(updateFiles(event.dataTransfer.files).accepted)
         }}
         className={cn(
           'flex min-h-36 cursor-pointer flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-border-strong bg-surface-raised px-4 py-6 text-center transition-colors duration-fast',
@@ -120,9 +126,11 @@ function FileUpload({
           multiple={multiple}
           disabled={disabled}
           className="sr-only"
+          aria-describedby={cn(ariaDescribedBy, error && errorId) || undefined}
+          aria-invalid={ariaInvalid ?? (error ? true : undefined)}
           onChange={(event) => {
             const { accepted, rejected } = updateFiles(event.target.files)
-            if (rejected.length > 0) keepOnlyAccepted(event.target, accepted)
+            if (rejected.length > 0) syncNativeInput(accepted)
           }}
           {...props}
         />
@@ -155,7 +163,7 @@ function FileUpload({
                   const nextFiles = files.filter((item) => item !== file)
                   setFiles(nextFiles)
                   onFilesChange?.(nextFiles)
-                  if (inputRef.current) inputRef.current.value = ''
+                  syncNativeInput(nextFiles)
                 }}
               >
                 <X className="h-4 w-4" aria-hidden="true" />
@@ -165,7 +173,11 @@ function FileUpload({
         </ul>
       )}
 
-      {error && <p className="text-caption font-medium text-feedback-danger">{error}</p>}
+      {error && (
+        <p id={errorId} role="alert" className="text-caption font-medium text-feedback-danger">
+          {error}
+        </p>
+      )}
     </div>
   )
 }

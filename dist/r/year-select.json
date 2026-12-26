@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "year-select",
+  "registryDependencies": [
+    "https://design.kaltarastats.id/r/label.json",
+    "https://design.kaltarastats.id/r/select.json",
+    "https://design.kaltarastats.id/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/year-select.tsx",
+      "content": "'use client'\n\nimport * as React from 'react'\nimport { Label } from '@/components/ui/label'\nimport {\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n} from '@/components/ui/select'\nimport { cn } from '@/lib/utils'\n\nexport interface YearSelectProps {\n  value?: number\n  onChange?: (year: number) => void\n  /** Inclusive start year. Defaults to currentYear - 10. */\n  fromYear?: number\n  /** Inclusive end year. Defaults to currentYear. */\n  toYear?: number\n  label?: string\n  placeholder?: string\n  disabled?: boolean\n  className?: string\n  id?: string\n}\n\nfunction buildYears(fromYear: number, toYear: number): number[] {\n  const start = Math.min(fromYear, toYear)\n  const end = Math.max(fromYear, toYear)\n  const years: number[] = []\n  for (let year = end; year >= start; year -= 1) {\n    years.push(year)\n  }\n  return years\n}\n\nexport function YearSelect({\n  value,\n  onChange,\n  fromYear,\n  toYear,\n  label = 'Tahun',\n  placeholder = 'Pilih tahun',\n  disabled = false,\n  className,\n  id,\n}: YearSelectProps) {\n  const currentYear = new Date().getFullYear()\n  const resolvedFrom = fromYear ?? currentYear - 10\n  const resolvedTo = toYear ?? currentYear\n  const years = React.useMemo(\n    () => buildYears(resolvedFrom, resolvedTo),\n    [resolvedFrom, resolvedTo]\n  )\n  const triggerId = React.useId()\n  const selectId = id ?? triggerId\n\n  return (\n    <div className={cn('space-y-2.5', className)}>\n      <Label htmlFor={selectId}>{label}</Label>\n      <Select\n        value={value != null ? String(value) : undefined}\n        onValueChange={(next) => onChange?.(Number(next))}\n        disabled={disabled}\n      >\n        <SelectTrigger id={selectId} className=\"w-full min-w-[10rem]\">\n          <SelectValue placeholder={placeholder} />\n        </SelectTrigger>\n        <SelectContent>\n          {years.map((year) => (\n            <SelectItem key={year} value={String(year)}>\n              {year}\n            </SelectItem>\n          ))}\n        </SelectContent>\n      </Select>\n    </div>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/year-select.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

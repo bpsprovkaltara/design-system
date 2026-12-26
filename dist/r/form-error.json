@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "form-error",
+  "registryDependencies": [
+    "https://design.kaltarastats.id/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/form-error.tsx",
+      "content": "import { cn } from '@/lib/utils'\n\nexport interface FormErrorProps {\n  message?: unknown\n  id?: string\n  className?: string\n}\n\nexport function FormError({ message, id, className }: FormErrorProps) {\n  const text = message ? String(message) : ''\n  if (!text) return null\n\n  return (\n    <p\n      id={id}\n      data-slot=\"form-error\"\n      role=\"alert\"\n      className={cn('mt-1 text-caption font-medium text-feedback-danger', className)}\n    >\n      {text}\n    </p>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/form-error.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

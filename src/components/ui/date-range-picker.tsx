@@ -11,7 +11,10 @@ import { Button } from '@/components/ui/button'
 import { Calendar } from '@/components/ui/calendar'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 
-export interface DateRangePickerProps {
+export interface DateRangePickerProps extends Pick<
+  React.ComponentProps<'button'>,
+  'id' | 'aria-label' | 'aria-labelledby' | 'aria-describedby' | 'aria-invalid'
+> {
   /** Controlled bila diberikan. `null` = kosong (controlled). */
   range?: DateRange | null
   onChange?: (range?: DateRange) => void
@@ -24,7 +27,8 @@ export interface DateRangePickerProps {
 function formatRange(range: DateRange | undefined): string {
   if (!range?.from) return ''
   if (!range.to) return format(range.from, 'dd MMM yyyy', { locale: id })
-  return `${format(range.from, 'dd MMM', { locale: id })} – ${format(range.to, 'dd MMM yyyy', { locale: id })}`
+  const fromFormat = range.from.getFullYear() === range.to.getFullYear() ? 'dd MMM' : 'dd MMM yyyy'
+  return `${format(range.from, fromFormat, { locale: id })} – ${format(range.to, 'dd MMM yyyy', { locale: id })}`
 }
 
 export function DateRangePicker({
@@ -34,6 +38,7 @@ export function DateRangePicker({
   className,
   disabled = false,
   clearable = true,
+  ...triggerProps
 }: DateRangePickerProps) {
   const isControlled = range !== undefined
   const [internalRange, setInternalRange] = React.useState<DateRange | undefined>(
@@ -54,10 +59,11 @@ export function DateRangePicker({
       <Popover>
         <PopoverTrigger asChild>
           <Button
+            {...triggerProps}
             variant="outline"
             disabled={disabled}
             className={cn(
-              'w-full justify-start text-left font-medium border-border bg-background hover:bg-muted hover:border-border-strong transition-all shadow-sm group',
+              'w-full justify-start text-left font-medium border-border bg-background hover:bg-muted hover:border-border-strong transition-[color,background-color,border-color,box-shadow] duration-fast ease-out shadow-sm group',
               !actualRange?.from && 'text-muted-foreground font-normal',
               showClear && 'pr-8',
               className
@@ -67,15 +73,12 @@ export function DateRangePicker({
             <span className="flex-1 truncate">{displayText || placeholder}</span>
           </Button>
         </PopoverTrigger>
-        <PopoverContent
-          className="w-auto p-0 border-border shadow-xl animate-in fade-in slide-in-from-top-2 duration-200"
-          align="start"
-        >
+        <PopoverContent className="w-auto p-0 border-border shadow-xl" align="start">
           <Calendar
             mode="range"
             selected={actualRange}
             onSelect={handleSelect}
-            initialFocus
+            autoFocus
             numberOfMonths={2}
             className="bg-background rounded-md"
           />

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kbd",
+  "registryDependencies": [
+    "https://design.kaltarastats.id/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/kbd.tsx",
+      "content": "import * as React from 'react'\n\nimport { cn } from '@/lib/utils'\n\n/**\n * Badge tombol keyboard untuk hint (mis. \"⌘K\", \"↑↓\"). `CommandShortcut` hanya\n * slot kanan teks item; `Kbd` adalah badge visual untuk ditampilkan di kolom\n * pencarian, tooltip, atau dokumentasi.\n */\nfunction Kbd({ className, ...props }: React.ComponentProps<'kbd'>) {\n  return (\n    <kbd\n      data-slot=\"kbd\"\n      className={cn(\n        'inline-flex h-5 select-none items-center justify-center gap-0.5 rounded border border-border-default bg-surface-raised px-1.5 font-mono text-caption font-medium text-content-secondary',\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { Kbd }\n",
+      "type": "registry:ui",
+      "target": "@ui/kbd.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

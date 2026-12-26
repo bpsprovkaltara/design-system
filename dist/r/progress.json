@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress",
+  "dependencies": [
+    "class-variance-authority@^0.7.0",
+    "radix-ui@^1.6.7"
+  ],
+  "registryDependencies": [
+    "https://design.kaltarastats.id/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/progress.tsx",
+      "content": "'use client'\n\nimport * as React from 'react'\nimport { cva, type VariantProps } from 'class-variance-authority'\nimport { Progress as ProgressPrimitive } from 'radix-ui'\n\nimport { cn } from '@/lib/utils'\n\nconst progressTrackVariants = cva('relative w-full overflow-hidden rounded-full bg-border-subtle', {\n  variants: {\n    size: {\n      sm: 'h-1',\n      default: 'h-2',\n      lg: 'h-3',\n    },\n  },\n  defaultVariants: { size: 'default' },\n})\n\nconst progressIndicatorVariants = cva(\n  'h-full w-full flex-1 transition-all duration-slow ease-out',\n  {\n    variants: {\n      intent: {\n        default: 'bg-primary',\n        success: 'bg-feedback-success',\n        warning: 'bg-feedback-warning',\n        danger: 'bg-feedback-danger',\n      },\n    },\n    defaultVariants: { intent: 'default' },\n  }\n)\n\ntype ProgressProps = React.ComponentProps<typeof ProgressPrimitive.Root> &\n  VariantProps<typeof progressTrackVariants> &\n  VariantProps<typeof progressIndicatorVariants>\n\nfunction Progress({ className, value, size, intent, ...props }: ProgressProps) {\n  // Batasi 0–100 agar indikator tidak keluar dari track.\n  const clamped = Math.min(100, Math.max(0, value ?? 0))\n  return (\n    <ProgressPrimitive.Root\n      data-slot=\"progress\"\n      value={value}\n      className={cn(progressTrackVariants({ size }), className)}\n      {...props}\n    >\n      <ProgressPrimitive.Indicator\n        data-slot=\"progress-indicator\"\n        className={cn(progressIndicatorVariants({ intent }))}\n        style={{ transform: `translateX(-${100 - clamped}%)` }}\n      />\n    </ProgressPrimitive.Root>\n  )\n}\n\nexport { Progress }\n",
+      "type": "registry:ui",
+      "target": "@ui/progress.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

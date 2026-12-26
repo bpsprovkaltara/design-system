@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "section-card",
+  "registryDependencies": [
+    "https://design.kaltarastats.id/r/card.json",
+    "https://design.kaltarastats.id/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/patterns/section-card.tsx",
+      "content": "import type { ReactNode } from 'react'\n\nimport { cn } from '@/lib/utils'\nimport { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'\n\nexport interface SectionCardProps {\n  title?: ReactNode\n  description?: ReactNode\n  /** Icon di dalam chip kiri (h-9 w-9, tint brand). */\n  icon?: ReactNode\n  /** Slot aksi di kanan header. */\n  action?: ReactNode\n  /** Konten di bawah judul/deskripsi tanpa truncate (mis. ringkasan angka). */\n  headerExtra?: ReactNode\n  children: ReactNode\n  className?: string\n  contentClassName?: string\n  /** Jika true, children tidak dibungkus CardContent. */\n  noPadding?: boolean\n}\n\n/**\n * Pola kartu ber-header fleksibel di atas `Card variant=\"surface\"`.\n */\nexport function SectionCard({\n  title,\n  description,\n  icon,\n  action,\n  headerExtra,\n  children,\n  className,\n  contentClassName,\n  noPadding = false,\n}: SectionCardProps) {\n  const showHeader = Boolean(title || action || headerExtra || description || icon)\n\n  return (\n    <Card variant=\"surface\" className={cn('overflow-hidden', className)}>\n      {showHeader ? (\n        <CardHeader className=\"flex flex-row items-center justify-between gap-3 space-y-0\">\n          <div className=\"flex min-w-0 items-center gap-3\">\n            {icon ? (\n              <span className=\"flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-primary/10 text-brand-primary [&_svg]:size-4\">\n                {icon}\n              </span>\n            ) : null}\n            <div className=\"min-w-0\">\n              {title ? (\n                <CardTitle className=\"truncate text-sm font-semibold\">{title}</CardTitle>\n              ) : null}\n              {description ? (\n                <p className=\"mt-0.5 truncate text-xs text-content-tertiary\">{description}</p>\n              ) : null}\n              {headerExtra ? (\n                <div className={title || description ? 'mt-2' : undefined}>{headerExtra}</div>\n              ) : null}\n            </div>\n          </div>\n          {action ? <div className=\"shrink-0\">{action}</div> : null}\n        </CardHeader>\n      ) : null}\n      {noPadding ? (\n        children\n      ) : (\n        <CardContent className={cn(contentClassName)}>{children}</CardContent>\n      )}\n    </Card>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/patterns/section-card.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

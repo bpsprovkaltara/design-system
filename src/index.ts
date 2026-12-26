@@ -14,6 +14,7 @@ export {
   AccordionTrigger,
   AccordionContent,
 } from '@/components/ui/accordion'
+export { Collapsible, CollapsibleTrigger, CollapsibleContent } from '@/components/ui/collapsible'
 export { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert'
 export { Avatar, AvatarImage, AvatarFallback, AvatarGroup } from '@/components/ui/avatar'
 export { Badge } from '@/components/ui/badge'
@@ -127,6 +128,8 @@ export {
   FormMessage,
   useFormField,
 } from '@/components/ui/form'
+export { FormError } from '@/components/ui/form-error'
+export type { FormErrorProps } from '@/components/ui/form-error'
 export { Input } from '@/components/ui/input'
 export { Label } from '@/components/ui/label'
 export {
@@ -313,6 +316,8 @@ export type {
   DataTableCardProps,
   DataTableCardSummaryItem,
 } from '@/components/patterns/data-table-card'
+export { ListToolbar } from '@/components/patterns/list-toolbar'
+export type { ListToolbarProps, ListToolbarActiveFilter } from '@/components/patterns/list-toolbar'
 export { FilterChips } from '@/components/patterns/filter-chips'
 export type { FilterChipsProps, FilterChipItem } from '@/components/patterns/filter-chips'
 export { SectionTabs, resolveActiveTab } from '@/components/patterns/section-tabs'

@@ -57,8 +57,12 @@ export function DataTableCard({
       <div className="overflow-x-auto">{children}</div>
       {footer ? (
         <div
+          data-slot="data-table-card-footer"
           className={cn(
-            'flex items-center justify-between gap-3 border-t border-border-subtle px-6 py-4'
+            'flex items-center justify-between gap-3 border-t border-border-subtle px-6 py-4',
+            // footer bisa berupa elemen yang merender null (mis. TablePagination
+            // satu halaman); elemennya truthy, jadi sembunyikan bila DOM-nya kosong.
+            'empty:hidden'
           )}
         >
           {footer}

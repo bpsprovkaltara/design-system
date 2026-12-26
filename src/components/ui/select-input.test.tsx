@@ -44,4 +44,37 @@ describe('SelectInput', () => {
     expect(native.value).toBe('nunukan')
     expect(onChange).toHaveBeenCalled()
   })
+
+  it('names and describes the visible trigger, and follows a controlled value', () => {
+    const options = [
+      <option key="tarakan" value="tarakan">
+        Tarakan
+      </option>,
+      <option key="nunukan" value="nunukan">
+        Nunukan
+      </option>,
+    ]
+    const ui = (value: string) => (
+      <>
+        <p id="hint">Wajib dipilih</p>
+        <SelectInput
+          name="wilayah"
+          aria-label="Wilayah"
+          aria-describedby="hint"
+          aria-invalid="true"
+          value={value}
+          onChange={vi.fn()}
+        >
+          {options}
+        </SelectInput>
+      </>
+    )
+    const { container, rerender } = render(ui('tarakan'))
+    const trigger = screen.getByRole('combobox', { name: 'Wilayah' })
+    expect(trigger).toHaveAccessibleDescription('Wajib dipilih')
+    expect(trigger).toBeInvalid()
+    rerender(ui('nunukan'))
+    expect(trigger).toHaveTextContent('Nunukan')
+    expect(container.querySelector('select')).toHaveValue('nunukan')
+  })
 })

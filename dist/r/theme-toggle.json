@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-toggle",
+  "dependencies": [
+    "lucide-react@^1.14.0"
+  ],
+  "registryDependencies": [
+    "https://design.kaltarastats.id/r/button.json",
+    "https://design.kaltarastats.id/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/theme-toggle.tsx",
+      "content": "'use client'\n\nimport * as React from 'react'\nimport { Moon, Sun } from 'lucide-react'\nimport { cn } from '@/lib/utils'\nimport { Button } from '@/components/ui/button'\n\nexport type ThemeMode = 'dark' | 'light'\n\nconst STORAGE_KEY = 'bps-theme'\n\nfunction readStoredTheme(): ThemeMode | null {\n  try {\n    const stored = localStorage.getItem(STORAGE_KEY)\n    if (stored === 'dark' || stored === 'light') return stored\n  } catch {\n    // storage diblokir\n  }\n  return null\n}\n\nfunction systemTheme(): ThemeMode {\n  return typeof window !== 'undefined' &&\n    window.matchMedia?.('(prefers-color-scheme: dark)').matches\n    ? 'dark'\n    : 'light'\n}\n\nfunction applyTheme(theme: ThemeMode) {\n  document.documentElement.classList.toggle('dark', theme === 'dark')\n  try {\n    localStorage.setItem(STORAGE_KEY, theme)\n  } catch {\n    // storage diblokir: class tetap diterapkan\n  }\n}\n\nfunction useThemeState(defaultTheme: ThemeMode | undefined, persist: boolean) {\n  const [theme, setThemeState] = React.useState<ThemeMode>(defaultTheme ?? 'light')\n  const [ready, setReady] = React.useState(false)\n\n  // Storage dan matchMedia dibaca setelah mount agar render pertama sama dengan SSR.\n  React.useEffect(() => {\n    if (!persist) return\n    React.startTransition(() => {\n      if (!defaultTheme) setThemeState(readStoredTheme() ?? systemTheme())\n      setReady(true)\n    })\n  }, [persist, defaultTheme])\n\n  React.useEffect(() => {\n    if (persist && ready) applyTheme(theme)\n  }, [persist, ready, theme])\n\n  const setTheme = React.useCallback((next: ThemeMode) => {\n    setThemeState(next)\n  }, [])\n\n  const toggleTheme = React.useCallback(() => {\n    setThemeState((current) => (current === 'dark' ? 'light' : 'dark'))\n  }, [])\n\n  return { theme, setTheme, toggleTheme }\n}\n\nexport function useTheme(defaultTheme?: ThemeMode) {\n  return useThemeState(defaultTheme, true)\n}\n\nexport interface ThemeToggleProps {\n  className?: string\n  /** Controlled theme. When omitted, the toggle manages its own state. */\n  theme?: ThemeMode\n  onThemeChange?: (theme: ThemeMode) => void\n}\n\nexport function ThemeToggle({ className, theme: themeProp, onThemeChange }: ThemeToggleProps) {\n  const isControlled = themeProp !== undefined\n  const internal = useThemeState(undefined, !isControlled)\n  const theme = isControlled ? themeProp : internal.theme\n\n  const toggle = () => {\n    const next: ThemeMode = theme === 'dark' ? 'light' : 'dark'\n    if (isControlled) {\n      onThemeChange?.(next)\n      applyTheme(next)\n      return\n    }\n    internal.setTheme(next)\n    onThemeChange?.(next)\n  }\n\n  return (\n    <Button\n      type=\"button\"\n      variant=\"ghost\"\n      size=\"icon\"\n      aria-label={theme === 'dark' ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'}\n      onClick={toggle}\n      className={cn('h-8 w-8', className)}\n    >\n      {theme === 'dark' ? (\n        <Sun className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n      ) : (\n        <Moon className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n      )}\n    </Button>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/theme-toggle.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}
