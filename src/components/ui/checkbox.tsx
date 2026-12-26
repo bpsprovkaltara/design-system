@@ -30,7 +30,7 @@ function Checkbox({ className, indeterminate, ...props }: CheckboxProps) {
     >
       <CheckboxPrimitive.Indicator
         data-slot="checkbox-indicator"
-        className="grid place-content-center text-current transition-none"
+        className="grid place-content-center text-current animate-in fade-in-0 zoom-in-75 duration-fast ease-out"
       >
         {indeterminate ? (
           <Minus className="h-3 w-3" strokeWidth={2.5} />

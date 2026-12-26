@@ -147,7 +147,7 @@ function ActiveBar() {
   return (
     <span
       aria-hidden
-      className="absolute bottom-2 left-0 top-2 w-[3px] rounded-r bg-sidebar-active"
+      className="absolute bottom-2 left-0 top-2 w-[3px] rounded-r bg-sidebar-active animate-in fade-in-0 duration-base ease-out"
     />
   )
 }
@@ -336,7 +336,7 @@ export function AppSidebar({
           <ChevronDown
             aria-hidden
             className={cn(
-              'size-4 shrink-0 text-sidebar-muted motion-safe:transition-transform',
+              'size-4 shrink-0 text-sidebar-muted transition-transform duration-base ease-out',
               open && 'rotate-180'
             )}
           />
@@ -345,7 +345,7 @@ export function AppSidebar({
         <ul
           id={listId}
           hidden={!open}
-          className="m-0 ml-[1.3rem] mt-0.5 list-none space-y-0.5 border-l border-sidebar-border p-0 pl-2"
+          className="m-0 ml-[1.3rem] mt-0.5 list-none space-y-0.5 border-l border-sidebar-border p-0 pl-2 animate-in fade-in-0 slide-in-from-top-1 duration-base ease-out"
         >
           {children.map((child) => (
             <li key={child.id}>{renderLeaf(child, true)}</li>
@@ -363,7 +363,7 @@ export function AppSidebar({
       data-collapsed={collapsed || undefined}
       className={cn(
         'flex h-full flex-shrink-0 flex-col overflow-hidden border-r border-sidebar-border bg-sidebar text-sidebar-foreground',
-        animate && 'transition-[width] duration-300 ease-in-out',
+        animate && 'transition-[width] duration-slow ease-in-out',
         collapsed ? 'w-sidebar-collapsed' : 'w-sidebar-expanded',
         className
       )}

@@ -24,7 +24,7 @@ export function DataStatePanel({
 
   if (state === 'loading') {
     return (
-      <div className="rounded-lg border bg-card p-8">
+      <div className="rounded-lg border bg-card p-8 animate-in fade-in-0 duration-base ease-out">
         <div className="flex items-center gap-3 text-sm text-muted-foreground">
           <Spinner className="h-4 w-4" />
           Memuat data dokumen...
@@ -35,7 +35,7 @@ export function DataStatePanel({
 
   if (state === 'error') {
     return (
-      <div className="rounded-lg border border-feedback-danger/30 bg-feedback-danger-bg p-8">
+      <div className="rounded-lg border border-feedback-danger/30 bg-feedback-danger-bg p-8 animate-in fade-in-0 duration-base ease-out">
         <div className="flex items-start gap-3">
           <AlertCircle className="mt-0.5 h-5 w-5 text-feedback-danger" />
           <div className="space-y-2">
@@ -53,7 +53,7 @@ export function DataStatePanel({
   }
 
   return (
-    <div className="rounded-lg border border-dashed bg-muted/30 p-8">
+    <div className="rounded-lg border border-dashed bg-muted/30 p-8 animate-in fade-in-0 duration-base ease-out">
       <p className="text-sm font-medium text-foreground">
         {title ?? 'Belum ada data yang tersedia'}
       </p>

@@ -40,7 +40,7 @@ function RadioGroupItem({
     >
       <RadioGroupPrimitive.Indicator
         data-slot="radio-group-indicator"
-        className="flex items-center justify-center"
+        className="flex items-center justify-center animate-in fade-in-0 zoom-in-50 duration-fast ease-out"
       >
         <Circle className="h-2 w-2 fill-current text-primary" />
       </RadioGroupPrimitive.Indicator>
