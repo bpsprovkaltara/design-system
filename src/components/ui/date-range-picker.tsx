@@ -31,6 +31,15 @@ function formatRange(range: DateRange | undefined): string {
   return `${format(range.from, fromFormat, { locale: id })} – ${format(range.to, 'dd MMM yyyy', { locale: id })}`
 }
 
+// Dua bulan bertumpuk lebih tinggi daripada layar ponsel, sehingga tombol navigasi bulan terpotong.
+const MIN_LEBAR = '(min-width: 640px)'
+const lebar = () => window.matchMedia?.(MIN_LEBAR).matches ?? true
+const pantauLebar = (ubah: () => void) => {
+  const media = window.matchMedia?.(MIN_LEBAR)
+  media?.addEventListener('change', ubah)
+  return () => media?.removeEventListener('change', ubah)
+}
+
 export function DateRangePicker({
   range,
   onChange,
@@ -40,6 +49,7 @@ export function DateRangePicker({
   clearable = true,
   ...triggerProps
 }: DateRangePickerProps) {
+  const duaBulan = React.useSyncExternalStore(pantauLebar, lebar, () => true)
   const isControlled = range !== undefined
   const [internalRange, setInternalRange] = React.useState<DateRange | undefined>(
     range ?? undefined
@@ -79,7 +89,7 @@ export function DateRangePicker({
             selected={actualRange}
             onSelect={handleSelect}
             autoFocus
-            numberOfMonths={2}
+            numberOfMonths={duaBulan ? 2 : 1}
             className="bg-background rounded-md"
           />
         </PopoverContent>

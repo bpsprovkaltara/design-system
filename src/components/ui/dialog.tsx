@@ -44,10 +44,14 @@ function DialogContent({
   className,
   children,
   showCloseButton = true,
+  onOpenAutoFocus,
+  onCloseAutoFocus,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
   showCloseButton?: boolean
 }) {
+  // Radix hanya mengembalikan fokus ke DialogTrigger; dialog terkendali tanpa trigger kehilangan fokus.
+  const pembuka = React.useRef<Element | null>(null)
   return (
     <DialogPortal>
       <DialogOverlay />
@@ -62,6 +66,21 @@ function DialogContent({
           'data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95',
           className
         )}
+        onOpenAutoFocus={(event) => {
+          pembuka.current = document.activeElement
+          onOpenAutoFocus?.(event)
+        }}
+        onCloseAutoFocus={(event) => {
+          onCloseAutoFocus?.(event)
+          if (
+            event.defaultPrevented ||
+            !(pembuka.current instanceof HTMLElement) ||
+            !pembuka.current.isConnected
+          )
+            return
+          event.preventDefault()
+          pembuka.current.focus()
+        }}
         {...props}
       >
         {children}

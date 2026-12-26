@@ -6,17 +6,29 @@ const css = source.replace(/\/\*[\s\S]*?\*\//g, '')
 
 type Tokens = Record<string, string>
 
-function readTokens(selector: ':root' | '.dark'): Tokens {
+// Membaca deklarasi dari blok yang selektornya (whitespace dinormalisasi) sama persis.
+function readTokens(selector: string): Tokens {
   const tokens: Tokens = {}
-  for (const [, name, body] of css.matchAll(/^(:root|\.dark)\s*\{([^}]*)\}/gm)) {
-    if (name !== selector) continue
+  for (const [, name, body] of css.matchAll(/^([^{}@][^{}]*?)\s*\{([^{}]*)\}/gm)) {
+    if (name.replace(/\s+/g, ' ').trim() !== selector) continue
     for (const [, key, value] of body.matchAll(/--([\w-]+)\s*:\s*([^;]+);/g)) tokens[key] = value
   }
+  if (Object.keys(tokens).length === 0) throw new Error(`blok token tidak ditemukan: ${selector}`)
   return tokens
 }
 
+const TEKNIS = "[data-ds-theme='teknis']"
+const TEKNIS_DARK = `.dark ${TEKNIS}, .dark${TEKNIS}, ${TEKNIS} .dark`
+
 const light = readTokens(':root')
-const themes = { light, dark: { ...light, ...readTokens('.dark') } }
+const dark = { ...light, ...readTokens('.dark') }
+const teknis = { ...light, ...readTokens(TEKNIS) }
+const themes = {
+  light,
+  dark,
+  teknis,
+  'teknis gelap': { ...dark, ...readTokens(TEKNIS), ...readTokens(TEKNIS_DARK) },
+}
 
 function resolve(tokens: Tokens, name: string): string {
   const value = tokens[name]

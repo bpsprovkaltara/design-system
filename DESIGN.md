@@ -275,6 +275,32 @@ The shadcn aliases physically live in the semantic block. background → surface
 **Warm exception.** warm-50/100/200 are already wrapped in hsl: use var(--warm-*) directly. When you need a channel/opacity, use hsl(var(--warm-*-hsl)). Do not use hsl(var(--warm-50)). The .dark mode replaces semantics and aliases in the same source.
 
 
+### Theme variants
+
+One family, three variants, selected with `data-ds-theme` on `<html>` or a wrapper. Everything above describes `internal`, the default (no attribute). Variants override part of layer B and the layer C aliases in `tokens.css`; the primitive scales, components and API stay the same, and `.dark` combines with every variant.
+
+| Variant | For | Status |
+|---|---|---|
+| `internal` | Staff and administrative apps (Kinara, Suaraku, Menara) | Default |
+| `teknis` | Data and technical-support apps (Sigura) | Available, light and dark |
+| `eksternal` | Public service apps | Reserved slot; inherits `internal` until its direction is decided |
+
+**Teknis** ("cetak biru") is a green-black technical drawing: a pale canvas, thin rules, square corners and one lime highlight. Put the attribute on `<html>`, because dialogs, popovers and toasts render in `<body>`.
+
+- **Canvas and grid.** Canvas `hsl(90 20% 97%)`, or near black in dark mode. The blueprint grid sits behind `PageHeader` and `.bg-blueprint` only, never behind tables or forms.
+- **Primary.** Near black with lime text (`hsl(76 95% 62%)`); lime with black text in dark mode. Sidebar is black in both modes.
+- **Accent.** Green `hsl(88 88% 27%)` for focus, links and key data; lime in dark mode. Lime is never text on a light surface.
+- **Lines, not shadows.** `--blueprint-line` separates panels; only popovers float. A disabled shadow is `0 0 #0000`, not `none`, because it shares one `box-shadow` with the focus ring.
+- **Shape.** Every radius is 0. Only radio, switch, avatar and map points stay round.
+- **Registration marks.** `Card variant="surface"` (so also `SectionCard` and `DataTableCard`) carries a "+" at two corners. Use plain `Card` for repeated items.
+- **Type.** Archivo 700 for headings and KPI numbers, IBM Plex Sans for text, IBM Plex Mono for codes, identifiers and `.numeric` table cells.
+- **Status.** `StatusBadge` is an outlined box. Feedback, data and chart tokens are unchanged, so status reads the same in every app.
+- **Segments.** `Tabs`, `SectionTabs` and `ToggleGroup` share one joined shape with a black active segment.
+- **Tables.** Dense (36px header, 6px cell padding block) with tabular numbers.
+- **Maps.** Use `createMapStyle({ dark })`: a pale, colourless base so only data carries colour, with `mapPalette(dark).status` for points. Do not use grid-cell or relief maps as the default; fine repeating patterns tire the eyes.
+
+**The Variant Alias Rule.** A variant block must restate every alias it depends on (`--background`, `--card`, `--radius`, `--shadow-*`, sidebar tokens), because `var()` in a custom property resolves where it is declared. Every token the light variant block overrides must also be overridden in its dark block. `src/tokens.contrast.test.ts` checks both teknis modes.
+
 ## Typography
 
 **Display font:** Fraunces (fallback Georgia, 'Times New Roman', serif)

@@ -5,6 +5,7 @@ import { ShowcaseLayout } from '@/layouts/ShowcaseLayout'
 import { ColorsPage } from '@/pages/foundations/ColorsPage'
 import { TypographyPage } from '@/pages/foundations/TypographyPage'
 import { SpacingPage } from '@/pages/foundations/SpacingPage'
+import { ThemesPage } from '@/pages/foundations/ThemesPage'
 import { OverviewPage } from '@/pages/overview/OverviewPage'
 import { InstallationPage } from '@/pages/overview/InstallationPage'
 import { ButtonsPage } from '@/pages/components/ButtonsPage'
@@ -21,6 +22,7 @@ import { AuthPage } from '@/pages/prototypes/AuthPage'
 import { ListPage } from '@/pages/prototypes/ListPage'
 import { DetailPage } from '@/pages/prototypes/DetailPage'
 import { SettingsPage } from '@/pages/prototypes/SettingsPage'
+import { TeknisPage } from '@/pages/prototypes/TeknisPage'
 
 import { NavigationMenuPage } from '@/pages/components/NavigationMenuPage'
 import { CarouselPage } from '@/pages/components/CarouselPage'
@@ -50,6 +52,7 @@ function App() {
             <Route path="colors" element={<ColorsPage />} />
             <Route path="typography" element={<TypographyPage />} />
             <Route path="spacing" element={<SpacingPage />} />
+            <Route path="themes" element={<ThemesPage />} />
           </Route>
 
           {/* Components */}
@@ -87,6 +90,8 @@ function App() {
             <Route path="settings" element={<SettingsPage />} />
           </Route>
         </Route>
+        {/* Di luar ShowcaseLayout: varian dipasang pada <html> dan memakai AppShell sendiri */}
+        <Route path="/prototypes/teknis" element={<TeknisPage />} />
       </Routes>
     </BrowserRouter>
   )

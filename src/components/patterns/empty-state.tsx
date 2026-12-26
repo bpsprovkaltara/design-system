@@ -234,6 +234,7 @@ function EmptyState({
 
   return (
     <div
+      data-slot="empty-state"
       className={cn(
         'flex flex-col items-center justify-center text-center',
         compact ? 'gap-3 py-8 px-4' : 'gap-4 py-16 px-6',

@@ -35,6 +35,7 @@ export interface KpiCardProps extends React.HTMLAttributes<HTMLDivElement> {
 export function KpiCard({ title, value, helper, icon, accent, className, ...props }: KpiCardProps) {
   return (
     <Card
+      data-kpi=""
       className={cn(
         'relative overflow-hidden',
         accent ? undefined : 'border-l-4 border-l-primary',

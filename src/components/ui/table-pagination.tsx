@@ -10,6 +10,8 @@ import {
   type PaginationLinkRenderProps,
 } from '@/components/ui/pagination'
 
+const nf = new Intl.NumberFormat('id-ID')
+
 export interface TablePaginationProps {
   /** 1-based halaman aktif. */
   page: number
@@ -73,7 +75,7 @@ export function TablePagination({
   return (
     <div className={cn('flex flex-wrap items-center justify-between gap-3 pt-3', className)}>
       <p className="text-sm text-muted-foreground" aria-live="polite">
-        Menampilkan {from}–{to} dari {total}
+        Menampilkan {nf.format(from)}–{nf.format(to)} dari {nf.format(total)}
       </p>
       {totalPages > 1 ? (
         <Pagination className="mx-0 w-auto justify-end">
@@ -87,7 +89,7 @@ export function TablePagination({
             {pages.map((n) => (
               <PaginationItem key={n}>
                 <PaginationLink {...linkProps(n)} renderLink={renderLink} isActive={n === page}>
-                  {n}
+                  {nf.format(n)}
                 </PaginationLink>
               </PaginationItem>
             ))}

@@ -214,6 +214,32 @@ Exceptions: `--warm-50`, `--warm-100`, and `--warm-200` are already wrapped in
 `hsl()` — use `var(--warm-*)` directly, or the `--warm-*-hsl` variants if you
 need the raw HSL components.
 
+#### Theme variants
+
+One family, three variants, chosen with the `data-ds-theme` attribute on
+`<html>` or any wrapper. `internal` is the default (no attribute).
+`teknis` is for data and technical-support apps such as Sigura.
+`eksternal` (public service) is a reserved slot that currently inherits
+`internal`. Variants override part of layers 2 and 3 only; components and the
+API do not change, and `.dark` combines with any variant. See the
+**Foundations → Varian Tema** showcase page and DESIGN.md.
+
+```html
+<html lang="id" data-ds-theme="teknis">
+```
+
+To start a technical app:
+
+1. Set the attribute on `<html>` (dialogs and popovers render in `<body>`) and load
+   Archivo 600/700 next to the IBM Plex families.
+2. Build pages from `AppShell` → `PageHeader` → a padded body. Leave `PageHeader`
+   outside the padding so its grid spans the page.
+3. For maps, pass `createMapStyle({ dark })` to MapLibre and insert data layers
+   before `MAP_LABEL_LAYER`.
+
+The full example is `/prototypes/teknis` in the showcase
+(`src/pages/prototypes/TeknisPage.tsx`); Sigura is the pilot application.
+
 The legacy component-specific tokens (`--button-*`, `--input-*`) have been **removed**. Do not
 bring them back without a real need and complete wiring; components
 use semantic tokens or compatibility aliases.

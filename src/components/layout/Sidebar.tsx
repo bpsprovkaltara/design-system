@@ -37,6 +37,7 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Boxes,
+  SwatchBook,
 } from 'lucide-react'
 
 const navGroups = [
@@ -53,6 +54,7 @@ const navGroups = [
       { id: '/foundations/colors', label: 'Colors', icon: Palette },
       { id: '/foundations/typography', label: 'Typography', icon: Type },
       { id: '/foundations/spacing', label: 'Spacing & Layout', icon: Layout },
+      { id: '/foundations/themes', label: 'Varian Tema', icon: SwatchBook },
     ],
   },
   {
@@ -90,6 +92,7 @@ const navGroups = [
       { id: '/prototypes/list', label: 'List Page', icon: List },
       { id: '/prototypes/detail', label: 'Detail Page', icon: FileText },
       { id: '/prototypes/settings', label: 'Settings Page', icon: Settings },
+      { id: '/prototypes/teknis', label: 'Aplikasi Teknis', icon: SwatchBook },
     ],
   },
 ]

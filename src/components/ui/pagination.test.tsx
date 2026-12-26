@@ -63,6 +63,7 @@ describe('Pagination', () => {
     const link = screen.getByTestId('framework-link')
     expect(link).toHaveAttribute('href', '/halaman/3')
     expect(link).toHaveTextContent('3')
+    expect(link).toHaveAttribute('aria-current', 'page')
   })
 
   it('PaginationPrevious also supports renderLink', () => {
