@@ -17,4 +17,10 @@ describe('Calendar', () => {
     expect(screen.getByText(/January 2026/)).toBeInTheDocument()
     expect(container.querySelector('.rdp-weekday')).toHaveTextContent(/su/i)
   })
+
+  it('styles the month grid through the v10 month_grid class key', () => {
+    render(<Calendar defaultMonth={month} />)
+    const grid = screen.getByRole('grid')
+    expect(grid).toHaveClass('rdp-month_grid', 'w-full', 'border-collapse')
+  })
 })

@@ -30,6 +30,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **`FilterBar`**: garis pemisah di atas tombol Reset dan submit.
 - **`KpiCard`**: judul lebih ringan (500), baris keterangan lebih renggang (20px), dan jarak atas 20px bila memakai `accent`.
 
+### Changed
+
+- **Dependency `react-day-picker`**: range naik dari `^9.14.0` ke `^10.0.2` (#53). Item registry `calendar` dan `date-range-picker` kini menulis `react-day-picker@^10.0.2` ke konsumen; `date-picker` mengikutinya lewat `calendar`. Props `Calendar` mengikuti `DayPicker` v10, sehingga prop yang dihapus di v10 (mis. `initialFocus`, `fromDate`/`toDate`, `fromMonth`/`toMonth`) tidak lagi diterima; gunakan `autoFocus`, `hidden`, `startMonth`/`endMonth`. Lihat panduan upgrade react-day-picker v10.
+- **`Calendar`**: kunci `classNames` `table` (deprecated di v9 dan dihapus di v10) diganti `month_grid`. Di v9 kunci `table` tidak pernah diterapkan, jadi kelas `w-full border-collapse` kini benar-benar terpasang pada grid bulan, berdampingan dengan kelas bawaan `rdp-month_grid`. Konsumen yang meneruskan `classNames={{ table: ... }}` sendiri perlu menggantinya dengan `month_grid`.
+
 ### Fixed
 
 - **`Breadcrumb`, `Pagination`**: daftar tidak lagi mewarisi indentasi dan jarak antarbutir dari gaya dasar, sehingga butir sejajar. `PaginationLink` dengan `renderLink` kini meneruskan `aria-current="page"` untuk halaman aktif.
