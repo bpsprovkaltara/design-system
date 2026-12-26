@@ -9,6 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { BarChart, Sparkline } from '@/components/ui/chart'
 import { Input } from '@/components/ui/input'
 import { KpiCard } from '@/components/ui/kpi-card'
+import { PageHeader } from '@/components/ui/page-header'
 import { StatusBadge } from '@/components/ui/status-badge'
 import {
   Table,
@@ -19,7 +20,7 @@ import {
   TableRow,
 } from '@/components/ui/table'
 
-type ThemeVariant = 'internal' | 'teknis'
+type ThemeVariant = 'internal' | 'teknis' | 'eksternal'
 type BatchStatus = 'approved' | 'pending' | 'revised'
 
 const angka = new Intl.NumberFormat('id-ID')
@@ -96,20 +97,41 @@ const tokenComparison = [
     token: 'Kanvas',
     internal: 'Kertas hangat (warm-50)',
     teknis: 'Pucat kehijauan, kisi pada kepala halaman',
+    eksternal: 'Abu sejuk',
   },
-  { token: 'Kartu', internal: 'warm-100', teknis: 'Putih bergaris; SectionCard bertanda "+"' },
-  { token: 'Warna utama', internal: 'Navy 800', teknis: 'Hitam, teks hijau limau' },
-  { token: 'Aksen', internal: 'Amber BPS', teknis: 'Hijau; hijau limau di mode gelap' },
-  { token: 'Radius', internal: '6px dan 10px', teknis: 'Siku' },
-  { token: 'Bayangan', internal: 'Bertingkat', teknis: 'Hanya popover' },
-  { token: 'Huruf display', internal: 'Fraunces', teknis: 'Archivo' },
-  { token: 'Tabel', internal: 'Standar', teknis: 'Rapat, angka tabular' },
+  {
+    token: 'Kartu',
+    internal: 'warm-100',
+    teknis: 'Putih bergaris; SectionCard bertanda "+"',
+    eksternal: 'Putih bergaris',
+  },
+  {
+    token: 'Warna utama',
+    internal: 'Navy 800',
+    teknis: 'Hitam, teks hijau limau',
+    eksternal: 'Biru BPS',
+  },
+  {
+    token: 'Aksen',
+    internal: 'Amber BPS',
+    teknis: 'Hijau; hijau limau di mode gelap',
+    eksternal: 'Amber, hanya pilihan aktif',
+  },
+  { token: 'Radius', internal: '6px dan 10px', teknis: 'Siku', eksternal: '8px dan 12px' },
+  { token: 'Bayangan', internal: 'Bertingkat', teknis: 'Hanya popover', eksternal: 'Bertingkat' },
+  { token: 'Huruf display', internal: 'Fraunces', teknis: 'Archivo', eksternal: 'IBM Plex Sans' },
+  {
+    token: 'Tabel',
+    internal: 'Standar',
+    teknis: 'Rapat, angka tabular',
+    eksternal: 'Standar, angka tabular',
+  },
 ]
 
 function VariantPreview({ variant }: { variant: ThemeVariant }) {
   return (
     <div
-      data-ds-theme={variant === 'teknis' ? 'teknis' : undefined}
+      data-ds-theme={variant === 'internal' ? undefined : variant}
       data-testid={`theme-preview-${variant}`}
       className="space-y-5 rounded-xl border border-border-default bg-background p-6 text-foreground"
     >
@@ -255,17 +277,28 @@ export function ThemesPage() {
       </ShowcaseSection>
 
       <ShowcaseSection title="Eksternal">
-        <div
-          data-ds-theme="eksternal"
-          className="rounded-xl border border-dashed border-border-strong p-6 text-body-sm text-content-secondary"
-        >
-          Slot disiapkan. Atribut <code>data-ds-theme=&quot;eksternal&quot;</code> sudah dikenali
-          dan untuk sementara mewarisi varian internal. Token layanan publik ditambahkan setelah
-          arah visualnya diputuskan.
+        <div className="space-y-4">
+          <div data-ds-theme="eksternal" className="overflow-hidden rounded-xl">
+            <PageHeader
+              title="Data Indikator Pembangunan"
+              description="Data contoh. Kepala halaman menjadi pita biru; tindakan utama memakai amber."
+              action={
+                <div className="flex flex-wrap gap-2">
+                  <Button>Lihat Peta</Button>
+                  <Button variant="outline">Unduh Data</Button>
+                </div>
+              }
+            />
+          </div>
+          <VariantPreview variant="eksternal" />
         </div>
+        <p className="mt-3 text-body-sm text-content-secondary">
+          Hanya mode terang: varian ini tetap terang walau halaman induknya memakai{' '}
+          <code>.dark</code>.
+        </p>
       </ShowcaseSection>
 
-      <ShowcaseSection title="Perbedaan teknis terhadap internal">
+      <ShowcaseSection title="Perbedaan antarvarian">
         <div className="overflow-hidden rounded-lg border bg-card">
           <Table>
             <TableHeader>
@@ -273,6 +306,7 @@ export function ThemesPage() {
                 <TableHead>Aspek</TableHead>
                 <TableHead>Internal</TableHead>
                 <TableHead>Teknis</TableHead>
+                <TableHead>Eksternal</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -281,13 +315,14 @@ export function ThemesPage() {
                   <TableCell className="font-medium">{row.token}</TableCell>
                   <TableCell className="text-content-secondary">{row.internal}</TableCell>
                   <TableCell>{row.teknis}</TableCell>
+                  <TableCell>{row.eksternal}</TableCell>
                 </TableRow>
               ))}
             </TableBody>
           </Table>
         </div>
         <p className="mt-3 text-body-sm text-content-secondary">
-          Warna umpan balik, data, dan seri grafik tetap sama dengan internal agar status terbaca
+          Arti warna umpan balik dan urutan seri grafik sama di semua varian agar status terbaca
           konsisten di semua aplikasi.
         </p>
       </ShowcaseSection>

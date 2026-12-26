@@ -20,6 +20,8 @@ function readTokens(selector: string): Tokens {
 const TEKNIS = "[data-ds-theme='teknis']"
 const TEKNIS_DARK = `.dark ${TEKNIS}, .dark${TEKNIS}, ${TEKNIS} .dark`
 
+const EKSTERNAL = "[data-ds-theme='eksternal']"
+
 const light = readTokens(':root')
 const dark = { ...light, ...readTokens('.dark') }
 const teknis = { ...light, ...readTokens(TEKNIS) }
@@ -27,6 +29,7 @@ const themes = {
   light,
   dark,
   teknis,
+  eksternal: { ...light, ...readTokens(EKSTERNAL) },
   'teknis gelap': { ...dark, ...readTokens(TEKNIS), ...readTokens(TEKNIS_DARK) },
 }
 
@@ -70,5 +73,20 @@ const pairs = [
 describe.each(Object.entries(themes))('kontras token %s', (_theme, tokens) => {
   it.each(pairs)('%s di atas %s minimal 4.5:1', (text, background) => {
     expect(contrast(tokens, text, background)).toBeGreaterThanOrEqual(4.5)
+  })
+})
+
+describe('varian eksternal', () => {
+  const band = `${EKSTERNAL} [data-slot='page-header']`
+
+  it.each(['foreground', 'muted-foreground', 'ring'])('%s terbaca di atas pita', (text) => {
+    const tokens = { ...light, ...readTokens(EKSTERNAL), ...readTokens(band) }
+    expect(contrast(tokens, text, 'brand-band')).toBeGreaterThanOrEqual(4.5)
+  })
+
+  it('menulis ulang setiap token yang diubah mode gelap', () => {
+    const eksternal = readTokens(EKSTERNAL)
+    const terlewat = Object.keys(readTokens('.dark')).filter((key) => !(key in eksternal))
+    expect(terlewat).toEqual([])
   })
 })
