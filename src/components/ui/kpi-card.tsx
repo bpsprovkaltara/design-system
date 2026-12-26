@@ -49,8 +49,8 @@ export function KpiCard({ title, value, helper, icon, accent, className, ...prop
           className={cn('pointer-events-none absolute inset-x-0 top-0 h-1', ACCENT_BAR[accent])}
         />
       ) : null}
-      <CardHeader className="pb-2">
-        <CardTitle className="flex items-center gap-2 text-xs uppercase tracking-wider text-muted-foreground">
+      <CardHeader className={cn('pb-2', accent && 'pt-5')}>
+        <CardTitle className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">
           {icon ? (
             accent ? (
               <span
@@ -70,7 +70,7 @@ export function KpiCard({ title, value, helper, icon, accent, className, ...prop
       </CardHeader>
       <CardContent>
         <div className="numeric text-2xl font-bold">{value}</div>
-        {helper ? <p className="mt-1 text-xs text-muted-foreground">{helper}</p> : null}
+        {helper ? <p className="mt-1 text-xs leading-5 text-muted-foreground">{helper}</p> : null}
       </CardContent>
     </Card>
   )

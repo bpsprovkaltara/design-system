@@ -142,6 +142,12 @@ import '@bpsprovkaltara/design-system/styles.css'
 @source "../node_modules/@bpsprovkaltara/design-system/dist";  /* generate kelas komponen DS */
 ```
 
+`tokens.css` imports `tw-animate-css` for the enter/exit animations of dialogs,
+sheets, menus and other overlays. If your package manager does not expose the
+design system's dependencies to your app (for example a strict `node_modules`),
+add it yourself: `bun add tw-animate-css`. Registry consumers get it listed as a
+dependency of the `bps-tokens` item.
+
 Tailwind 4 consumers that use component subpaths must also import
 `tokens.css`, and should avoid the root barrel so they are not affected by the
 side effects of `styles.css`.

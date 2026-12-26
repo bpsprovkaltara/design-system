@@ -31,7 +31,7 @@ function DialogOverlay({
       data-slot="dialog-overlay"
       className={cn(
         'fixed inset-0 z-50 bg-surface-overlay/80',
-        'data-[state=open]:animate-in data-[state=closed]:animate-out',
+        'data-[state=open]:animate-in data-[state=closed]:animate-out duration-base ease-out data-[state=closed]:duration-fast',
         'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
         className
       )}
@@ -58,7 +58,9 @@ function DialogContent({
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
-          'fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-lg border border-border-default bg-background p-6 shadow-elevation-5 duration-200 outline-none sm:max-w-lg',
+          'fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-lg border border-border-default bg-background p-6 shadow-elevation-5 outline-none sm:max-w-lg',
+          // T3: masuk 200ms, keluar 120ms
+          'duration-base ease-out data-[state=closed]:duration-fast',
           'data-[state=open]:animate-in data-[state=closed]:animate-out',
           'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
           'data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95',

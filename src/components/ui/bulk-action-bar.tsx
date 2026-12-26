@@ -33,6 +33,7 @@ export function BulkActionBar({
       aria-live="polite"
       className={cn(
         'flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-card p-3',
+        'animate-in fade-in-0 slide-in-from-top-1 duration-base ease-out',
         className
       )}
     >

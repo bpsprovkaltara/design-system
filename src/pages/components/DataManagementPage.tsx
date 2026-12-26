@@ -31,6 +31,45 @@ const rawData: RowData[] = [
   { id: '3', judul: 'Indikator Pertanian Triwulan I', unitKerja: 'produksi', status: 'approved' },
 ]
 
+function SubmitFilterExample() {
+  const [draft, setDraft] = useState({ nama: '', nomor: '' })
+  const [applied, setApplied] = useState(draft)
+  const reset = () => {
+    setDraft({ nama: '', nomor: '' })
+    setApplied({ nama: '', nomor: '' })
+  }
+  return (
+    <div className="space-y-3">
+      <FilterBar
+        aria-label="Filter pengiriman"
+        columns={2}
+        filters={[
+          {
+            type: 'search',
+            id: 'submit-nama',
+            label: 'Nama',
+            value: draft.nama,
+            onChange: (nama) => setDraft({ ...draft, nama }),
+          },
+          {
+            type: 'search',
+            id: 'submit-nomor',
+            label: 'Nomor',
+            value: draft.nomor,
+            onChange: (nomor) => setDraft({ ...draft, nomor }),
+          },
+        ]}
+        onSubmit={() => setApplied(draft)}
+        submitLabel="Terapkan"
+        onReset={reset}
+      />
+      <p role="status" className="text-body-sm text-content-secondary">
+        Diterapkan: nama {applied.nama || 'semua'}, nomor {applied.nomor || 'semua'}
+      </p>
+    </div>
+  )
+}
+
 export function DataManagementPage() {
   const [filters, setFilters] = useState<FilterBarValue>(initialFilters)
   const [selectedRows, setSelectedRows] = useState<string[]>([])
@@ -86,6 +125,10 @@ export function DataManagementPage() {
         title="Data Management"
         description="Pola manajemen data dengan filter, state panel, dan aksi massal."
       />
+
+      <ShowcaseSection title="Filter dengan Tombol Terapkan">
+        <SubmitFilterExample />
+      </ShowcaseSection>
 
       <ShowcaseSection title="Filter + Tabel + Bulk Action">
         <div className="space-y-4">

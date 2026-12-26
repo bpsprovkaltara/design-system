@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 - **Varian tema `data-ds-theme`**: satu keluarga token dengan tiga varian. `internal` tetap default (tanpa atribut, tampilan tidak berubah). `teknis` untuk aplikasi data seperti Sigura: hitam dan hijau, kisi cetak biru pada kepala halaman, sudut siku, garis tipis sebagai pengganti bayangan, display Archivo, status bergaris, dan tabel lebih rapat; berlaku di mode terang dan gelap. `eksternal` disiapkan sebagai slot kosong yang untuk sementara mewarisi internal. Pasang atribut pada `<html>`. Halaman showcase baru: Foundations → Varian Tema dan Prototypes → Aplikasi Teknis. Uji kontras token kini juga memeriksa teknis terang dan gelap.
 - **`createMapStyle`, `mapPalette`**: peta dasar MapLibre yang pucat dan tanpa warna untuk aplikasi teknis, terang dan gelap, tanpa menambah dependensi (item registry `map-style`).
+- **Standar motion**: `tokens.css` (registry `bps-tokens`) kini mengimpor `tw-animate-css`, sehingga dialog, sheet, dropdown, popover, select, tooltip, toast, dan date picker beranimasi juga di aplikasi yang hanya menyalin token. Item `bps-tokens` dan setiap komponen yang memakai kelas tw-animate mencantumkan `tw-animate-css` sebagai dependency. Konsumen yang sudah mengimpor `tw-animate-css` sendiri bisa menghapus impor itu.
+- **Token motion**: `animate-page-in` (transisi halaman, fade + naik 8px, 200ms, tanpa transform tersisa) dan `animate-collapsible-down/up`. Utilitas `duration-instant|fast|base|slow|slower` kini juga mengatur `--tw-duration`, sehingga ikut menentukan durasi animasi masuk/keluar.
 - **Registry item `bps-ui-sync`**: alat sinkronisasi untuk aplikasi (`scripts/bps-ui.mjs`) dengan `bps-ui.lock.json`. Mendeteksi salinan yang disunting atau tertinggal, dan menolak menimpa suntingan lokal.
 - **`FormError`**: pesan validasi per field dengan `role="alert"`, tersedia melalui barrel dan item registry `form-error` (#47).
 - **`Collapsible`, `CollapsibleTrigger`, `CollapsibleContent`**: primitive Radix tanpa gaya bawaan (pola shadcn/ui) untuk satu area yang dibuka-tutup; diekspor dari barrel dan tersedia sebagai item registry `collapsible`.
@@ -18,6 +20,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **`DatePicker`**: prop `formatStr` (default `'dd MMMM yyyy'`, sama seperti sebelumnya).
 - **`ListToolbar`** (#57): kartu filter daftar di atas `DataTableCard`: chip cakupan yang bisa digeser, pencarian, tombol Filter dengan popover dan jumlah filter aktif, aksi halaman, lalu ringkasan, badge filter aktif yang bisa dihapus dan Reset. Diekspor dari barrel (`ListToolbar`, `ListToolbarProps`, `ListToolbarActiveFilter`) dan tersedia sebagai item registry `list-toolbar`. Konsumen yang punya salinan lokal (Menara) bisa menggantinya dengan item ini.
 - **`AppSidebar`**: item bertingkat satu level lewat `children`. Induk menjadi tombol buka-tutup (`aria-expanded`/`aria-controls`) dan terbuka sendiri bila `activeId` menunjuk salah satu anaknya; anak ditampilkan menjorok dengan garis panduan. Di rail yang diciutkan, anak dibuka dalam menu di samping ikon. Item tanpa `children` tidak berubah.
+- **`FilterBar`**: prop `submitLabel` dan `submitDisabled` untuk tombol submit, dipakai bersama `onSubmit`.
+
+### Changed
+
+- **Motion komponen**: `Button` memberi umpan balik tekan (`active:scale-[0.98]`) dan mentransisikan properti eksplisit, bukan `transition-all`. `Sheet` masuk 320ms dan keluar 200ms dengan ease-out (sebelumnya 500/300ms ease-in-out). `Dialog`, `Popover`, `DropdownMenu`, `Select`, dan `Toast` masuk 200ms dan keluar 120ms. Indikator `Checkbox` dan `RadioGroup` memudar dan membesar saat dicentang. Panel `Tabs` yang baru aktif memudar masuk. `AppSidebar`: lebar 320ms, submenu dan penanda aktif memudar masuk, chevron berputar. Panel `CommandSearch`, `BulkActionBar`, dan `DataStatePanel` memudar masuk. Fokus `Input`, `Textarea`, dan pemicu `Select` bertransisi.
+- **`scale-in`**: memakai ease-out, tidak lagi spring.
+
+- **`FilterBar`**: garis pemisah di atas tombol Reset dan submit.
+- **`KpiCard`**: judul lebih ringan (500), baris keterangan lebih renggang (20px), dan jarak atas 20px bila memakai `accent`.
 
 ### Fixed
 
@@ -28,6 +39,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **`Dialog`, `FormDialog`, `ConfirmDialog`**: dialog terkendali tanpa trigger kini mengembalikan fokus ke elemen pembuka saat ditutup.
 - **`DateRangePicker`**: satu bulan pada layar di bawah 640px, sehingga tombol pindah bulan tidak terpotong.
 - **`TablePagination`**: angka ringkasan dan halaman memakai pemisah ribuan id-ID.
+- **`DatePicker`, `DateRangePicker`, `Combobox`**: kelas animasi ganda pada konten popover dihapus; animasi kini mengikuti sisi `Popover` (sebelumnya selalu bergeser dari atas walau popover terbuka ke atas).
 - **`DateInput`, `SelectInput`, `CheckboxInput`**: tampilan mengikuti nilai awal, `reset()`, dan `setValue()` react-hook-form serta tombol reset native; nilai awal `SelectInput` tidak lagi terhapus. `id`/`aria-*` diteruskan ke kontrol yang terlihat, dan label `CheckboxInput` kini `<label>` sehingga menamai kotak centangnya. `id` pada `CheckboxInput` kini berada di kontrol yang terlihat, bukan di input native.
 - **Kontras warna (#28)**: `content-tertiary`, `content-accent`, `feedback-success`, `feedback-warning`, dan `feedback-danger` digelapkan di mode terang, `content-tertiary` diterangkan di mode gelap, dan teks di atas `destructive` mode gelap menjadi gelap; semua pasangan teks utama kini minimal 4,5:1. `warning-foreground` di mode terang berubah menjadi terang. Bar dan titik status yang memakai warna `feedback-*` ikut menggelap.
 - **`FileUpload`**: input native kini selalu memuat persis berkas yang tampil, termasuk setelah berkas diseret atau dihapus satu per satu, sehingga submit form native tidak kehilangan berkas. Pesan `error` tertaut ke input dan diumumkan pembaca layar.

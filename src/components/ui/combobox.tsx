@@ -94,7 +94,7 @@ export function Combobox({
           aria-expanded={open}
           disabled={disabled}
           className={cn(
-            'w-full justify-between bg-background border-border text-foreground font-medium hover:bg-muted hover:border-border-strong transition-all shadow-sm',
+            'w-full justify-between bg-background border-border text-foreground font-medium hover:bg-muted hover:border-border-strong transition-[color,background-color,border-color,box-shadow] duration-fast ease-out shadow-sm',
             !actualValue && 'text-muted-foreground font-normal',
             className
           )}
@@ -107,7 +107,7 @@ export function Combobox({
           <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-[var(--radix-popover-trigger-width)] p-0 border-border shadow-lg animate-in fade-in zoom-in-95 duration-200">
+      <PopoverContent className="w-[var(--radix-popover-trigger-width)] p-0 border-border shadow-lg">
         <Command filter={matchKeywords} className={cn('bg-background', commandClassName)}>
           <CommandInput
             placeholder={searchPlaceholder}
