@@ -3,6 +3,18 @@ import { render, screen } from '@testing-library/react'
 import { DataTableCard } from './data-table-card'
 
 describe('DataTableCard', () => {
+  it('hides the footer strip when the footer component renders null (#60)', () => {
+    const NoPages = () => null
+    const { container } = render(
+      <DataTableCard title="Daftar" footer={<NoPages />}>
+        <table />
+      </DataTableCard>
+    )
+    const footer = container.querySelector('[data-slot="data-table-card-footer"]')!
+    expect(footer).toBeEmptyDOMElement()
+    expect(footer).toHaveClass('empty:hidden')
+  })
+
   it('renders title, summary, children, and footer', () => {
     render(
       <DataTableCard

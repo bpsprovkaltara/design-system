@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { SectionCard } from '@/components/patterns/section-card'
 import { DataTableCard } from '@/components/patterns/data-table-card'
 import { FilterChips } from '@/components/patterns/filter-chips'
+import { ListToolbar } from '@/components/patterns/list-toolbar'
 import { PageSkeleton } from '@/components/patterns/page-skeleton'
 import { SidebarAccount } from '@/components/ui/sidebar-account'
 
@@ -133,6 +134,20 @@ export function PatternsPage() {
 </DataTableCard>`}</CodeBlock>
       </ShowcaseSection>
 
+      <ShowcaseSection title="ListToolbar">
+        <ListToolbarDemo />
+        <CodeBlock>{`<ListToolbar
+  chips={<FilterChips className="flex-nowrap" items={satker} />}
+  search={{ label: "Cari pegawai", defaultValue: q, onSubmit: setQ }}
+  filters={<StatusSelect />}
+  activeFilters={[{ key: "status", label: "Status: PNS", onRemove: hapusStatus }]}
+  onReset={adaFilter ? reset : undefined}
+  summary="412 pegawai"
+  actions={<Button size="sm">Tambah</Button>}
+/>
+<DataTableCard …>…</DataTableCard>`}</CodeBlock>
+      </ShowcaseSection>
+
       <ShowcaseSection title="FilterChips">
         <FilterChips
           label="Status kepegawaian"
@@ -174,5 +189,58 @@ export function PatternsPage() {
 <PageSkeleton variant="detail" />`}</CodeBlock>
       </ShowcaseSection>
     </div>
+  )
+}
+
+function ListToolbarDemo() {
+  const [q, setQ] = React.useState('')
+  const [status, setStatus] = React.useState<'PNS' | 'PPPK' | null>('PNS')
+  const aktif = [
+    ...(q ? [{ key: 'q', label: `Cari: ${q}`, onRemove: () => setQ('') }] : []),
+    ...(status
+      ? [{ key: 'status', label: `Status: ${status}`, onRemove: () => setStatus(null) }]
+      : []),
+  ]
+  return (
+    <ListToolbar
+      chips={
+        <FilterChips
+          label="Satuan kerja"
+          className="flex-nowrap"
+          items={[
+            { href: '#semua', label: 'Seluruh Kaltara', active: true },
+            { href: '#provinsi', label: 'Provinsi', active: false },
+            { href: '#malinau', label: 'Malinau', active: false },
+            { href: '#bulungan', label: 'Bulungan', active: false },
+          ]}
+        />
+      }
+      search={{ label: 'Cari pegawai', placeholder: 'Cari nama / NIP…', onSubmit: setQ }}
+      filters={
+        <div className="flex flex-col gap-2 text-sm">
+          {(['PNS', 'PPPK'] as const).map((s) => (
+            <Button
+              key={s}
+              size="sm"
+              variant={status === s ? 'secondary' : 'outline'}
+              onClick={() => setStatus(s)}
+            >
+              {s}
+            </Button>
+          ))}
+        </div>
+      }
+      activeFilters={aktif}
+      onReset={
+        aktif.length > 0
+          ? () => {
+              setQ('')
+              setStatus(null)
+            }
+          : undefined
+      }
+      summary="412 pegawai"
+      actions={<Button size="sm">Tambah pegawai</Button>}
+    />
   )
 }

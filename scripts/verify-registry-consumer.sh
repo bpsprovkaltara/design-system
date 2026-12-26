@@ -28,6 +28,27 @@ node -e 'const fs=require("fs"); const p=process.argv[1]; fs.writeFileSync(p,fs.
   cd "$scratch"
   bun install > "$evidence/install.log" 2>&1
   "$repo_dir/node_modules/.bin/shadcn" add @bps/button --yes > "$evidence/shadcn.log" 2>&1
+  "$repo_dir/node_modules/.bin/shadcn" add @bps/bps-ui-sync --yes >> "$evidence/shadcn.log" 2>&1
+  cmp scripts/bps-ui.mjs "$repo_dir/scripts/bps-ui.mjs"
+  {
+    node scripts/bps-ui.mjs adopt
+    node scripts/bps-ui.mjs check
+    echo '// suntingan lokal' >> src/components/ui/button.tsx
+    if node scripts/bps-ui.mjs check; then echo 'check lolos padahal button.tsx disunting' >&2; exit 1; fi
+    if node scripts/bps-ui.mjs update; then echo 'update tidak menolak suntingan lokal' >&2; exit 1; fi
+    node scripts/bps-ui.mjs update button --overwrite
+    node scripts/bps-ui.mjs check
+    skeleton=src/components/ui/skeleton.tsx
+    if [ -e "$skeleton" ]; then echo 'skeleton.tsx sudah ada sebelum diuji' >&2; exit 1; fi
+    echo 'export const Skeleton = () => null // milik app' > "$skeleton"
+    cp "$skeleton" skeleton.milik-app
+    if node scripts/bps-ui.mjs update skeleton; then echo 'update menimpa berkas yang belum tercatat' >&2; exit 1; fi
+    cmp "$skeleton" skeleton.milik-app
+    node scripts/bps-ui.mjs update skeleton --overwrite
+    if cmp -s "$skeleton" skeleton.milik-app; then echo 'skeleton.tsx tidak diganti' >&2; exit 1; fi
+    node scripts/bps-ui.mjs check
+    node scripts/bps-ui.mjs status
+  } > "$evidence/sync.log" 2>&1
   bun run build > "$evidence/build.log" 2>&1
 )
 VERIFY_CONSUMER_DIR="$scratch" scripts/browser-slot.sh node scripts/verify-consumer.mjs

@@ -27,7 +27,7 @@ describe('DateInput', () => {
     const { container } = render(<DateInput name="tanggal" defaultValue="2024-08-17" />)
     const native = container.querySelector('input[name="tanggal"]') as HTMLInputElement
     expect(native).toBeTruthy()
-    expect(native.type).toBe('hidden')
+    expect(native.hidden).toBe(true)
     expect(native.value).toBe('2024-08-17')
   })
 

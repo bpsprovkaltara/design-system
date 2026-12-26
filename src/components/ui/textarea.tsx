@@ -12,7 +12,7 @@ function Textarea({ className, ...props }: TextareaProps) {
       data-slot="textarea"
       className={cn(
         'field-sizing-content flex min-h-[80px] w-full rounded-md border border-input bg-transparent',
-        'px-3 py-2 text-body-sm text-content-primary shadow-xs transition-colors outline-none',
+        'px-3 py-2 text-body-sm text-content-primary shadow-xs transition-[color,background-color,border-color,box-shadow] duration-fast ease-out outline-none',
         'placeholder:text-content-tertiary',
         'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
         'disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-surface-sunken',

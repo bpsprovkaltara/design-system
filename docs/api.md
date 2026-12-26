@@ -32,12 +32,12 @@ This repository owns the source and includes local extensions, so the API does n
 | Component | Principal contract |
 |---|---|
 | AppShell | Required groups and children; activeId; collapsed/defaultCollapsed/onCollapsedChange; onNavigate/renderLink; logo/collapsedLogo; sidebarFooter/mobileSidebarFooter; desktopBreakpoint md/lg; topbarStart/topbarEnd/appTitle; className/mainClassName |
-| AppSidebar/AppTopbar | Chrome primitives for shell composition; the consumer adapter controls routing |
+| AppSidebar/AppTopbar | Chrome primitives for shell composition; the consumer adapter controls routing. `AppSidebarNavItem.children` (one level) turns an item into a disclosure toggle that opens when `activeId` is one of its children; put the module overview as the first child. The collapsed rail shows children in a menu beside the icon |
 | FormSheet | title and children required; description, trigger, open/onOpenChange, footer, className, side right/left (default right). children/footer may be functions receiving close; width is set by className, without a dedicated style prop |
 | FormDialog | Dialog-based form overlay; see FormDialogProps. Controlled/uncontrolled; children may be a function receiving `close()`; no footer slot, which is only in FormSheet |
 | CommandSearch | value/defaultValue/onValueChange; open/onOpenChange; placeholder/label; loading/loadingLabel/emptyLabel; enableShortcut default true (Ctrl/⌘K); children with search results; className/panelClassName/inputClassName |
 | DataStatePanel | loading/error/empty/ready state; title/description/onRetry/children. ready renders children; fetching stays in the app |
-| FilterBar | filters: FilterField[] or children; onReset/onSubmit/resetLabel, columns 2/3/4, aria-label, variant default/surface. FilterField search/select/custom; legacy keyword/status/unitKerja API is deprecated |
+| FilterBar | filters: FilterField[] or children; onReset/resetLabel, onSubmit with submitLabel/submitDisabled for an explicit submit button, columns 2/3/4, aria-label, variant default/surface. FilterField search/select/custom; legacy keyword/status/unitKerja API is deprecated |
 | DocumentFilterBar | Compatibility domain preset: value/onChange/onReset and status/unit options |
 | SectionTabs | tabs, label and pathname required; renderLink/className. SectionTab href/label/matchPrefixes; resolveActiveTab selects the longest prefix. This navigates sibling routes; use Tabs for panels within a page |
 | NotificationPopover/SidebarAccount | Notification/account presentation and slots; data, auth and unread persistence remain in the app |
@@ -81,7 +81,7 @@ import { DataTable } from '@bpsprovkaltara/design-system'
 
 ## Patterns and hooks
 
-Patterns include EmptyState, SectionCard, DataTableCard, FilterChips, SectionTabs/resolveActiveTab and PageSkeleton with props/types. EmptyState requires title; illustration accepts empty/search/error or ReactNode, plus description, action/secondaryAction, compact and className. FilterChips supports renderLink; the app determines href and navigation.
+Patterns include EmptyState, SectionCard, DataTableCard, ListToolbar, FilterChips, SectionTabs/resolveActiveTab and PageSkeleton with props/types. EmptyState requires title; illustration accepts empty/search/error or ReactNode, plus description, action/secondaryAction, compact and className. FilterChips supports renderLink; the app determines href and navigation. ListToolbar is the filter card placed above DataTableCard: optional `chips` (scrolls horizontally), `search` (`label`, `onSubmit` with the trimmed value), `filters` (popover content; the Filter button appears only when set), `activeFilters` (removable badges, counted on the Filter button), `onReset`, `summary` and `actions`. It holds no URL state; the app applies filters. DataTableCard hides its footer strip when the footer renders nothing.
 
 Hooks include useToast (mount Toaster in the tree) and usePersistedCollapsed; useTheme is exported from theme-toggle. `cn` combines clsx and tailwind-merge.
 

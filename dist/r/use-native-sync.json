@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-native-sync",
+  "files": [
+    {
+      "path": "src/hooks/use-native-sync.ts",
+      "content": "import { useLayoutEffect, type RefObject } from 'react'\n\n/**\n * Memberi tahu `onSync` setiap kali properti native (`value`/`checked`) ditulis dari\n * luar React (`register()`, `reset()`, dan `setValue()` react-hook-form) atau\n * form-nya di-reset. Penulisan seperti itu tidak memicu event DOM apa pun.\n */\nexport function useNativeSync<K extends 'value' | 'checked'>(\n  ref: RefObject<(HTMLElement & Record<K, unknown>) | null>,\n  key: K,\n  enabled: boolean,\n  onSync: () => void\n) {\n  useLayoutEffect(() => {\n    const el = ref.current\n    if (!enabled || !el) return\n    onSync()\n\n    // React memasang pelacak `value`/`checked` sendiri pada node input; pakai itu bila ada.\n    const own = Object.getOwnPropertyDescriptor(el, key)\n    const base = own ?? Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el), key)\n    if (!base?.get || !base.set) return\n    Object.defineProperty(el, key, {\n      configurable: true,\n      enumerable: base.enumerable,\n      get: () => base.get!.call(el),\n      set: (next) => {\n        base.set!.call(el, next)\n        onSync()\n      },\n    })\n\n    // Event `reset` terjadi sebelum nilai kembali ke default.\n    const form = (el as unknown as HTMLInputElement).form\n    const handleReset = () => queueMicrotask(onSync)\n    form?.addEventListener('reset', handleReset)\n    return () => {\n      form?.removeEventListener('reset', handleReset)\n      if (own) Object.defineProperty(el, key, own)\n      else delete (el as Partial<Record<K, unknown>>)[key]\n    }\n  }, [ref, key, enabled, onSync])\n}\n",
+      "type": "registry:hook",
+      "target": "@hooks/use-native-sync.ts"
+    }
+  ],
+  "type": "registry:hook"
+}

@@ -36,7 +36,10 @@ function matchKeywords(_value: string, search: string, keywords?: string[]) {
   return i === query.length ? 0.5 : 0
 }
 
-export interface ComboboxProps {
+export interface ComboboxProps extends Pick<
+  React.ComponentProps<'button'>,
+  'id' | 'aria-label' | 'aria-labelledby' | 'aria-describedby' | 'aria-invalid'
+> {
   options: ComboboxOption[]
   value?: string
   onChange?: (value: string) => void
@@ -73,6 +76,7 @@ export function Combobox({
   inputWrapperClassName,
   disabled = false,
   allowDeselect = true,
+  ...triggerProps
 }: ComboboxProps) {
   const [open, setOpen] = React.useState(false)
 
@@ -84,12 +88,13 @@ export function Combobox({
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <Button
+          {...triggerProps}
           variant="outline"
           role="combobox"
           aria-expanded={open}
           disabled={disabled}
           className={cn(
-            'w-full justify-between bg-background border-border text-foreground font-medium hover:bg-muted hover:border-border-strong transition-all shadow-sm',
+            'w-full justify-between bg-background border-border text-foreground font-medium hover:bg-muted hover:border-border-strong transition-[color,background-color,border-color,box-shadow] duration-fast ease-out shadow-sm',
             !actualValue && 'text-muted-foreground font-normal',
             className
           )}
@@ -102,7 +107,7 @@ export function Combobox({
           <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-[var(--radix-popover-trigger-width)] p-0 border-border shadow-lg animate-in fade-in zoom-in-95 duration-200">
+      <PopoverContent className="w-[var(--radix-popover-trigger-width)] p-0 border-border shadow-lg">
         <Command filter={matchKeywords} className={cn('bg-background', commandClassName)}>
           <CommandInput
             placeholder={searchPlaceholder}
