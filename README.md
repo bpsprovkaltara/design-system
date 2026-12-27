@@ -389,6 +389,7 @@ Reporting contact: filled in by the operator — not yet determined.
 | [docs/api.md](./docs/api.md) | API contract |
 | [docs/operations.md](./docs/operations.md) | Deployment and operations |
 | [docs/consumer-chrome.md](docs/consumer-chrome.md) | Shell boundaries, router links, and consumer-owned features |
+| [docs/form-containers.md](docs/form-containers.md) | Modal, drawer or kelola page for a form, and its size |
 | [ADR 0001](docs/adr/0001-record-architecture-decisions.md) | Recording architecture decisions |
 | [ADR 0002](docs/adr/0002-no-motion-js-dependency.md) | Motion without an additional JavaScript dependency |
 | [ADR 0003](docs/adr/0003-distribute-via-shadcn-registry.md) | Distribution through the shadcn registry, not an npm package |

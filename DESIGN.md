@@ -599,6 +599,8 @@ export function Contoh() {
 - **Data table**: `DataTable` supports `renderRowActions`, column sorting (`sortable`), and
   client-side pagination (`pageSize`). For full control, use the `Table` primitive.
 - **Form**: `Form` + `react-hook-form` + `zod` (optional peers; resolver via `@hookform/resolvers`).
+- **Form container and size**: choose modal, drawer or kelola page, and its width, by
+  [docs/form-containers.md](docs/form-containers.md).
 - **Workflow status**: `StatusBadge` variant `draft` | `pending` | `revised` | `approved`
   (besides the general variants `default`/`secondary`/`destructive`/`outline`). The component needs
   children as text — `<StatusBadge variant="approved">Disetujui</StatusBadge>`.
