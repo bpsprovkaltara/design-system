@@ -87,6 +87,7 @@ export function DateRangePicker({
           <Calendar
             mode="range"
             selected={actualRange}
+            defaultMonth={actualRange?.from}
             onSelect={handleSelect}
             autoFocus
             numberOfMonths={duaBulan ? 2 : 1}

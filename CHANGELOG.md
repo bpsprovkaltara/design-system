@@ -38,6 +38,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 
+- **`DatePicker`, `DateInput`, `DateRangePicker`**: kalender terbuka di bulan tanggal terpilih (untuk rentang, bulan tanggal mulai), bukan selalu di bulan berjalan.
 - **`Breadcrumb`, `Pagination`**: daftar tidak lagi mewarisi indentasi dan jarak antarbutir dari gaya dasar, sehingga butir sejajar. `PaginationLink` dengan `renderLink` kini meneruskan `aria-current="page"` untuk halaman aktif.
 - **`Switch` (teknis)**: keadaan mati kini abu-abu, tidak lagi sehijau keadaan menyala.
 - **`SheetTitle`**: jarak ke deskripsi tidak lagi berlebih.

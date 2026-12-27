@@ -70,6 +70,7 @@ export function DatePicker({
           <Calendar
             mode="single"
             selected={actualDate}
+            defaultMonth={actualDate}
             onSelect={handleSelect}
             autoFocus
             className="bg-background rounded-md"

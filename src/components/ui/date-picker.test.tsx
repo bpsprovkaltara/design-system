@@ -67,6 +67,12 @@ describe('DatePicker', () => {
     expect(grid).toBeInTheDocument()
   })
 
+  it('opens on the month of the selected date, not the current month', async () => {
+    render(<DatePicker date={new Date(2026, 2, 31)} onChange={vi.fn()} />)
+    await userEvent.click(screen.getByRole('button', { name: '31 Maret 2026' }))
+    expect(screen.getByRole('grid', { name: 'Maret 2026' })).toBeInTheDocument()
+  })
+
   it('calls onChange when a day button is clicked', async () => {
     const onChange = vi.fn()
     render(<DatePicker onChange={onChange} />)

@@ -32,6 +32,13 @@ describe('DateRangePicker', () => {
     expect(screen.getAllByRole('grid').length).toBeGreaterThan(0)
   })
 
+  it('opens on the month where the selected range starts', async () => {
+    const range = { from: new Date(2026, 2, 10), to: new Date(2026, 4, 9) }
+    render(<DateRangePicker range={range} onChange={vi.fn()} />)
+    await userEvent.click(screen.getByRole('button', { name: /10 Mar.*09 Mei 2026/ }))
+    expect(screen.getAllByRole('grid')[0]).toHaveAccessibleName('Maret 2026')
+  })
+
   it('is disabled when the disabled prop is set', () => {
     render(<DateRangePicker disabled />)
     expect(screen.getByRole('button')).toBeDisabled()
