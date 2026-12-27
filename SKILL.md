@@ -11,7 +11,9 @@ normatif; API aktual ada pada src/index.ts dan package exports.
 Untuk mock/prototype, salin asset yang relevan ke artefak yang dapat diperiksa.
 Untuk aplikasi produksi, ikuti kontrak konsumsi CSS/font, tipe/ekspor dan
 asChild/renderLink pada [guide](docs/guide.md) serta
-[consumer-chrome](docs/consumer-chrome.md). Prototype dashboard memakai contoh
+[consumer-chrome](docs/consumer-chrome.md). Untuk formulir, pilih modal, drawer,
+atau halaman kelola beserta ukurannya menurut
+[form-containers](docs/form-containers.md). Prototype dashboard memakai contoh
 data/peta/logo; jangan menjadikannya bukti produksi.
 
 Bila skill dipanggil tanpa target, klarifikasi kebutuhan produk dan scope

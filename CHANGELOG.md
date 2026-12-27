@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
+- **Standar wadah form**: `docs/form-containers.md` menetapkan kapan form dibuka di modal, drawer (`FormSheet`), atau halaman kelola, beserta empat ukuran baku menurut jumlah isian. Hanya dokumentasi; komponen tidak berubah.
 - **Varian tema `data-ds-theme`**: satu keluarga token dengan tiga varian. `internal` tetap default (tanpa atribut, tampilan tidak berubah). `teknis` untuk aplikasi data seperti Sigura: hitam dan hijau, kisi cetak biru pada kepala halaman, sudut siku, garis tipis sebagai pengganti bayangan, display Archivo, status bergaris, dan tabel lebih rapat; berlaku di mode terang dan gelap. `eksternal` disiapkan sebagai slot kosong yang untuk sementara mewarisi internal. Pasang atribut pada `<html>`. Halaman showcase baru: Foundations → Varian Tema dan Prototypes → Aplikasi Teknis. Uji kontras token kini juga memeriksa teknis terang dan gelap.
 - **`createMapStyle`, `mapPalette`**: peta dasar MapLibre yang pucat dan tanpa warna untuk aplikasi teknis, terang dan gelap, tanpa menambah dependensi (item registry `map-style`).
 - **Standar motion**: `tokens.css` (registry `bps-tokens`) kini mengimpor `tw-animate-css`, sehingga dialog, sheet, dropdown, popover, select, tooltip, toast, dan date picker beranimasi juga di aplikasi yang hanya menyalin token. Item `bps-tokens` dan setiap komponen yang memakai kelas tw-animate mencantumkan `tw-animate-css` sebagai dependency. Konsumen yang sudah mengimpor `tw-animate-css` sendiri bisa menghapus impor itu.

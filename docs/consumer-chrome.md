@@ -94,8 +94,8 @@ export function renderPaginationLink(props: PaginationLinkRenderProps) {
 }
 ```
 
-`FormSheet` width is set via `className` (`sm:max-w-[480px]`), not `style`
-on `html` or a `width` prop.
+`FormDialog` and `FormSheet` width is set via `className`, not `style` on `html`
+or a `width` prop. Use only the sizes in [form containers](form-containers.md).
 
 ## New application checklist
 
@@ -106,6 +106,7 @@ on `html` or a `width` prop.
 - [ ] Do not fork `SectionCard` / overlays / pagination / filter chips
 - [ ] Do not override `--navy-*` / `--amber-*` without a written decision
 - [ ] Do not add parallel overlay CSS (`t-modal`, `t-drawer`, `t-notif`, `t-tabs`)
+- [ ] Forms open in the container and size set by [form containers](form-containers.md)
 - [ ] Destructive confirmation uses `ConfirmDialog`, not dialog + inline colors
 - [ ] Topbar search uses `CommandSearch` (fetch stays in the app)
 - [ ] **In-page** tabs use `Tabs`; **sibling route** tabs use `SectionTabs`
