@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { ListToolbar } from './list-toolbar'
 
@@ -13,7 +13,47 @@ describe('ListToolbar', () => {
     expect(input).toHaveValue('ad')
     await user.clear(input)
     await user.type(input, '  budi  {Enter}')
-    expect(onSubmit).toHaveBeenCalledWith('budi')
+    expect(onSubmit).toHaveBeenCalledWith('budi', { live: false })
+  })
+
+  it('searches while typing after a pause, from two characters or when emptied', () => {
+    vi.useFakeTimers()
+    try {
+      const onSubmit = vi.fn()
+      render(<ListToolbar search={{ label: 'Cari', live: true, onSubmit }} />)
+      const type = (value: string) => {
+        fireEvent.change(screen.getByRole('searchbox'), { target: { value } })
+        act(() => vi.advanceTimersByTime(349))
+      }
+
+      type('b')
+      type('bu')
+      expect(onSubmit).not.toHaveBeenCalled()
+      type('bud')
+      act(() => vi.advanceTimersByTime(1))
+      expect(onSubmit.mock.calls).toEqual([['bud', { live: true }]])
+
+      type('')
+      act(() => vi.advanceTimersByTime(1))
+      expect(onSubmit).toHaveBeenLastCalledWith('', { live: true })
+      expect(onSubmit).toHaveBeenCalledTimes(2)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('follows an outside reset but never overwrites text being typed', async () => {
+    const user = userEvent.setup()
+    const search = { label: 'Cari', onSubmit: vi.fn() }
+    const { rerender } = render(<ListToolbar search={{ ...search, defaultValue: 'budi' }} />)
+    const input = screen.getByRole('searchbox')
+
+    rerender(<ListToolbar search={{ ...search, defaultValue: '' }} />)
+    expect(input).toHaveValue('')
+
+    await user.type(input, 'and')
+    rerender(<ListToolbar search={{ ...search, defaultValue: 'an' }} />)
+    expect(input).toHaveValue('and')
   })
 
   it('shows the Filter button only with filters and counts active filters', async () => {
