@@ -22,7 +22,10 @@ import {
 import { PageHeader } from '@/components/ui/page-header'
 import { Button } from '@/components/ui/button'
 import { SectionTabs } from '@/components/patterns/section-tabs'
-import { Plus } from 'lucide-react'
+import { AppSidebar, type AppSidebarNavGroup } from '@/components/ui/app-sidebar'
+import { SidebarAccount } from '@/components/ui/sidebar-account'
+import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
+import { ClipboardList, KeyRound, LayoutDashboard, Plus, TrendingUp, Users } from 'lucide-react'
 
 const SECTION_TAB_DEMO = [
   { href: '/pegawai', label: 'Daftar' },
@@ -34,13 +37,115 @@ const SECTION_TAB_DEMO = [
   },
 ]
 
+const SIDEBAR_DEMO: AppSidebarNavGroup[] = [
+  { items: [{ id: 'dashboard', label: 'Dashboard', icon: <LayoutDashboard /> }] },
+  {
+    title: 'Kepegawaian',
+    items: [{ id: 'pegawai', label: 'Pegawai', icon: <Users /> }],
+  },
+  {
+    title: 'Proses',
+    items: [
+      {
+        id: 'perencanaan',
+        label: 'Perencanaan',
+        icon: <ClipboardList />,
+        children: [
+          { id: 'kondisi', label: 'Kondisi Formasi' },
+          { id: 'formasi', label: 'Formasi & Penempatan' },
+          { id: 'rencana', label: 'Rencana & Proyeksi' },
+        ],
+      },
+      {
+        id: 'pangkat',
+        label: 'Kenaikan Pangkat',
+        icon: <TrendingUp />,
+        children: [
+          { id: 'pangkat-ringkasan', label: 'Ringkasan' },
+          { id: 'pangkat-usulan', label: 'Usulan KP' },
+        ],
+      },
+    ],
+  },
+]
+
+const ROLE_DEMO = [
+  { value: 'ADMIN', label: 'Admin' },
+  { value: 'KEPALA', label: 'Kepala' },
+  { value: 'PEGAWAI', label: 'Pegawai' },
+]
+
+function SidebarDemo({ collapsed = false }: { collapsed?: boolean }) {
+  const [activeId, setActiveId] = React.useState('formasi')
+  const [role, setRole] = React.useState('ADMIN')
+  return (
+    <AppSidebar
+      aria-label={collapsed ? 'Contoh sidebar ciut' : 'Contoh sidebar'}
+      groups={SIDEBAR_DEMO}
+      activeId={activeId}
+      onNavigate={(item) => setActiveId(item.id)}
+      collapsed={collapsed}
+      logo={<span className="text-sm font-semibold">Aplikasi</span>}
+      collapsedLogo={<span className="text-sm font-semibold">A</span>}
+      footer={
+        <SidebarAccount
+          name="Sari Contoh"
+          initials="SC"
+          collapsed={collapsed}
+          roles={ROLE_DEMO}
+          activeRole={role}
+          onRoleChange={async (next) => {
+            await new Promise((resolve) => setTimeout(resolve, 600))
+            setRole(next)
+          }}
+          menuItems={
+            <DropdownMenuItem>
+              <KeyRound aria-hidden />
+              Ganti kata sandi
+            </DropdownMenuItem>
+          }
+          signOutHref="#keluar"
+        />
+      }
+    />
+  )
+}
+
 export function NavigationPage() {
   return (
     <div className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-500">
       <SectionHeader
         title="Navigation"
-        description="Komponen orientasi pengguna dalam aplikasi: breadcrumb, pagination, page header, dan tab berbasis rute."
+        description="Komponen orientasi pengguna dalam aplikasi: sidebar, breadcrumb, pagination, page header, dan tab berbasis rute."
       />
+
+      <ShowcaseSection title="Sidebar dan menu akun">
+        <p className="text-sm text-content-secondary">
+          Submenu satu tingkat, ditandai garis dari ikon induk ke tiap anak. Ganti peran, tautan
+          akun, dan Keluar berada di satu menu pada kartu akun, sama di rail lebar maupun ciut.
+        </p>
+        <div
+          data-demo="sidebar"
+          className="flex h-[36rem] gap-6 overflow-x-auto rounded-lg border bg-card p-6"
+        >
+          <SidebarDemo />
+          <SidebarDemo collapsed />
+        </div>
+        <CodeBlock>{`<AppShell
+  groups={groups} // item dengan children menjadi induk submenu
+  activeId={activeId}
+  sidebarFooter={
+    <SidebarAccount
+      name={user.name}
+      roles={user.roles} // pilihan peran hanya muncul bila lebih dari satu
+      activeRole={user.activeRole}
+      onRoleChange={switchRole} // termasuk navigasi ke beranda peran
+      signOutHref="/auth/sso/logout"
+      collapsed={collapsed}
+    />
+  }
+/>`}</CodeBlock>
+      </ShowcaseSection>
 
       <ShowcaseSection title="SectionTabs">
         <div className="rounded-lg border bg-card p-8 space-y-4">

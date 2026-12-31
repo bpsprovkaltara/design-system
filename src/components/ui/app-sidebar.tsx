@@ -152,6 +152,38 @@ function ActiveBar() {
   )
 }
 
+/**
+ * Garis dari induk ke satu anak: batang tegak dengan siku melengkung ke baris
+ * anak. Digambar per anak supaya batang berhenti tepat di anak terakhir. Ruas
+ * dari induk sampai anak aktif memakai warna aktif.
+ */
+function Branch({ last, onPath, target }: { last: boolean; onPath: boolean; target: boolean }) {
+  return (
+    <>
+      {last ? null : (
+        <span
+          aria-hidden
+          className={cn(
+            'pointer-events-none absolute bottom-0 left-5 top-0 border-l',
+            onPath && !target ? 'border-sidebar-active' : 'border-sidebar-muted/50'
+          )}
+        />
+      )}
+      <span
+        aria-hidden
+        data-slot="app-sidebar-branch"
+        data-active={target || undefined}
+        className={cn(
+          'pointer-events-none absolute left-5 top-0 h-[calc(50%+1px)] w-2.5 rounded-bl-lg border-b border-l',
+          target ? 'border-sidebar-active' : 'border-sidebar-muted/50',
+          // Di atas anak aktif, tepi kiri siku ikut menjadi bagian jalur aktif.
+          onPath && !target && 'border-l-sidebar-active'
+        )}
+      />
+    </>
+  )
+}
+
 export function AppSidebar({
   groups,
   activeId,
@@ -194,14 +226,14 @@ export function AppSidebar({
     const itemClass = cn(
       ITEM_BASE,
       nested ? 'py-2' : 'py-2.5',
-      collapsed ? 'justify-center px-0' : 'justify-start px-3',
+      collapsed ? 'justify-center px-0' : nested ? 'justify-start px-2.5' : 'justify-start px-3',
       isActive ? ITEM_ACTIVE : ITEM_IDLE,
       item.disabled && 'pointer-events-none opacity-50'
     )
 
     const content = (
       <>
-        {isActive ? <ActiveBar /> : null}
+        {isActive && !nested ? <ActiveBar /> : null}
         {item.icon && !nested ? (
           <span className="flex size-[18px] shrink-0 items-center justify-center [&>svg]:size-[18px]">
             {item.icon}
@@ -274,7 +306,8 @@ export function AppSidebar({
   }
 
   function renderParent(item: AppSidebarNavItem, children: AppSidebarNavItem[]) {
-    const holdsActive = children.some((child) => child.id === activeId)
+    const activeIndex = children.findIndex((child) => child.id === activeId)
+    const holdsActive = activeIndex !== -1
     const icon = item.icon ? (
       <span className="flex size-[18px] shrink-0 items-center justify-center [&>svg]:size-[18px]">
         {item.icon}
@@ -341,14 +374,21 @@ export function AppSidebar({
             )}
           />
         </button>
-        {/* Garis panduan kiri sejajar tengah ikon induk menandai tingkat anak. */}
+        {/* Batang sejajar tengah ikon induk; label anak sejajar label induk. */}
         <ul
           id={listId}
           hidden={!open}
-          className="m-0 ml-[1.3rem] mt-0.5 list-none space-y-0.5 border-l border-sidebar-border p-0 pl-2 animate-in fade-in-0 slide-in-from-top-1 duration-base ease-out"
+          className="m-0 list-none p-0 animate-in fade-in-0 slide-in-from-top-1 duration-base ease-out"
         >
-          {children.map((child) => (
-            <li key={child.id}>{renderLeaf(child, true)}</li>
+          {children.map((child, index) => (
+            <li key={child.id} className="relative m-0 pl-8 pt-0.5">
+              <Branch
+                last={index === children.length - 1}
+                onPath={index <= activeIndex}
+                target={index === activeIndex}
+              />
+              {renderLeaf(child, true)}
+            </li>
           ))}
         </ul>
       </>
