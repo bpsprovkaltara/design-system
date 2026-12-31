@@ -219,9 +219,9 @@ need the raw HSL components.
 One family, three variants, chosen with the `data-ds-theme` attribute on
 `<html>` or any wrapper. `internal` is the default (no attribute).
 `teknis` is for data and technical-support apps such as Sigura.
-`eksternal` (public service) is a reserved slot that currently inherits
-`internal`. Variants override part of layers 2 and 3 only; components and the
-API do not change, and `.dark` combines with any variant. See the
+`eksternal` is for public service apps such as SEBATIK and is light only.
+Variants override part of layers 2 and 3 only; components and the
+API do not change, and `.dark` combines with `internal` and `teknis`. See the
 **Foundations → Varian Tema** showcase page and DESIGN.md.
 
 ```html
