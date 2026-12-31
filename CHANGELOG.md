@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
+- **Standar wadah form**: `docs/form-containers.md` menetapkan kapan form dibuka di modal, drawer (`FormSheet`), atau halaman kelola, beserta empat ukuran baku menurut jumlah isian. Hanya dokumentasi; komponen tidak berubah.
 - **Varian tema `data-ds-theme`**: satu keluarga token dengan tiga varian. `internal` tetap default (tanpa atribut, tampilan tidak berubah). `teknis` untuk aplikasi data seperti Sigura: hitam dan hijau, kisi cetak biru pada kepala halaman, sudut siku, garis tipis sebagai pengganti bayangan, display Archivo, status bergaris, dan tabel lebih rapat; berlaku di mode terang dan gelap. `eksternal` untuk layanan publik seperti SEBATIK: biru BPS, pita kepala halaman, kanvas sejuk, kontrol 44px, skala peta biru, hanya mode terang. Pasang atribut pada `<html>`. Halaman showcase baru: Foundations → Varian Tema dan Prototypes → Aplikasi Teknis. Uji kontras token kini juga memeriksa teknis terang dan gelap serta eksternal.
 - **`createMapStyle`, `mapPalette`**: peta dasar MapLibre yang pucat dan tanpa warna untuk aplikasi teknis, terang dan gelap, tanpa menambah dependensi (item registry `map-style`).
 - **Standar motion**: `tokens.css` (registry `bps-tokens`) kini mengimpor `tw-animate-css`, sehingga dialog, sheet, dropdown, popover, select, tooltip, toast, dan date picker beranimasi juga di aplikasi yang hanya menyalin token. Item `bps-tokens` dan setiap komponen yang memakai kelas tw-animate mencantumkan `tw-animate-css` sebagai dependency. Konsumen yang sudah mengimpor `tw-animate-css` sendiri bisa menghapus impor itu.
@@ -37,6 +38,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 
+- **`DatePicker`, `DateInput`, `DateRangePicker`**: kalender terbuka di bulan tanggal terpilih (untuk rentang, bulan tanggal mulai), bukan selalu di bulan berjalan.
 - **`Breadcrumb`, `Pagination`**: daftar tidak lagi mewarisi indentasi dan jarak antarbutir dari gaya dasar, sehingga butir sejajar. `PaginationLink` dengan `renderLink` kini meneruskan `aria-current="page"` untuk halaman aktif.
 - **`Switch` (teknis)**: keadaan mati kini abu-abu, tidak lagi sehijau keadaan menyala.
 - **`SheetTitle`**: jarak ke deskripsi tidak lagi berlebih.
