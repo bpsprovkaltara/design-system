@@ -35,10 +35,10 @@ export default defineConfig({
       ],
       // Ratchet (TESTING.md §5a): floor dari baseline di docs/testing.md; hanya boleh naik.
       thresholds: {
-        statements: 67,
-        branches: 74,
-        functions: 62,
-        lines: 68,
+        statements: 88,
+        branches: 84,
+        functions: 86,
+        lines: 89,
       },
     },
   },

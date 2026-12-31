@@ -27,20 +27,20 @@ The repository uses browser and Docker lanes. The Docker lane builds the showcas
 
 ## CI
 
-The `quality` job runs typecheck, lint, the `"use client"` directive check, `test:coverage`, library build and showcase build. The `security` job runs `bun audit --audit-level=critical`, gitleaks on the PR range or push HEAD, and zizmor on workflows. A historical audit snapshot from 2026-11-03 is tracked in [#35](https://github.com/bpsprovkaltara/design-system/issues/35); verify the current dependency state before relying on it. `release.yml` publishes to GitHub Packages; its retirement is described in ADR 0003.
+The `quality` job runs typecheck, lint, the `"use client"` directive check, `test:coverage`, library build and showcase build. The `security` job runs `bun audit --audit-level=high`, gitleaks on the PR range or push HEAD, and zizmor on workflows. `release.yml` publishes to GitHub Packages; its retirement is described in ADR 0003.
 
 ## Coverage
 
 The V8 provider measures shipped source roots listed in `vitest.config.ts`: UI and pattern components, hooks, lib, `src/index.ts`, `src/utils.ts`, and `src/tailwind-preset.ts`. Showcase files are excluded and checked through `bun run build`. The config documents exclusions; review the list when package exports or the registry change.
 
-| Metric | Baseline on 2026-11-03 | Threshold | Follow-up |
-|---|---:|---:|---|
-| Lines | 68.48% | 68% | [#34](https://github.com/bpsprovkaltara/design-system/issues/34) |
-| Functions | 62.47% | 62% | [#34](https://github.com/bpsprovkaltara/design-system/issues/34) |
-| Branches | 74.56% | 74% | [#34](https://github.com/bpsprovkaltara/design-system/issues/34) |
-| Statements | 67.89% | 67% | [#34](https://github.com/bpsprovkaltara/design-system/issues/34) |
+| Metric | Baseline on 2026-11-03 | Measured on 2026-12-31 | Threshold |
+|---|---:|---:|---:|
+| Lines | 68.48% | 89.54% | 89% |
+| Functions | 62.47% | 86.37% | 86% |
+| Branches | 74.56% | 84.63% | 84% |
+| Statements | 67.89% | 88.65% | 88% |
 
-The historical baseline was identical across three Node 22 and three Node 24 runs, each with 232 passing tests. Thresholds are floored baseline values and should only increase. Older thresholds counted only `src/components/**`, including showcase, and were not run in CI.
+The historical baseline was identical across three Node 22 and three Node 24 runs, each with 232 passing tests. Thresholds are the floored values of the latest measurement and should only increase. Older thresholds counted only `src/components/**`, including showcase, and were not run in CI.
 
 ## Test lint rules
 

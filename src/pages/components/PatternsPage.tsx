@@ -1,5 +1,5 @@
 import React from 'react'
-import { LogOut, Users } from 'lucide-react'
+import { Users } from 'lucide-react'
 import { SectionHeader, ShowcaseSection } from '@/components/showcase/SectionHeader'
 import { CodeBlock } from '@/components/showcase/CodeBlock'
 import { Button } from '@/components/ui/button'
@@ -23,42 +23,20 @@ export function PatternsPage() {
           <div className="rounded-lg bg-sidebar p-4 text-sidebar-foreground">
             <SidebarAccount
               name="Ahmad Fauzi"
-              roleLabel="Admin"
+              roleLabel="Statistisi Ahli Muda"
               initials="AF"
-              actions={
-                <button
-                  type="button"
-                  aria-label="Keluar"
-                  className="flex size-8 items-center justify-center rounded-lg text-sidebar-muted hover:bg-white/10 hover:text-white"
-                >
-                  <LogOut className="size-4" aria-hidden="true" />
-                </button>
-              }
+              signOutHref="#keluar"
             />
           </div>
           <div className="flex justify-center rounded-lg bg-sidebar p-4 text-sidebar-foreground">
-            <SidebarAccount
-              name="Ahmad Fauzi"
-              roleLabel="Admin"
-              initials="AF"
-              collapsed
-              collapsedActions={
-                <button
-                  type="button"
-                  aria-label="Keluar"
-                  className="flex size-8 items-center justify-center rounded-lg text-sidebar-muted hover:bg-white/10 hover:text-white"
-                >
-                  <LogOut className="size-4" aria-hidden="true" />
-                </button>
-              }
-            />
+            <SidebarAccount name="Ahmad Fauzi" initials="AF" collapsed signOutHref="#keluar" />
           </div>
         </div>
-        <CodeBlock>{`<SidebarAccount
+        <CodeBlock>{`// Aplikasi berperan tunggal. Contoh dengan ganti peran: halaman Navigation.
+<SidebarAccount
   name="Ahmad Fauzi"
-  roleLabel="Admin"
-  initials="AF"
-  actions={<button type="submit" aria-label="Keluar">…</button>}
+  roleLabel="Statistisi Ahli Muda"
+  signOutHref="/auth/sso/logout"
 />`}</CodeBlock>
       </ShowcaseSection>
 

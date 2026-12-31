@@ -157,6 +157,18 @@ describe('AppSidebar nested items', () => {
     expect(screen.queryByRole('link', { name: 'Ringkasan KP' })).toBeNull()
   })
 
+  it('draws a branch to every child and highlights only the active one', () => {
+    const { container } = render(<AppSidebar groups={nestedGroups} activeId="plan-map" />)
+    const list = screen.getByRole('link', { name: 'Peta Jabatan' }).closest('ul') as HTMLElement
+    const branches = list.querySelectorAll('[data-slot="app-sidebar-branch"]')
+    expect([...branches].map((branch) => branch.hasAttribute('data-active'))).toEqual([false, true])
+    branches.forEach((branch) => expect(branch).toHaveAttribute('aria-hidden', 'true'))
+    // Induk tanpa anak aktif tidak punya jalur aktif.
+    expect(
+      container.querySelectorAll('[data-slot="app-sidebar-branch"][data-active]')
+    ).toHaveLength(1)
+  })
+
   it('toggles a parent with the keyboard and points aria-controls at its list', async () => {
     const user = userEvent.setup()
     render(<AppSidebar groups={nestedGroups} activeId="home" />)

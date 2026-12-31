@@ -246,7 +246,7 @@ export type { NotificationPopoverProps } from '@/components/ui/notification-popo
 export { CommandSearch } from '@/components/ui/command-search'
 export type { CommandSearchProps } from '@/components/ui/command-search'
 export { SidebarAccount } from '@/components/ui/sidebar-account'
-export type { SidebarAccountProps } from '@/components/ui/sidebar-account'
+export type { SidebarAccountProps, SidebarAccountRole } from '@/components/ui/sidebar-account'
 export { BulkActionBar } from '@/components/ui/bulk-action-bar'
 export type { BulkActionBarProps, BulkAction } from '@/components/ui/bulk-action-bar'
 export { DataStatePanel } from '@/components/ui/data-state-panel'

@@ -22,7 +22,8 @@ forcing app domain into the package.
 | Sibling-route tabs (not Radix Tabs) | `SectionTabs`, `resolveActiveTab` | 4.8.0 |
 | Notification bell (UI only) | `NotificationPopover` | 4.8.0 |
 | Topbar search (panel + ⌘K) | `CommandSearch` (+ `CommandGroup`/`CommandItem`) | 4.8.0 |
-| Sidebar account footer | `SidebarAccount` | 4.8.0 |
+| Sidebar account menu: role switch, account links, sign-out | `SidebarAccount` (`roles`, `onRoleChange`, `menuItems`, `signOutHref`) | 4.8.0 / menu unreleased |
+| Nested menu with branch lines | `AppSidebar` items with `children` (one level) | unreleased |
 | Persist sidebar collapse | `usePersistedCollapsed` | 4.8.0 |
 | Command palette / search building blocks | `Command` (`inline` \| `dialog`), `CommandDialog`, `Kbd` | 4.7.0 |
 
@@ -34,7 +35,9 @@ unless you assemble your own rail without `AppShell`.
 
 - Logo, `nav` groups, RBAC, `renderLink` to framework router (Next.js `Link`).
 - `collapsed` persistence in `localStorage` (simple pattern; may be copied).
-- Account footer / role switch / sign-out — auth data and actions belong to the app.
+- Role switch and sign-out **logic** — session data, authorization and the role's home route belong to
+  the app; the menu itself is `SidebarAccount`. Do not build another role switcher. `onRoleChange`
+  must also navigate to the new role's home. Apps with a single role omit `roles`.
 - Notification bell & global search — **fetch, DTO, authorization** belong to the app;
   the DS provides the shell (`NotificationPopover`, `CommandSearch`) + primitives
   (`CommandGroup`, `Badge`, …).
@@ -102,6 +105,8 @@ or a `width` prop. Use only the sizes in [form containers](form-containers.md).
 - [ ] Tailwind4: `tokens.css` + `@source` to `dist`; non-Tailwind: `styles.css` once
 - [ ] Production fonts self-hosted; `fonts.css` CDN opt-in only
 - [ ] `AppShell` + `usePersistedCollapsed`; do not assemble your own sidebar toggle
+- [ ] Account footer uses the `SidebarAccount` menu; every nav group has a `title` (except a lone first group)
+- [ ] If a nav item has `children`, the app's active-item lookup also searches the children
 - [ ] Link adapter file (`presentation/lib/ds-link.tsx` or equivalent) exists before the first list page
 - [ ] Do not fork `SectionCard` / overlays / pagination / filter chips
 - [ ] Do not override `--navy-*` / `--amber-*` without a written decision
