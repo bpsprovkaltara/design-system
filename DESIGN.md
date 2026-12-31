@@ -219,7 +219,7 @@ The consumer palette is the light-mode semantic tokens. The frontmatter is alrea
 
 ### Secondary
 
-- **Accent amber** (hsl(35 93% 54%)): `brand-accent`. Second accent, warning data, and the economy chart series.
+- **Accent amber** (hsl(35 93% 54%)): `brand-accent`. Second accent, warning data, the economy chart series, and the active sidebar item and collapse toggle (`sidebar-active`).
 - **Amber text** (hsl(28 87% 35%)): `content-accent`. Amber text with sufficient contrast; do not use amber-500 for small text on a light canvas.
 - **Text on amber** (hsl(218 70% 8%)): `brand-accent-fg`.
 

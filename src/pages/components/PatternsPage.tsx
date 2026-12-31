@@ -147,6 +147,30 @@ export function PatternsPage() {
 />`}</CodeBlock>
       </ShowcaseSection>
 
+      <ShowcaseSection title="FilterChips berjumlah (cakupan daftar)">
+        <p className="mb-4 text-sm text-muted-foreground">
+          Pengganti deretan kartu angka di atas tabel: satu baris pilihan di slot{' '}
+          <code className="text-xs">chips</code> ListToolbar. Setiap angka harus sama dengan jumlah
+          baris tabel saat cakupannya dipilih.
+        </p>
+        <CountedScopeDemo />
+        <CodeBlock>{`<ListToolbar
+  chips={
+    <FilterChips
+      label="Cakupan tiket"
+      className="flex-nowrap"
+      items={[
+        { label: "Terbuka", count: stats?.terbuka ?? null, active: scope === "terbuka", onSelect: () => setScope("terbuka") },
+        { label: "Baru", tone: "var(--feedback-info)", count: stats?.baru ?? null, active: scope === "baru", onSelect: () => setScope("baru") },
+      ]}
+    />
+  }
+  search={…}
+/>
+
+// count: null = sedang dimuat ("–"). Cakupan di URL: ganti onSelect dengan href.`}</CodeBlock>
+      </ShowcaseSection>
+
       <ShowcaseSection title="PageSkeleton">
         <div className="grid gap-8 lg:grid-cols-2">
           <div>
@@ -167,6 +191,42 @@ export function PatternsPage() {
 <PageSkeleton variant="detail" />`}</CodeBlock>
       </ShowcaseSection>
     </div>
+  )
+}
+
+const SCOPES = [
+  { label: 'Terbuka', count: 1240 },
+  { label: 'Baru', count: 5, tone: 'var(--feedback-info)' },
+  { label: 'Diproses', count: 4, tone: 'var(--feedback-warning)' },
+  { label: 'Belum ditugaskan', count: 5 },
+  { label: 'Selesai', count: 2, tone: 'var(--feedback-success)' },
+  { label: 'Ditutup', count: 0, tone: 'var(--content-tertiary)' },
+]
+
+function CountedScopeDemo() {
+  const [scope, setScope] = React.useState('Terbuka')
+  const [loading, setLoading] = React.useState(false)
+  return (
+    <ListToolbar
+      chips={
+        <FilterChips
+          label="Cakupan tiket"
+          className="flex-nowrap"
+          items={SCOPES.map((item) => ({
+            ...item,
+            count: loading ? null : item.count,
+            active: item.label === scope,
+            onSelect: () => setScope(item.label),
+          }))}
+        />
+      }
+      search={{ label: 'Cari tiket', placeholder: 'Cari nomor / judul…', onSubmit: () => {} }}
+      actions={
+        <Button size="sm" variant="outline" onClick={() => setLoading((value) => !value)}>
+          {loading ? 'Tampilkan jumlah' : 'Simulasikan memuat'}
+        </Button>
+      }
+    />
   )
 }
 

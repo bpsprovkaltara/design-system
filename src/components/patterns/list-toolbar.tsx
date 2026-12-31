@@ -140,10 +140,13 @@ export function ListToolbar({
   return (
     <Card variant="surface" className="space-y-3 p-4 sm:px-5">
       {chips ? (
-        // Pudar di tepi kanan menandakan masih ada chip; pr-6 menjaga chip
-        // terakhir tetap utuh bila tidak ada yang tersembunyi.
-        <div className="overflow-x-auto pr-6 [mask-image:linear-gradient(to_right,black_calc(100%-24px),transparent)] [scrollbar-width:none]">
-          {chips}
+        // Pudar di tepi kanan menandakan masih ada chip; pr-7 menjaga chip
+        // terakhir tetap utuh bila tidak ada yang tersembunyi. -m-1/p-1 memberi
+        // ruang cincin fokus; pembungkus luar menerima jarak antarbaris Card.
+        <div>
+          <div className="-m-1 overflow-x-auto p-1 pr-7 [mask-image:linear-gradient(to_right,black_calc(100%-24px),transparent)] [scrollbar-width:none]">
+            {chips}
+          </div>
         </div>
       ) : null}
       {search || filters || actions ? (

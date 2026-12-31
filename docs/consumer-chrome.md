@@ -12,6 +12,8 @@ forcing app domain into the package.
 | Card with header (icon, actions, summary) | `SectionCard` | 4.7.0 |
 | Table list card + pagination footer | `DataTableCard` | 4.7.0 |
 | Link-based filter chips | `FilterChips` (+ `LinkButton` variant `nav`) | 4.7.0 |
+| Counted list scope (“Terbuka 14 · Baru 5”) in the toolbar | `FilterChips` items with `count`, `tone`, `onSelect`, in `ListToolbar` `chips` | unreleased |
+| Amber active marker and sidebar toggle | `--sidebar-active` default; override only for a different app accent | unreleased |
 | Page skeleton `table` / `cards` / `detail` | `PageSkeleton` | 4.7.0 |
 | KPI with accent | `KpiCard` + `accent` | 4.7.0 |
 | Tooltip on badge | `BadgeTooltip` | 4.7.0 |

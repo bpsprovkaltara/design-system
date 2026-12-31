@@ -607,7 +607,7 @@
   --sidebar-bg:           var(--navy-950);
   --sidebar-foreground:   0 0% 100%;
   --sidebar-muted:        var(--navy-400);
-  --sidebar-active:       196 100% 50%;
+  --sidebar-active:       var(--brand-accent);
   --sidebar-hover:        var(--navy-800);
   --sidebar-ring:         var(--amber-500);
   /* Hairline untuk permukaan gelap. --border milik light theme (warm terang)
@@ -719,7 +719,7 @@
   --sidebar-bg:          218 78%  5%;
   --sidebar-foreground:  0 0% 100%;
   --sidebar-muted:       var(--navy-400);
-  --sidebar-active:      196 100% 55%;
+  --sidebar-active:      var(--brand-accent);
   --sidebar-hover:       var(--navy-900);
   --sidebar-ring:        var(--amber-400);
   --sidebar-border:      var(--navy-900);
