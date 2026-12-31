@@ -277,13 +277,13 @@ The shadcn aliases physically live in the semantic block. background → surface
 
 ### Theme variants
 
-One family, three variants, selected with `data-ds-theme` on `<html>` or a wrapper. Everything above describes `internal`, the default (no attribute). Variants override part of layer B and the layer C aliases in `tokens.css`; the primitive scales, components and API stay the same, and `.dark` combines with every variant.
+One family, three variants, selected with `data-ds-theme` on `<html>` or a wrapper. Everything above describes `internal`, the default (no attribute). Variants override part of layer B and the layer C aliases in `tokens.css`; the primitive scales, components and API stay the same, and `.dark` combines with `internal` and `teknis`.
 
 | Variant | For | Status |
 |---|---|---|
 | `internal` | Staff and administrative apps (Kinara, Suaraku, Menara) | Default |
 | `teknis` | Data and technical-support apps (Sigura) | Available, light and dark |
-| `eksternal` | Public service apps | Reserved slot; inherits `internal` until its direction is decided |
+| `eksternal` | Public service apps (SEBATIK) | Available, light only |
 
 **Teknis** ("cetak biru") is a green-black technical drawing: a pale canvas, thin rules, square corners and one lime highlight. Put the attribute on `<html>`, because dialogs, popovers and toasts render in `<body>`.
 
@@ -299,7 +299,17 @@ One family, three variants, selected with `data-ds-theme` on `<html>` or a wrapp
 - **Tables.** Dense (36px header, 6px cell padding block) with tabular numbers.
 - **Maps.** Use `createMapStyle({ dark })`: a pale, colourless base so only data carries colour, with `mapPalette(dark).status` for points. Do not use grid-cell or relief maps as the default; fine repeating patterns tire the eyes.
 
-**The Variant Alias Rule.** A variant block must restate every alias it depends on (`--background`, `--card`, `--radius`, `--shadow-*`, sidebar tokens), because `var()` in a custom property resolves where it is declared. Every token the light variant block overrides must also be overridden in its dark block. `src/tokens.contrast.test.ts` checks both teknis modes.
+**Eksternal** ("portal statistik") joins the internal system with SEBATIK's public portal style. It has no dark mode: the block restates every token `.dark` changes, so it stays light inside a dark page.
+
+- **Blue acts.** `hsl(202 87% 29%)` for buttons, links and focus. `PageHeader` becomes a blue band (`--brand-band`), with an amber primary action.
+- **Navy reads.** Text and sidebar keep the internal navy, which ties the variants together.
+- **Amber selects.** Only the active item, the selected map area and the main action on the band. Never a data value.
+- **Canvas.** Cool grey `hsl(210 22% 96%)`, white cards, radius 8px for controls and 12px for cards.
+- **Touch.** Default-size buttons, inputs, selects and toggles are 44px high with 16px input text. `sm` and `xs` keep their size; use them only in dense staff views.
+- **Type.** IBM Plex Sans throughout, no Fraunces.
+- **Maps.** `--map-tier-1` to `--map-tier-5` run light to dark BPS blue. `--map-tier-0` is missing data; label it, and never show missing as zero.
+
+**The Variant Alias Rule.** A variant block must restate every alias it depends on (`--background`, `--card`, `--radius`, `--shadow-*`, sidebar tokens), because `var()` in a custom property resolves where it is declared. Every token the light variant block overrides must also be overridden in its dark block. `src/tokens.contrast.test.ts` checks both teknis modes and eksternal.
 
 ## Typography
 
