@@ -26,7 +26,7 @@ Tiga jenjang. Jenjang bawah hanya boleh mengubah yang diizinkan jenjang di atasn
 | 2. Varian | Karakter jenis aplikasi: `internal`, `teknis`, `eksternal` | `tokens.css` |
 | 3. Identitas aplikasi | Ciri satu aplikasi | Repo aplikasi |
 
-**Identitas aplikasi** boleh mengatur: logo dan wordmark, satu warna aksen (`--sidebar-active`), halaman depan dan login, ilustrasi, visual khas domain (mis. peta kursi Menara, kanban Kinara), dan isi menu. Identitas tidak boleh mengubah struktur, perilaku, atau warna status komponen bersama.
+**Identitas aplikasi** boleh mengatur: logo dan wordmark, satu warna aksen (`--sidebar-active`, bawaan amber dari `--brand-accent`), halaman depan dan login, ilustrasi, visual khas domain (mis. peta kursi Menara, kanban Kinara), dan isi menu. Identitas tidak boleh mengubah struktur, perilaku, atau warna status komponen bersama.
 
 Komponen dengan satu standar lintas aplikasi:
 
@@ -35,7 +35,7 @@ Komponen dengan satu standar lintas aplikasi:
 | 1 | Kerangka | `AppShell`, `usePersistedCollapsed`; setiap grup menu berjudul | Logo, aksen, isi menu |
 | 1 | Akun dan peran | `SidebarAccount`: ganti peran, tautan akun, dan Keluar dalam satu menu; setelah berganti, pengguna mendarat di beranda peran itu | Keterangan di bawah nama |
 | 1 | Submenu | `children` pada `AppSidebar`, satu tingkat, hanya untuk modul dengan minimal dua halaman setara | Ada atau tidaknya submenu |
-| 1 | Tabel daftar | `ListToolbar` → `DataTableCard` → `Table` → `TablePagination`, dengan `TableEmpty` | Kolom, kepadatan, aksi baris |
+| 1 | Tabel daftar | `ListToolbar` → `DataTableCard` → `Table` → `TablePagination`, dengan `TableEmpty`; cakupan berjumlah memakai `FilterChips` di slot `chips`, bukan kartu angka | Kolom, kepadatan, aksi baris |
 | 2 | Status | `StatusBadge`; arti warna sama di semua aplikasi | Label domain |
 | 2 | Keadaan halaman | `PageSkeleton`, `EmptyState`, `DataStatePanel` | Ilustrasi dan kalimat |
 | 2 | Form dan konfirmasi | [Wadah form](../form-containers.md), `FormError`, `ConfirmDialog` | Isian |

@@ -68,6 +68,8 @@ const pairs = [
     [...surfaces, `feedback-${name}-bg`].map((surface) => [`feedback-${name}`, surface])
   ),
   ...fills.map((name) => [`${name}-foreground`, name]),
+  // Ikon tombol buka-tutup AppShell; rasio yang sama berlaku untuk penanda aktif di atas sidebar.
+  ['sidebar-bg', 'sidebar-active'],
 ]
 
 describe.each(Object.entries(themes))('kontras token %s', (_theme, tokens) => {

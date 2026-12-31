@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
+- **`FilterChips`**: chip berjumlah untuk cakupan daftar di slot `chips` `ListToolbar`. Tiap item boleh membawa `count` (format id-ID; `null` tampil "–" selama dimuat) dan titik warna `tone` (format token HSL, sama seperti `StatusBadge`), serta boleh berupa tombol lewat `onSelect` (`aria-pressed`) selain tautan `href`. Deret berjumlah atau bertombol memakai varian `ghost` dan jarak lebih rapat; deret `href` tanpa jumlah dan `renderLink` tidak berubah. Tipe baru `FilterChipButtonItem` diekspor dari barrel.
 - **`ListToolbar`**: `search.live` untuk mencari sambil mengetik (jeda 350 ms, minimal dua karakter atau dikosongkan). `onSubmit` kini juga menerima `{ live }`, dan kotak cari mengikuti `defaultValue` yang berubah dari luar, misalnya setelah Reset. Tanpa `live`, pencarian tetap dikirim lewat Enter.
 - **`SidebarAccount`**: menu akun standar lewat `roles`, `activeRole`, `onRoleChange`, `menuItems`, dan `signOutHref`. Ganti peran, tautan akun, dan Keluar berada di satu menu pada kartu akun, sama di rail lebar, rail ciut, dan sheet mobile. Pilihan peran hanya muncul bila lebih dari satu. Selama peran diganti kartu terkunci tanpa kehilangan fokus, dan kegagalan diumumkan. `leading`, `actions`, dan `collapsedActions` tetap berlaku.
 - **Standar wadah form**: `docs/form-containers.md` menetapkan kapan form dibuka di modal, drawer (`FormSheet`), atau halaman kelola, beserta empat ukuran baku menurut jumlah isian. Hanya dokumentasi; komponen tidak berubah.
@@ -27,6 +28,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **`--sidebar-active`**: bawaan varian `internal` kini amber (`var(--brand-accent)`), sebelumnya biru muda, di mode terang dan gelap. Berlaku untuk penanda menu aktif, jalur submenu, cincin avatar akun, dan tombol buka-tutup `AppShell`. Aplikasi yang menimpa token ini menjadi amber bisa menghapus penimpaannya. Varian `teknis` dan `eksternal` tidak berubah.
 - **`AppSidebar`**: submenu digambar dengan garis bersiku dari ikon induk ke tiap anak, dan jalur ke anak aktif memakai warna aktif (menggantikan garis panduan lurus dan bilah penanda pada anak). Label anak sejajar label induk.
 - **Motion komponen**: `Button` memberi umpan balik tekan (`active:scale-[0.98]`) dan mentransisikan properti eksplisit, bukan `transition-all`. `Sheet` masuk 320ms dan keluar 200ms dengan ease-out (sebelumnya 500/300ms ease-in-out). `Dialog`, `Popover`, `DropdownMenu`, `Select`, dan `Toast` masuk 200ms dan keluar 120ms. Indikator `Checkbox` dan `RadioGroup` memudar dan membesar saat dicentang. Panel `Tabs` yang baru aktif memudar masuk. `AppSidebar`: lebar 320ms, submenu dan penanda aktif memudar masuk, chevron berputar. Panel `CommandSearch`, `BulkActionBar`, dan `DataStatePanel` memudar masuk. Fokus `Input`, `Textarea`, dan pemicu `Select` bertransisi.
 - **`scale-in`**: memakai ease-out, tidak lagi spring.
@@ -41,6 +43,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 
+- **`ListToolbar`**: cincin fokus chip di slot `chips` tidak lagi terpotong wadah gesernya.
 - **`SidebarAccount`**: inisial avatar terbaca di mode gelap (sebelumnya putih di atas latar pucat).
 - **`DatePicker`, `DateInput`, `DateRangePicker`**: kalender terbuka di bulan tanggal terpilih (untuk rentang, bulan tanggal mulai), bukan selalu di bulan berjalan.
 - **`Breadcrumb`, `Pagination`**: daftar tidak lagi mewarisi indentasi dan jarak antarbutir dari gaya dasar, sehingga butir sejajar. `PaginationLink` dengan `renderLink` kini meneruskan `aria-current="page"` untuk halaman aktif.
