@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { ChevronDown, Search, SlidersHorizontal, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -15,15 +15,24 @@ export interface ListToolbarActiveFilter {
   onRemove: () => void
 }
 
+export interface ListToolbarSearch {
+  label: string
+  placeholder?: string
+  /** Kata kunci yang berlaku. Perubahan dari luar (Reset, hapus badge) tampil di kotak. */
+  defaultValue?: string
+  /** `live` true bila dipicu ketikan, false bila Enter. */
+  onSubmit: (value: string, options: { live: boolean }) => void
+  /**
+   * Cari sambil mengetik: dikirim setelah jeda singkat bila isi minimal dua
+   * karakter atau dikosongkan. Enter tetap mengirim seketika.
+   */
+  live?: boolean
+}
+
 export interface ListToolbarProps {
   /** Deret chip cakupan (mis. SatkerFilterChips `nowrap`); digeser horizontal. */
   chips?: ReactNode
-  search?: {
-    label: string
-    placeholder?: string
-    defaultValue?: string
-    onSubmit: (value: string) => void
-  }
+  search?: ListToolbarSearch
   /** Isi popover Filter; tombol Filter hanya tampil bila ada. */
   filters?: ReactNode
   activeFilters?: ListToolbarActiveFilter[]
@@ -33,6 +42,81 @@ export interface ListToolbarProps {
   summary?: ReactNode
   /** Aksi halaman (mis. Tambah) di kanan baris pencarian. */
   actions?: ReactNode
+}
+
+const LIVE_MIN_LENGTH = 2
+const LIVE_DELAY_MS = 350
+
+/**
+ * Selama difokus, ketikan tidak ditimpa `defaultValue` yang baru tiba (hasil
+ * kiriman sendiri yang tertinggal). Karena itu jangan me-remount toolbar lewat
+ * `key` berisi kata kunci: fokusnya hilang.
+ */
+function SearchBox({
+  label,
+  placeholder,
+  defaultValue = '',
+  onSubmit,
+  live = false,
+}: ListToolbarSearch) {
+  const [text, setText] = useState(defaultValue)
+  const [focused, setFocused] = useState(false)
+  const [applied, setApplied] = useState(defaultValue)
+  const [sent, setSent] = useState(defaultValue)
+
+  if (defaultValue !== applied) {
+    setApplied(defaultValue)
+    if (!focused) {
+      setText(defaultValue)
+      setSent(defaultValue)
+    }
+  }
+
+  const value = text.trim()
+  const shouldSend =
+    live && value !== sent && (value.length === 0 || value.length >= LIVE_MIN_LENGTH)
+
+  // Render ulang induk tidak boleh mengulang jeda hanya karena `onSubmit` fungsi baru.
+  const latestSubmit = useRef(onSubmit)
+  useEffect(() => {
+    latestSubmit.current = onSubmit
+  })
+
+  useEffect(() => {
+    if (!shouldSend) return
+    const timer = setTimeout(() => {
+      setSent(value)
+      latestSubmit.current(value, { live: true })
+    }, LIVE_DELAY_MS)
+    return () => clearTimeout(timer)
+  }, [shouldSend, value])
+
+  return (
+    <form
+      role="search"
+      className="relative min-w-48 flex-1"
+      onSubmit={(e) => {
+        e.preventDefault()
+        setSent(value)
+        onSubmit(value, { live: false })
+      }}
+    >
+      <Search
+        aria-hidden
+        className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+      />
+      <Input
+        type="search"
+        aria-label={label}
+        placeholder={placeholder}
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
+        className="h-8 pl-9"
+      />
+    </form>
+  )
 }
 
 /**
@@ -50,7 +134,6 @@ export function ListToolbar({
   summary,
   actions,
 }: ListToolbarProps) {
-  const [kata, setKata] = useState(search?.defaultValue ?? '')
   const jumlahAktif = activeFilters.length
   const adaBarisAtas = Boolean(chips || search || filters || actions)
 
@@ -65,29 +148,7 @@ export function ListToolbar({
       ) : null}
       {search || filters || actions ? (
         <div className="flex flex-wrap items-center gap-2">
-          {search ? (
-            <form
-              role="search"
-              className="relative min-w-48 flex-1"
-              onSubmit={(e) => {
-                e.preventDefault()
-                search.onSubmit(kata.trim())
-              }}
-            >
-              <Search
-                aria-hidden
-                className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
-              />
-              <Input
-                type="search"
-                aria-label={search.label}
-                placeholder={search.placeholder}
-                value={kata}
-                onChange={(e) => setKata(e.target.value)}
-                className="h-8 pl-9"
-              />
-            </form>
-          ) : null}
+          {search ? <SearchBox {...search} /> : null}
           {filters ? (
             <Popover>
               <PopoverTrigger asChild>
