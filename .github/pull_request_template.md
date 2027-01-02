@@ -32,10 +32,9 @@ Negative proof (new or changed gate): the gate failing on purpose, with
 log or CI link (TESTING.md §0).
 -->
 
-## Verify evidence
+## Verification evidence
 
-<!-- Path under test-results/verify/<feature-id>/ and the features driven
-(TESTING.md §5d). Required for complex and high-risk tiers. -->
+<!-- Key tests, builds or browser checks exercised. Omit private data. -->
 
 ## Screenshots (UI)
 
