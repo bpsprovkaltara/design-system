@@ -50,8 +50,8 @@ The test block in `eslint.config.js` enforces `vitest/expect-expect`, `vitest/no
 
 The library has no database or login accounts, so it has no per-worktree test database or role matrix. Login and chrome components are tested with Vitest; real login flows are tested in consumer applications.
 
-There is no comprehensive browser E2E suite. The verification helper uses headless Playwright Chromium through a browser slot.
+There is no comprehensive browser E2E suite. The registry consumer check uses headless Playwright Chromium through a browser slot.
 
-## Verification skill
+## Registry consumer check
 
-[verify-design-system](../.claude/skills/verify-design-system/SKILL.md) and its [feature map](../.claude/skills/verify-design-system/features/README.md) cover Buttons navigation, dark mode, registry responses, and installation of a component into a temporary Vite consumer.
+`scripts/verify-registry-consumer.sh` copies `scripts/registry-consumer/` to a temporary Vite app, installs `@bps/button` and `bps-ui-sync` from a local registry, exercises `bps-ui.mjs`, builds the app and clicks the button in headless Chromium. It needs access to the npm registry and is not part of CI. Evidence goes to `test-results/verify/konsumen/`.

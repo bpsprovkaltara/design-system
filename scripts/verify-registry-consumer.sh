@@ -16,7 +16,7 @@ trap cleanup EXIT
 trap 'exit 130' HUP INT TERM
 mkdir -p test-results/verify/konsumen
 evidence=$repo_dir/test-results/verify/konsumen
-cp -R .claude/skills/verify-design-system/consumer/. "$scratch/"
+cp -R scripts/registry-consumer/. "$scratch/"
 mkfifo "$scratch/port"
 python3 -u -c 'import http.server; s=http.server.ThreadingHTTPServer(("127.0.0.1",0),lambda *a,**k:http.server.SimpleHTTPRequestHandler(*a,directory="public",**k)); print(s.server_address[1],flush=True); s.serve_forever()' > "$scratch/port" 2> "$scratch/server.log" &
 server_pid=$!

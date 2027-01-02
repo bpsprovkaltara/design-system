@@ -79,5 +79,4 @@ Meet the request without unrelated changes; retain or document compatibility, ru
 | Skill | Trigger |
 |---|---|
 | `release-tag` | Preparing an annotated library release tag |
-| `verify-design-system` | Verifying showcase or registry behavior in a browser |
 <!-- SKILL-ROUTING:END -->
